@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מיני פרויקט: אפליקציה משלכם בענן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --yellow:#FFC83D; --yellow-soft:#FFF3D6;
+  --ink:#1A1A1A; --navy:#20304D;
+  --teal:#1B8A75; --teal-soft:#DCF3EC;
+  --coral:#E85B3A; --coral-soft:#FCE4DC;
+  --blue:#2F6FDB; --blue-soft:#E2EBFB;
+  --purple:#7B4FE0; --purple-soft:#EDE5FC;
+  --paper:#FFFDF7;
+  --panel:#fff; --soft:#5A6477; --line:#E4DFD0;
+  --ball-soft:var(--coral-soft); --wood:var(--yellow-soft);
+  --head:'Rubik',sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Assistant',sans-serif;font-size:16px;line-height:1.75}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px 90px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+ul,ol{padding-inline-start:22px;margin:0 0 12px}
+li{margin-bottom:6px}
+
+.hero{background:var(--yellow);border-bottom:5px solid var(--ink);padding:52px 20px 40px;margin:0 0 32px}
+.hero-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;align-items:center}
+.badge{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:5px 14px;border-radius:100px;margin-bottom:16px}
+h1{font-family:var(--head);font-weight:900;font-size:34px;line-height:1.18;margin:0 0 12px}
+.hero p{font-size:17px;font-weight:500;max-width:58ch;margin:0}
+.phone{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:12px 10px;font-size:12px;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.phone .t{font-family:var(--head);font-weight:700;font-size:17px;line-height:1.2}
+.phone .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.phone .col{border-radius:8px;padding:8px 6px}
+.phone .a{background:#FFE0B2}.phone .b{background:#B2DFDB}
+.phone .n{font-family:var(--head);font-weight:900;font-size:38px;line-height:1.1}
+.phone .bt{background:var(--navy);color:#fff;border-radius:14px;padding:3px 0;margin-top:4px;font-size:11px}
+.phone .pill{display:inline-block;background:#C62828;color:#fff;border-radius:14px;padding:3px 16px;font-size:11px}
+.phone .wh{display:inline-block;border:1.5px solid var(--ink);border-radius:14px;padding:2px 12px;margin-top:6px;font-size:11px}
+
+.intro-note{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:16px 20px;margin:-16px 0 32px;font-size:14px;box-shadow:6px 6px 0 var(--ink)}
+.intro-note b{font-weight:700}
+
+.toc-title{font-family:var(--head);font-weight:700;font-size:18px;margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:100px;padding:4px 14px;font-family:var(--head);font-weight:500;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:var(--yellow);outline:none}
+
+.section-tag{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--purple);background:var(--purple-soft);padding:3px 10px;border-radius:100px;margin:44px 0 10px}
+h2.section-title{font-family:var(--head);font-weight:900;font-size:26px;line-height:1.25;margin:0 0 14px}
+h3{font-family:var(--head);font-weight:700;font-size:18px;margin:26px 0 8px}
+
+code{font-family:var(--mono);font-size:.86em;direction:ltr;unicode-bidi:isolate;background:var(--yellow-soft);padding:1px 6px;border-radius:5px}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px;background:#fff}
+.scroll{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;margin:12px 0 20px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+.scroll table{margin:0}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--head);font-weight:700;background:var(--yellow-soft);border-bottom:2px solid var(--ink)}
+td.pts,th.pts{text-align:center;white-space:nowrap;font-weight:700}
+
+.step{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px 24px 22px;margin:0 0 28px;box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);font-family:var(--head);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:20px;margin:6px 0 12px}
+.step h3 ~ h3{margin-top:24px}
+
+pre{direction:ltr;text-align:left;background:var(--navy);color:#EAEDF3;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;overflow-x:auto;margin:0;tab-size:4}
+.codebox{margin:14px 0;border-radius:10px;overflow:hidden;background:var(--navy)}
+.codebox.shut pre{max-height:9.6em;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.2)}
+.bar .lines{color:#8FA3C8;font-family:var(--mono);font-size:12px;margin-inline-end:auto}
+.bar button,.more{font-family:var(--head);font-size:13px;font-weight:500;background:transparent;color:#EAEDF3;border:1.5px solid #EAEDF3;border-radius:100px;padding:1px 12px;cursor:pointer}
+.bar button:hover,.bar button:focus-visible,.more:hover,.more:focus-visible{background:var(--yellow);border-color:var(--yellow);color:var(--ink);outline:none}
+.more{display:none;width:100%;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;padding:7px}
+.codebox.shut .more{display:block}
+.file{direction:ltr;text-align:left;font-family:var(--mono);font-size:12.5px;color:var(--soft);margin:12px 0 -8px}
+
+.note{margin:14px 0;border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;font-size:14px;color:var(--navy)}
+.note::before{grid-column:1;grid-row:1 / span 30;width:26px;height:26px;border-radius:50%;color:#fff;font-family:var(--head);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+.note>*{grid-column:2;min-width:0}
+.note>b:first-child{font-family:var(--head);font-weight:700;font-size:13px;display:block;margin-bottom:2px}
+.note p{margin:0 0 8px}.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note.why{background:var(--teal-soft)}.note.why::before{content:"?";background:var(--teal)}.note.why>b:first-child{color:var(--teal)}
+.note.run{background:var(--blue-soft)}.note.run::before{content:"\2713";background:var(--blue)}.note.run>b:first-child{color:var(--blue)}
+.note.warn{background:var(--coral-soft)}.note.warn::before{content:"!";background:var(--coral)}.note.warn>b:first-child{color:var(--coral)}
+
+details{background:var(--yellow-soft);border:2px dashed var(--ink);border-radius:14px;padding:10px 18px;margin:12px 0;font-size:14px}
+summary{cursor:pointer;font-family:var(--head);font-weight:700;font-size:15px}
+details[open] summary{margin-bottom:8px}
+
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+.dia figure{margin:0;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:16px}
+.dia figcaption{font-size:12.5px;color:var(--navy);margin-top:10px;text-align:center}
+.box{border:2px solid var(--ink);border-radius:6px;padding:6px;font-size:13px;text-align:center;font-weight:600}
+.v{display:flex;flex-direction:column;gap:6px}.h{display:flex;gap:6px;direction:ltr}
+.fa{background:var(--coral-soft)}.fb{background:var(--teal-soft)}.fw{background:var(--yellow-soft)}
+
+.goal{display:flex;gap:18px;align-items:center;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.goal .phone{width:150px;flex:none;box-shadow:none;border-radius:16px;padding:8px 7px;font-size:10px}
+.goal .phone .t{font-size:12px}
+.goal .phone .wh{font-size:9px;padding:1px 8px;margin-top:4px}
+.goal .phone .cols{direction:ltr;margin:6px 0 0;gap:0}
+.goal .phone .col{min-height:170px;border-radius:0;padding:6px 5px}
+.goal .phone .n{font-size:28px}
+.goal .phone .bt{font-size:9px;padding:2px 0}
+.goal-cap{font-size:13.5px;color:var(--navy)}
+.goal-cap b{display:block;font-family:var(--head);font-weight:700;color:var(--ink);font-size:14px;margin-bottom:2px}
+@media (max-width:520px){.goal{flex-direction:column;align-items:flex-start}}
+.task{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:22px 24px;margin:0 0 28px;box-shadow:6px 6px 0 var(--ink)}
+.task h3{font-size:20px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pts-badge{background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:4px 14px;border-radius:100px;white-space:nowrap}
+.task.adv{background:var(--purple-soft)}
+.task.adv .pts-badge{background:var(--purple);color:#fff}
+.success{font-weight:700;color:var(--teal);margin-top:8px}
+
+.score{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 22px;box-shadow:6px 6px 0 var(--ink)}
+.score label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.score label:last-child{border-bottom:0}
+.score input{width:20px;height:20px;accent-color:var(--teal)}
+.score .p{margin-inline-start:auto;font-family:var(--head);font-weight:700}
+.total{font-family:var(--head);font-weight:900;font-size:44px;line-height:1;margin-top:22px}
+.total small{font-family:'Assistant',sans-serif;font-size:15px;color:var(--soft);font-weight:400}
+
+.done{margin-top:44px;background:var(--navy);border-radius:16px;padding:32px 28px;text-align:center}
+.done .done-title{font-family:var(--head);color:var(--yellow);font-size:24px;font-weight:900;margin:0 0 8px}
+.done p{color:#EAEDF3;font-size:15px;margin:0}
+.done code{background:rgba(255,255,255,.16);color:var(--yellow)}
+footer{text-align:center;font-size:13px;color:#8B8F87;margin-top:32px}
+
+@media (max-width:620px){
+  h1{font-size:26px}.hero{padding:40px 16px 32px}
+  .hero-inner{grid-template-columns:minmax(0,1fr)}.phone{max-width:210px}
+  .step{padding:20px 18px 18px;box-shadow:4px 4px 0 var(--ink);grid-template-columns:minmax(0,1fr)}
+  .step h3{font-size:17px}.task{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+}
+
+.hero-inner{grid-template-columns:minmax(0,1fr) 300px}
+.duo{display:flex;gap:8px;align-items:center;justify-content:center}
+.duo .phone{width:128px;flex:none;padding:10px 8px;font-size:10px;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-radius:18px}
+.duo .arrow{font-family:var(--head);font-weight:900;font-size:26px}
+.phone .q{font-family:var(--head);font-weight:700;font-size:12px;line-height:1.3}
+.phone .row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.phone .row .bt{margin-top:0}
+.phone .big{font-family:var(--head);font-weight:900;font-size:24px}
+.phone.good{background:#DCF3EC}
+.phone .wh{align-self:center}
+.goal .phone{min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.goal .phone .bt{padding:3px 10px;align-self:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:13px;direction:ltr}
+.kv .k{font-family:var(--mono);background:var(--yellow-soft);border:2px solid var(--ink);border-radius:6px;padding:3px 8px}
+.kv .val{font-family:var(--mono);background:var(--teal-soft);border:2px solid var(--ink);border-radius:6px;padding:3px 8px;text-align:center}
+.stackd{display:flex;flex-direction:column;gap:4px}
+@media (max-width:620px){.hero-inner{grid-template-columns:minmax(0,1fr)}}
+
+.ai{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;font-size:12.5px;padding:3px 12px 3px 10px;border-radius:100px;border:2px solid var(--ink);vertical-align:middle;white-space:nowrap}
+.ai::before{width:18px;height:18px;border-radius:50%;color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ai.no{background:var(--coral-soft)}.ai.no::before{content:"\2715";background:var(--coral)}
+.ai.ok{background:var(--teal-soft)}.ai.ok::before{content:"\2713";background:var(--teal)}
+.ai.must{background:var(--purple-soft)}.ai.must::before{content:"\2605";background:var(--purple)}
+.step .ai,.task>.ai{margin-bottom:6px}
+.legend{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:6px 18px;margin:12px 0 20px}
+.legend>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.legend>div:last-child{border-bottom:0}
+.codebox.prompt{background:var(--purple-soft);border:2px solid var(--purple)}
+.codebox.prompt pre{direction:rtl;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Assistant',sans-serif;font-size:14.5px;line-height:1.7;background:transparent;color:var(--ink)}
+.codebox.prompt .bar{border-bottom:1px solid var(--purple)}
+.codebox.prompt .bar .lines{color:var(--purple);font-family:var(--head);font-weight:700}
+.codebox.prompt .bar button{color:var(--ink);border-color:var(--ink)}
+.rbs{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:10.5px}
+.rb{display:flex;align-items:center;gap:6px;text-align:right}
+.rb::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:#fff;flex:none;box-sizing:border-box}
+.rb.on::before{background:radial-gradient(circle,var(--ink) 0 38%,#fff 42%)}
+.dia .rb{font-weight:500;font-size:13px}
+.goal .phone .rbs{align-self:stretch;padding:0 6px}
+
+.et{border-bottom:2px solid var(--ink);text-align:right;padding:1px 3px;font-size:10.5px;align-self:stretch;margin:0 4px}
+.et.hint{color:#8B8F87}
+.et.big-et{font-size:16px;padding:6px 8px;margin:6px 0;background:#fff}
+.phone.dim{background:#8C929C;display:flex;align-items:center;justify-content:center}
+.dlg{background:#fff;border-radius:8px;padding:9px 9px 7px;text-align:right;font-size:10px;line-height:1.45;border:2px solid var(--ink)}
+.dlg .dt{font-family:var(--head);font-weight:700;font-size:11.5px;margin-bottom:3px}
+.dlg .db{display:flex;gap:12px;justify-content:flex-end;font-family:var(--head);font-weight:700;color:var(--teal);margin-top:7px}
+.dia-phone{width:440px;max-width:100%;margin:0 auto;min-height:170px;box-shadow:none;padding:14px}
+.dia-phone .dlg{font-size:13px;padding:12px}
+.dia-phone .dlg .dt{font-size:15px}
+.dia-phone .db{gap:18px}
+.lbl{display:inline-block;font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--purple);background:var(--purple-soft);border-radius:4px;padding:0 5px;direction:ltr;vertical-align:middle}
+
+.verify{background:var(--yellow-soft);border:3px solid var(--ink);border-radius:18px;padding:18px 22px 16px;margin:0 0 28px;box-shadow:6px 6px 0 var(--yellow)}
+.verify .v-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.verify .v-title{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:18px}
+.verify .v-title::before{content:"\1F5E3";content:"";width:26px;height:26px;border-radius:50%;background:var(--ink);flex:none;
+  -webkit-mask:none;display:inline-block;background-image:radial-gradient(circle at 50% 38%,var(--yellow) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 92%,var(--yellow) 0 38%,transparent 39%)}
+.verify p{font-size:15px}
+.verify .v-foot{color:var(--navy);font-size:14px;margin-bottom:0}
+.verify ul{font-size:15px;margin-bottom:0}
+.verify.inner{margin:16px 0 0;box-shadow:none;border-width:2px;padding:14px 16px 10px}
+.verify.inner .v-title{font-size:16px}
+.dialpad{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-family:var(--head);font-weight:700;font-size:11px;padding:0 8px}
+.dialpad span{background:var(--yellow-soft);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.callbtn{align-self:center;background:#2B8A3E;color:#fff;border-radius:14px;padding:3px 16px;font-size:10px;font-weight:700}
+.imp{background:#fff;border:1.5px solid var(--line);border-radius:8px;margin:8px 0 10px;font-size:13px;overflow:hidden;text-align:left}
+.imp-h{font-weight:700;text-align:center;padding:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+.imp-r{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;color:var(--ink)}
+.imp-r i{color:var(--soft);font-style:normal}
+.imp-r b{font-family:var(--head);font-weight:700;color:var(--coral)}
+.imp-r.ok{background:var(--teal-soft);outline:2px solid var(--teal);outline-offset:-2px}
+.imp-r.ok b{color:var(--teal)}
+
+.grows{display:flex;flex-direction:column;gap:5px;align-self:stretch;padding:0 4px}
+.gr{display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;align-items:end;text-align:right;font-size:10px}
+.gr.hd{font-family:var(--head);font-weight:700;color:var(--soft);font-size:9.5px}
+.gr .et{margin:0;text-align:center;font-family:var(--mono)}
+.et.bad{border-bottom-color:var(--coral);color:var(--coral)}
+.et.bad.hint{color:#B9A79F}
+.errpop{align-self:center;background:var(--coral);color:#fff;font-family:var(--head);font-weight:700;font-size:9.5px;border-radius:6px;padding:2px 8px;margin-top:-2px}
+.res{font-family:var(--head);font-weight:700;font-size:12px;color:var(--teal)}
+.goal .phone .res{font-size:11px}
+.goal .phone .grows{padding:0 2px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;direction:rtl}
+.flow .box{padding:8px 10px;min-width:0}
+.flow .sub{font-weight:400;font-size:12px}
+.fa-ar{font-size:12px;text-align:center;font-weight:600;line-height:1.5}
+.fa-ar code{font-size:11px}
+.v-id{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:2px 10px;border-radius:100px;margin-inline-end:8px;vertical-align:middle}
+
+.cloud{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:6px 6px 0 var(--ink);min-width:170px}
+.goal .cloud{box-shadow:none;flex:none}
+.cloud-h{font-family:var(--head);font-weight:700;font-size:13px;color:#C25E00;margin-bottom:2px}
+.cloud-path{font-family:var(--mono);font-size:11px;color:var(--soft);margin-bottom:6px;text-align:left}
+.cloud .kv{font-size:11px;gap:4px 6px}
+.cloud .kv .k,.cloud .kv .val{padding:2px 6px;border-width:1.5px}
+.tl{display:flex;flex-direction:column;gap:8px;max-width:560px;margin:0 auto}
+.tl-row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center}
+.tl-t{font-family:var(--mono);font-size:12px;color:var(--soft);text-align:right}
+.tl-b{border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-size:14px}
+.tree{font-family:var(--mono);font-size:13px;line-height:1.9;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 14px;max-width:360px;margin:0 auto;text-align:left}
+.tree .t1{padding-left:22px}.tree .t2{padding-left:44px}
+.tree .fd{font-weight:500}
+.tree .hl{background:var(--teal-soft);border-radius:4px;font-weight:500}
+.note .scroll td code{word-break:break-all}
+p code,li code{overflow-wrap:anywhere}
+@media (max-width:620px){.duo{flex-wrap:wrap}.cloud{min-width:0}.badge{white-space:normal;max-width:100%}}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--head);font-size:15px;border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px;margin:10px 0 12px;width:fit-content;max-width:100%}
+.where .w-k{font-weight:500;color:var(--soft)}
+.where b{font-weight:700}
+.where.as{background:#DFF3E4}
+.where.fb{background:#FFE6C7}
+.where.both{background:#FFF3D6}
+.where.win{background:#E3ECFA}
+.note.call{background:#FFF3D6;border:2.5px solid var(--ink)}.note.call::before{content:"✋";background:var(--yellow);color:var(--ink)}.note.call>b:first-child{color:var(--ink)}
+.v-hint{font-size:14px;color:var(--navy);font-style:italic;margin:6px 0 2px}
+
+.lv{align-self:stretch;display:flex;flex-direction:column;text-align:right;border-top:1px solid var(--line)}
+.lv .r{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:3px 4px;font-size:9.5px}
+.lv .r b{display:block;font-family:var(--head);font-weight:700;font-size:10px;line-height:1.25}
+.lv .r i{display:block;font-style:normal;color:var(--soft);font-size:8.5px;line-height:1.25}
+.lv .r .d{font-family:var(--mono);font-size:9px;color:var(--soft);flex:none}
+.lv.plain .r{font-size:10px;padding:4px}
+.lv .r.ugly{font-family:var(--mono);font-size:7.5px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.lv .r.sel{background:var(--yellow-soft)}
+.toast{align-self:center;background:#3C3C3C;color:#fff;border-radius:12px;padding:3px 10px;font-size:9.5px}
+.duo .lv .r b{font-size:9px}.duo .lv .r i{font-size:8px}
+
+.duo .phone .et{font-size:9px}
+.goal .phone .et{font-size:10px}
+.lv .r .d{white-space:nowrap;direction:rtl;unicode-bidi:isolate;font-family:var(--head)}
+
+details.howto{font-size:16px;padding:12px 20px;margin:36px 0 0;background:#fff}
+details.howto>summary{font-size:17px}
+details.howto .section-tag{margin-top:18px}
+
+.rowpic{max-width:420px;margin:8px 0 12px}
+.rp-outer{border:2px dashed var(--ink);border-radius:10px;padding:6px 8px;background:#fff}
+.rp-row{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.rp-col{flex:1;border:1.5px dashed var(--purple);border-radius:6px;padding:4px 8px}
+.rp-t{font-family:var(--head);font-weight:700;font-size:16px}
+.rp-a{font-size:13px;color:#757575}
+.rp-p{border:1.5px dashed var(--purple);border-radius:6px;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;white-space:nowrap;font-size:14px}
+.rowpic .lbl{font-size:10px}
+
+table.rubric td{vertical-align:top;font-size:14.5px}
+table.rubric tr.grp td{background:var(--yellow-soft);font-family:var(--head);font-weight:700}
+.task ol>li{margin-bottom:8px}
+
+:root{--yellow:#5EE6C3;--yellow-soft:#DDF7EF;--paper:#F4FAF8;--line:#D3E6E1;--navy:#0E3B37}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">מיני פרויקט · 50% מציון המחצית</span>
+      <h1>מיני פרויקט: אפליקציה משלכם בענן</h1>
+      <p>בונים לבד אפליקציה שלמה, בנושא שבחרתם: התחברות, רשימה שנשמרת בענן לכל משתמש, הוספה, עריכה ומחיקה. ובסוף מגינים עליה מול המורה.</p>
+    </div>
+    <div class="duo" role="img" aria-label="איור: מסך התחברות, חץ, מסך רשימה עם שלושה פריטים, חץ, ומסך עריכת פריט">
+      <div class="phone"><div class="q">כניסה</div><div class="et hint">אימייל</div><div class="et hint">סיסמה</div><div class="bt">כניסה</div></div>
+      <div class="arrow">←</div>
+      <div class="phone"><div class="q">הרשימה שלי</div>
+        <div class="lv">
+          <div class="r"><span><b>פריט ראשון</b><i>פרט נוסף</i></span><span class="d">120</span></div>
+          <div class="r"><span><b>פריט שני</b><i>פרט נוסף</i></span><span class="d">45</span></div>
+          <div class="r"><span><b>פריט שלישי</b><i>פרט נוסף</i></span><span class="d">300</span></div>
+        </div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="intro-note">
+    <b>בשורה אחת:</b> בוחרים נושא, בונים בו אפליקציה שעומדת בדרישות של שלוש שכבות, מעלים ל-GitHub לאורך הדרך, ומגינים עליה בשיחה אישית. מותר להיעזר במדריכים, בערכת ההתחלה ובכלי AI. אבל הציון נקבע לפי מה <b>שאתם</b> יודעים להסביר ולשנות בקוד שלכם.
+  </div>
+
+<nav aria-labelledby="toc-title">
+  <div class="toc-title" id="toc-title">חלקי המסמך</div>
+  <ul class="toc">
+    <li><a href="#what">1 - מה בונים</a></li>
+    <li><a href="#ideas">2 - רעיונות</a></li>
+    <li><a href="#req">3 - דרישות</a></li>
+    <li><a href="#help">4 - עזרה</a></li>
+    <li><a href="#dates">5 - לוח זמנים</a></li>
+    <li><a href="#defense">6 - ההגנה</a></li>
+    <li><a href="#rubric">7 - מחוון</a></li>
+  </ul>
+</nav>
+
+<span class="section-tag">חלק 1</span>
+<h2 class="section-title" id="what">מה בונים</h2>
+<p>אפליקציית Android ב-Java, בנושא שאתם בוחרים, שבה כל משתמש מתחבר ומנהל <b>רשימה פרטית משלו בענן</b>. למשל: רשימת חדרי בריחה שהזמנתי, מעקב סדרות, שעות התנדבות. הרשימה נשמרת ב-Firestore, כך שהיא נשארת גם אחרי שסוגרים את האפליקציה, ועוברת איתכם לכל טלפון שתתחברו ממנו.</p>
+<p>הפרויקט בנוי משלוש שכבות, וכל אחת שווה חלק מהציון:</p>
+<div class="scroll"><table>
+<tr><th>שכבה</th><th>מה זה</th><th class="pts">נקודות</th></tr>
+<tr><td>1. בסיס</td><td>התחברות, רשימה בענן, הוספה, מחיקה עם דיאלוג. מה שמדריכים 8 עד 10 וערכת ההתחלה מלמדים.</td><td class="pts">30</td></tr>
+<tr><td>2. מעבר לבסיס</td><td>מסך עריכה, מחלקת מודל עשירה יותר, ותכונה אחת שאתם בוחרים. את זה אף מדריך לא נותן מוכן.</td><td class="pts">30</td></tr>
+<tr><td>3. הגנה</td><td>שיחה אישית עם המורה: שינוי חי בקוד שלכם, ושאלות עליו.</td><td class="pts">40</td></tr>
+</table></div>
+<div class="note warn"><b>חשוב: מה שלא מסבירים, לא נספר</b><p>בהגנה המורה שואל על הקוד שהגשתם. סעיף בשכבות 1 או 2 שלא הצלחתם להסביר, הניקוד עליו לא נרשם, גם אם הוא עובד. אפליקציה מושלמת שאתם לא מבינים שווה פחות מאפליקציה פשוטה שאתם מבינים עד השורה האחרונה.</p></div>
+
+<span class="section-tag">חלק 2</span>
+<h2 class="section-title" id="ideas">רעיונות</h2>
+<p>בחרו אחד מהרעיונות, או הציעו רעיון משלכם. בכל מקרה, הנושא צריך אישור של המורה לפני שמתחילים, וכל תלמיד בנושא אחר מהחברים שיושבים לידו. "הפריט" הוא מה שנשמר ברשימה. השדות הם רק הצעה.</p>
+<div class="scroll"><table>
+<tr><th>#</th><th>אפליקציה</th><th>פריט ברשימה, ושדות לדוגמה</th></tr>
+<tr><td>1</td><td>הזמנות מהקפיטריה</td><td>הזמנה: מנה, כמות, מחיר, צמחוני</td></tr>
+<tr><td>2</td><td>כרטיסיות מילים באנגלית</td><td>מילה: מילה, תרגום, רמה, כמה פעמים טעיתי</td></tr>
+<tr><td>3</td><td>שעות מחויבות אישית</td><td>דיווח: מקום, תחום, שעות, הערה</td></tr>
+<tr><td>4</td><td>מתכנן טיולים בצפון</td><td>טיול: מסלול, אורך בק"מ, קושי, גודל קבוצה</td></tr>
+<tr><td>5</td><td>חדרי בריחה</td><td>הזמנה: חדר, קושי, משתתפים, מחיר לאדם</td></tr>
+<tr><td>6</td><td>קבוצת פנטזי</td><td>שחקן: שם, עמדה, מחיר, שערים</td></tr>
+<tr><td>7</td><td>ספר מתכונים</td><td>מתכון: שם, זמן הכנה, מנות, קושי</td></tr>
+<tr><td>8</td><td>מחברת בירות</td><td>מדינה: שם, יבשת, בירה, אוכלוסייה במיליונים</td></tr>
+<tr><td>9</td><td>אימוץ כלבים</td><td>כלב: שם, גיל, גודל, גזע</td></tr>
+<tr><td>10</td><td>כרטיסים להופעות</td><td>כרטיס: אמן, עיר, כמות, מחיר</td></tr>
+<tr><td>11</td><td>השכרת קורקינטים</td><td>השכרה: דגם, טווח, שעות, מחיר לשעה</td></tr>
+<tr><td>12</td><td>מעקב סדרות</td><td>סדרה: שם, ז'אנר, פרקים, הפרק שהגעתי אליו</td></tr>
+<tr><td>13</td><td>תוכנית למידה לבגרות</td><td>נושא: מקצוע, נושא, קושי, שעות למידה</td></tr>
+<tr><td>14</td><td>רשימת משאלות סניקרס</td><td>נעל: דגם, מותג, מידה, מחיר</td></tr>
+<tr><td>15</td><td>יומן נסיעות</td><td>נסיעה: יעד, מרחק בק"מ, צריכת דלק, עלות</td></tr>
+<tr><td>16</td><td>שיעורים בחדר כושר</td><td>שיעור: שם, מאמן, יום, דקות</td></tr>
+<tr><td>17</td><td>צמחי בית</td><td>צמח: שם, מיקום, השקיה כל כמה ימים, ימים מההשקיה האחרונה</td></tr>
+<tr><td>18</td><td>מעקב אימונים</td><td>אימון: סוג, דקות, מרחק, תחושה מ-1 עד 5</td></tr>
+<tr><td>19</td><td>אוסף קלפים</td><td>קלף, שאתם ממציאים: שם, נדירות, כמות, ערך</td></tr>
+<tr><td>20</td><td>מתכנן חופשה</td><td>יעד: עיר, מדינה, ימים, עלות ליום</td></tr>
+</table></div>
+<div class="note why"><b>רעיון משלכם?</b><p>מצוין, בתנאי שיש בו <b>רשימה של פריטים</b> שהמשתמש מוסיף, עורך ומוחק, ושלפריט יש לפחות ארבעה שדות, לפחות אחד מהם מספר. אפליקציה שאין בה רשימה, כמו מחשבון או משחק, לא מתאימה לפרויקט הזה. <b>לא</b> מגישים את <code>MyLibrary</code> ולא את רשימת המשימות מערכת ההתחלה.</p></div>
+
+<span class="section-tag">חלק 3</span>
+<h2 class="section-title" id="req">דרישות</h2>
+
+<div class="task">
+<h3><span>שכבה 1: בסיס</span><span class="pts-badge">30 נק'</span></h3>
+<ol>
+  <li><b>התחברות.</b> מסך התחברות עם הרשמה וכניסה, ב-Email/Password של Firebase Authentication. זה המסך הראשון שנפתח. משתמש שכבר מחובר עובר ישר לרשימה. יש כפתור התנתקות.</li>
+  <li><b>מחלקת מודל, שורה ו-Adapter.</b> מחלקת מודל משלכם, layout של שורה משלכם, ו-Adapter מותאם שמציג את הפריטים ב-ListView.</li>
+  <li><b>רשימה בענן.</b> הוספת פריט וקריאת כל הפריטים, ב-Firestore, במגירה פרטית לכל משתמש: <code>users/&lt;uid&gt;/&lt;שם הרשימה&gt;</code>. הרשימה מתעדכנת מיד אחרי הוספה.</li>
+  <li><b>כללי אבטחה.</b> כל משתמש קורא וכותב רק את הנתונים שלו. לא test mode.</li>
+  <li><b>קלט.</b> שדות <code>EditText</code> להוספה, עם בדיקה שאף שדה חובה לא ריק, והודעת <code>setError</code> כשיש בעיה.</li>
+  <li><b>מחיקה עם דיאלוג.</b> מחיקת פריט, אחרי אישור ב-<code>AlertDialog</code>.</li>
+</ol>
+</div>
+
+<div class="task">
+<h3><span>שכבה 2: מעבר לבסיס</span><span class="pts-badge">30 נק'</span></h3>
+<ol>
+  <li><b>מודל עשיר יותר.</b> לפריט יש לפחות <b>ארבעה שדות</b>. לפחות אחד מהם מספרי (<code>int</code> או <code>double</code>), עם בדיקת טווח הגיונית. למשל, מספר משתתפים בין 2 ל-6. ערך מחוץ לטווח מקבל <code>setError</code>, והאפליקציה לא קורסת.</li>
+  <li><b>מסך פרטים ועריכה.</b> לחיצה על שורה פותחת מסך (Activity) נפרד, שמקבל את הפריט ב-Intent ומציג את כל השדות שלו. אפשר לשנות בו את הפרטים ולשמור עם <code>update</code>, וכשחוזרים לרשימה השינוי כבר מופיע.</li>
+  <li><b>תכונה אחת לבחירה.</b> בחרו אחת מהרשימה, או הציעו אחרת לאישור המורה:
+    <ul>
+      <li>מיון הרשימה לפי שדה, עם <code>orderBy</code> או במיון מקומי.</li>
+      <li>סינון: הצגה של פריטים שעומדים בתנאי בלבד, עם <code>whereEqualTo</code> או <code>whereGreaterThan</code>.</li>
+      <li>שורת סיכום מחושבת מתחת לרשימה, כמו סכום, ממוצע או מספר פריטים.</li>
+      <li>מניעת כפילות: אי אפשר להוסיף פריט שכבר קיים.</li>
+      <li>חיפוש לפי טקסט, שמסנן את הרשימה.</li>
+    </ul></li>
+  <li><b>איכות קוד.</b> שמות משמעותיים למשתנים ול-id, בלי קוד מת או ניסויים שנשכחו, והאפליקציה לא קורסת על קלט לא תקין או על שדה ריק.</li>
+</ol>
+</div>
+
+<div class="task">
+<h3><span>שכבה 3: הגנה ו-GitHub</span><span class="pts-badge">40 נק'</span></h3>
+<p>מתוארת בהרחבה בחלק 6. בקצרה: שינוי חי בקוד, שאלות על הקוד, והיסטוריית עבודה ב-GitHub.</p>
+</div>
+
+<span class="section-tag">חלק 4</span>
+<h2 class="section-title" id="help">עזרה: מה מותר ואיפה</h2>
+<div class="scroll"><table>
+<tr><th>מקור</th><th>למה הוא טוב</th></tr>
+<tr><td>מדריכים 7 עד 10</td><td>מי שבאמצע מהם יכול להמשיך ולסיים, ולקבל עליהם ציון בנפרד. כל מה שבשכבה 1 מוסבר בהם, צעד אחרי צעד.</td></tr>
+<tr><td><a href="starter-kit-todo.html">ערכת ההתחלה: רשימת משימות</a></td><td>מדריך אחד, מקוצר ובלי נקודות אימות, שמביא אתכם לאפליקציה עם התחברות ורשימת משימות בענן. מתאים למי שעוד לא סיים את מדריכים 8 עד 10. אחרי שהוא עובד, מחליפים את המשימות בנושא שלכם, ומוסיפים את שכבה 2.</td></tr>
+<tr><td>כלי AI (Gemini, ChatGPT, Claude)</td><td>מותר. אבל כל שורה שהגשתם, אתם צריכים לדעת להסביר ולשנות בעצמכם, בהגנה, בלי AI. קוד שאתם לא מבינים מוריד לכם ניקוד.</td></tr>
+<tr><td>חברים</td><td>מותר להסביר אחד לשני ולעזור למצוא תקלה. אסור להעתיק קוד מפרויקט של חבר. ההגנה חושפת את זה מהר.</td></tr>
+</table></div>
+<div class="note warn"><b>ערכת ההתחלה היא נקודת פתיחה, לא הפרויקט</b><p>הערכה מכסה רק את שכבה 1, וגם את זה בנושא אחר. את שכבה 2 ואת ההגנה היא לא תיתן. מי שמגיש את רשימת המשימות כמו שהיא, עם שם אחר, מקבל לכל היותר את הנקודות של שכבה 1, ורק אם הוא מסביר אותה.</p></div>
+
+<span class="section-tag">חלק 5</span>
+<h2 class="section-title" id="dates">לוח זמנים</h2>
+<div class="scroll"><table>
+<tr><th>מתי</th><th>מה</th><th>איך מגישים</th></tr>
+<tr><td>עד יום ו', 4.12</td><td>בחירת נושא ואישור</td><td>הודעה פרטית ב-Classroom: הנושא, הפריט וארבעת השדות שלו. המורה מאשר או מבקש שינוי.</td></tr>
+<tr><td>עד יום א', 13.12 (סוף החופשה)</td><td>נקודת ביניים 1: התחלתם</td><td>קישור ל-repository חדש ב-GitHub, עם כמה commits. לא נבדק לציון, רק שיש התקדמות.</td></tr>
+<tr><td>עד יום ה', 17.12</td><td>נקודת ביניים 2: שכבה 1 עובדת</td><td>הדגמה קצרה בכיתה: התחברות, הוספה ומחיקה.</td></tr>
+<tr><td>עד יום ה', 24.12</td><td>הגשה סופית</td><td>Push אחרון, וקישור ל-repository ב-Classroom.</td></tr>
+<tr><td>27.12 עד 31.12</td><td>הגנות</td><td>שיחה אישית של כ-15 דקות, לפי לוח שיפורסם.</td></tr>
+</table></div>
+<p>מי שלא הספיק הכול, מגיש את מה שיש. הציון לפי מה שעובד <b>ומוסבר</b>, לא "הגיש או לא הגיש".</p>
+
+<span class="section-tag">חלק 6</span>
+<h2 class="section-title" id="defense">ההגנה</h2>
+<p>שיחה אישית של כ-15 דקות, מול המחשב, עם הפרויקט שהגשתם פתוח ב-Android Studio. <b>בלי AI ובלי אינטרנט.</b> שלושה חלקים:</p>
+<ol>
+  <li><b>שינוי חי (כ-10 דקות).</b> המורה מבקש שינוי קטן, שלא מופיע באף מדריך, ואתם מבצעים אותו בקוד שלכם. למשל: להוסיף שדה לפריט ולהציג אותו בשורה; לשנות בדיקת טווח; להוסיף לדיאלוג המחיקה את שם הפריט. מי שבנה את הקוד בעצמו יודע איפה לגעת.</li>
+  <li><b>שאלות על הקוד (כ-5 דקות).</b> המורה מצביע על קטעים מהקוד שלכם ושואל: מה השורה עושה, למה היא כאן, מה יקרה אם נשנה אותה. בסגנון נקודות האימות שאתם מכירים.</li>
+  <li><b>GitHub.</b> המורה מסתכל לפני השיחה על היסטוריית ה-commits. עבודה לאורך כמה ימים, בצעדים הגיוניים, עם הודעות ברורות באנגלית, היא סימן לעבודה אמיתית.</li>
+</ol>
+<div class="note why"><b>איך מתכוננים</b><p>עברו על כל קובץ בפרויקט, ושאלו את עצמכם על כל מתודה: מה היא עושה, ומי קורא לה. נסו לבצע בעצמכם שינוי קטן בלי עזרה. למשל, להוסיף עוד שדה. אם זה קשה, זה המקום לחזור למדריכים.</p></div>
+
+<span class="section-tag">חלק 7</span>
+<h2 class="section-title" id="rubric">מחוון</h2>
+<div class="scroll"><table class="rubric">
+<tr><th>סעיף</th><th>מלא</th><th>חלקי</th><th class="pts">נק'</th></tr>
+<tr class="grp"><td colspan="4">שכבה 1: בסיס (30)</td></tr>
+<tr><td>1.1 התחברות</td><td>הרשמה, כניסה, דילוג למי שכבר מחובר, התנתקות. מסך ההתחברות הוא מסך הפתיחה.</td><td>כניסה עובדת, אבל חסר דילוג או התנתקות.</td><td class="pts">5</td></tr>
+<tr><td>1.2 מודל, שורה ו-Adapter</td><td>מחלקת מודל עם private ו-getters, layout של שורה משלכם, Adapter מותאם.</td><td>הרשימה עובדת, אבל עם ArrayAdapter מובנה או בלי מחלקת מודל.</td><td class="pts">6</td></tr>
+<tr><td>1.3 רשימה בענן</td><td>הוספה וקריאה ב-users/uid/..., והרשימה מתעדכנת מיד.</td><td>שומר בענן, אבל צריך לסגור ולפתוח כדי לראות, או לא תחת uid.</td><td class="pts">8</td></tr>
+<tr><td>1.4 כללי אבטחה</td><td>כל משתמש ניגש רק לנתונים שלו.</td><td>כללים קיימים, אבל פתוחים מדי.</td><td class="pts">3</td></tr>
+<tr><td>1.5 קלט</td><td>כל שדות החובה נבדקים, עם setError.</td><td>חלק מהשדות נבדקים.</td><td class="pts">3</td></tr>
+<tr><td>1.6 מחיקה עם דיאלוג</td><td>AlertDialog עם אישור וביטול, והמחיקה בענן לפי id.</td><td>מחיקה בלי אישור, או רק מהרשימה המקומית.</td><td class="pts">5</td></tr>
+<tr class="grp"><td colspan="4">שכבה 2: מעבר לבסיס (30)</td></tr>
+<tr><td>2.1 מודל עשיר</td><td>4 שדות לפחות, מספרי עם בדיקת טווח, בלי קריסה.</td><td>4 שדות, אבל בלי בדיקת טווח, או קריסה על קלט לא תקין.</td><td class="pts">6</td></tr>
+<tr><td>2.2 מסך פרטים ועריכה</td><td>Activity נפרד, Intent עם הנתונים, update בענן, והרשימה מתעדכנת בחזרה.</td><td>מסך פרטים בלי עריכה, או עריכה שלא מופיעה ברשימה עד הפעלה מחדש.</td><td class="pts">12</td></tr>
+<tr><td>2.3 תכונה לבחירה</td><td>עובדת במלואה, וכל מה שעבד קודם עדיין עובד.</td><td>עובדת חלקית.</td><td class="pts">8</td></tr>
+<tr><td>2.4 איכות קוד</td><td>שמות משמעותיים, בלי קוד מת, בלי קריסות.</td><td>בעיות קטנות.</td><td class="pts">4</td></tr>
+<tr class="grp"><td colspan="4">שכבה 3: הגנה ו-GitHub (40)</td></tr>
+<tr><td>3.1 שינוי חי</td><td>ביצוע נכון ועצמאי, תוך כדי הסבר.</td><td>ביצוע עם רמזים מהמורה, או רק חלק מהשינוי.</td><td class="pts">20</td></tr>
+<tr><td>3.2 שאלות על הקוד</td><td>הסבר מדויק של מה הקוד עושה, ולמה.</td><td>הסבר כללי, בלי פרטים.</td><td class="pts">15</td></tr>
+<tr><td>3.3 GitHub</td><td>commits לאורך הזמן, הודעות ברורות באנגלית, README קצר באנגלית.</td><td>commit אחד או שניים בסוף, או בלי README.</td><td class="pts">5</td></tr>
+<tr class="grp"><td colspan="3">סה"כ</td><td class="pts">100</td></tr>
+</table></div>
+<div class="note warn"><b>כלל ההגנה</b><p>סעיף משכבות 1 או 2 שלא הוסבר בהגנה, הניקוד עליו לא נרשם, גם אם הוא עובד.</p></div>
+
+<div class="done">
+  <div class="done-title">לפני שמתחילים</div>
+  <p>בחרו נושא, ושלחו למורה ב-Classroom: שם האפליקציה, מה הפריט ברשימה, וארבעת השדות שלו. אחרי האישור: repository חדש ב-GitHub, ו-commit ראשון.</p>
+</div>
+<footer>מיני פרויקט, מחצית א'. מבוסס על מדריכים 7 עד 10 בסדרת FOR DUMMIES לאנדרואיד.</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY='mini-project';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  var boxes=document.querySelectorAll('#score-list input');
+  function calc(){
+    var t=0;
+    boxes.forEach(function(b){if(b.checked)t+=Number(b.dataset.p);saved[b.dataset.k]=b.checked;});
+    var tEl=document.getElementById('total'); if(tEl) tEl.textContent=t;
+    try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+  }
+  boxes.forEach(function(b){b.checked=!!saved[b.dataset.k];b.addEventListener('change',calc);});
+  calc();
+
+  document.querySelectorAll('.codebox').forEach(function(box){
+    var pre=box.querySelector('pre');
+    var n=pre.textContent.split('\n').length;
+    var isPrompt=box.classList.contains('prompt');var long=n>8&&!isPrompt;
+    var bar=document.createElement('div');bar.className='bar';
+    var info=document.createElement('span');info.className='lines';info.textContent=isPrompt?'פרומפט להעתקה':n+' שורות';
+    bar.appendChild(info);
+    var more=null,tog=null;
+    function set(shut){
+      box.classList.toggle('shut',shut);
+      tog.textContent=shut?'פתיחת כל הקוד':'סגירה';
+      tog.setAttribute('aria-expanded',String(!shut));
+    }
+    if(long){
+      tog=document.createElement('button');tog.type='button';
+      tog.addEventListener('click',function(){set(!box.classList.contains('shut'));});
+      bar.appendChild(tog);
+      more=document.createElement('button');more.type='button';more.className='more';
+      more.textContent='יש עוד קוד, לחצו לפתיחה';
+      more.addEventListener('click',function(){set(false);});
+    }
+    var btn=document.createElement('button');btn.type='button';btn.textContent='העתקה';
+    btn.addEventListener('click',function(){
+      var text=pre.textContent;
+      function ok(){btn.textContent='הועתק';setTimeout(function(){btn.textContent='העתקה';},1500);}
+      function fallback(){
+        try{
+          var ta=document.createElement('textarea');ta.value=text;ta.style.position='absolute';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();
+        }catch(e){btn.textContent='סמנו והעתיקו ידנית';}
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);}else{fallback();}
+    });
+    bar.appendChild(btn);
+    box.insertBefore(bar,pre);
+    if(long){box.appendChild(more);set(true);}
+  });
+})();
+</script>
+</body>
+</html>
