@@ -87,3 +87,21 @@ body {
   color: #666;
   font-size: 0.9rem;
 }
+
+/* משימה מרכזית בתוכנית הלימודים (שימוש: "- {: .key-task} טקסט") */
+li.key-task {
+  background: #fff4d6;
+  border-right: 5px solid #e08a00;
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  margin: 0.4rem 0;
+  font-weight: bold;
+}
+
+li.key-task::after {
+  content: "★ משימה מרכזית · משקל גבוה בציון המחצית";
+  display: block;
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: #8a5300;
+}
