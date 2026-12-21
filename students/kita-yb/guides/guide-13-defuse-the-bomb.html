@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך 13: נטרול הפצצה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --yellow:#FFC83D; --yellow-soft:#FFF3D6;
+  --ink:#1A1A1A; --navy:#20304D;
+  --teal:#1B8A75; --teal-soft:#DCF3EC;
+  --coral:#E85B3A; --coral-soft:#FCE4DC;
+  --blue:#2F6FDB; --blue-soft:#E2EBFB;
+  --purple:#7B4FE0; --purple-soft:#EDE5FC;
+  --paper:#FFFDF7;
+  --panel:#fff; --soft:#5A6477; --line:#E4DFD0;
+  --ball-soft:var(--coral-soft); --wood:var(--yellow-soft);
+  --head:'Rubik',sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Assistant',sans-serif;font-size:16px;line-height:1.75}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px 90px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+ul,ol{padding-inline-start:22px;margin:0 0 12px}
+li{margin-bottom:6px}
+
+.hero{background:var(--yellow);border-bottom:5px solid var(--ink);padding:52px 20px 40px;margin:0 0 32px}
+.hero-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;align-items:center}
+.badge{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:5px 14px;border-radius:100px;margin-bottom:16px}
+h1{font-family:var(--head);font-weight:900;font-size:34px;line-height:1.18;margin:0 0 12px}
+.hero p{font-size:17px;font-weight:500;max-width:58ch;margin:0}
+.phone{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:12px 10px;font-size:12px;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.phone .t{font-family:var(--head);font-weight:700;font-size:17px;line-height:1.2}
+.phone .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.phone .col{border-radius:8px;padding:8px 6px}
+.phone .a{background:#FFE0B2}.phone .b{background:#B2DFDB}
+.phone .n{font-family:var(--head);font-weight:900;font-size:38px;line-height:1.1}
+.phone .bt{background:var(--navy);color:#fff;border-radius:14px;padding:3px 0;margin-top:4px;font-size:11px}
+.phone .pill{display:inline-block;background:#C62828;color:#fff;border-radius:14px;padding:3px 16px;font-size:11px}
+.phone .wh{display:inline-block;border:1.5px solid var(--ink);border-radius:14px;padding:2px 12px;margin-top:6px;font-size:11px}
+
+.intro-note{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:16px 20px;margin:-16px 0 32px;font-size:14px;box-shadow:6px 6px 0 var(--ink)}
+.intro-note b{font-weight:700}
+
+.toc-title{font-family:var(--head);font-weight:700;font-size:18px;margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:100px;padding:4px 14px;font-family:var(--head);font-weight:500;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:var(--yellow);outline:none}
+
+.section-tag{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--purple);background:var(--purple-soft);padding:3px 10px;border-radius:100px;margin:44px 0 10px}
+h2.section-title{font-family:var(--head);font-weight:900;font-size:26px;line-height:1.25;margin:0 0 14px}
+h3{font-family:var(--head);font-weight:700;font-size:18px;margin:26px 0 8px}
+
+code{font-family:var(--mono);font-size:.86em;direction:ltr;unicode-bidi:isolate;background:var(--yellow-soft);padding:1px 6px;border-radius:5px}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px;background:#fff}
+.scroll{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;margin:12px 0 20px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+.scroll table{margin:0}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--head);font-weight:700;background:var(--yellow-soft);border-bottom:2px solid var(--ink)}
+td.pts,th.pts{text-align:center;white-space:nowrap;font-weight:700}
+
+.step{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px 24px 22px;margin:0 0 28px;box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);font-family:var(--head);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:20px;margin:6px 0 12px}
+.step h3 ~ h3{margin-top:24px}
+
+pre{direction:ltr;text-align:left;background:var(--navy);color:#EAEDF3;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;overflow-x:auto;margin:0;tab-size:4}
+.codebox{margin:14px 0;border-radius:10px;overflow:hidden;background:var(--navy)}
+.codebox.shut pre{max-height:9.6em;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.2)}
+.bar .lines{color:#8FA3C8;font-family:var(--mono);font-size:12px;margin-inline-end:auto}
+.bar button,.more{font-family:var(--head);font-size:13px;font-weight:500;background:transparent;color:#EAEDF3;border:1.5px solid #EAEDF3;border-radius:100px;padding:1px 12px;cursor:pointer}
+.bar button:hover,.bar button:focus-visible,.more:hover,.more:focus-visible{background:var(--yellow);border-color:var(--yellow);color:var(--ink);outline:none}
+.more{display:none;width:100%;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;padding:7px}
+.codebox.shut .more{display:block}
+.file{direction:ltr;text-align:left;font-family:var(--mono);font-size:12.5px;color:var(--soft);margin:12px 0 -8px}
+
+.note{margin:14px 0;border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;font-size:14px;color:var(--navy)}
+.note::before{grid-column:1;grid-row:1 / span 30;width:26px;height:26px;border-radius:50%;color:#fff;font-family:var(--head);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+.note>*{grid-column:2;min-width:0}
+.note>b:first-child{font-family:var(--head);font-weight:700;font-size:13px;display:block;margin-bottom:2px}
+.note p{margin:0 0 8px}.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note.why{background:var(--teal-soft)}.note.why::before{content:"?";background:var(--teal)}.note.why>b:first-child{color:var(--teal)}
+.note.run{background:var(--blue-soft)}.note.run::before{content:"\2713";background:var(--blue)}.note.run>b:first-child{color:var(--blue)}
+.note.crash{background:#FDE2E2;border:2px solid #C62828}.note.crash::before{content:"!";background:#C62828;font-size:18px}.note.crash>b:first-child{color:#C62828;font-size:17px}.note.crash .big{color:#C62828;font-weight:700;font-size:15px}
+.note.warn{background:var(--coral-soft)}.note.warn::before{content:"!";background:var(--coral)}.note.warn>b:first-child{color:var(--coral)}
+
+details{background:var(--yellow-soft);border:2px dashed var(--ink);border-radius:14px;padding:10px 18px;margin:12px 0;font-size:14px}
+summary{cursor:pointer;font-family:var(--head);font-weight:700;font-size:15px}
+details[open] summary{margin-bottom:8px}
+
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+.dia figure{margin:0;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:16px}
+.dia figcaption{font-size:12.5px;color:var(--navy);margin-top:10px;text-align:center}
+.box{border:2px solid var(--ink);border-radius:6px;padding:6px;font-size:13px;text-align:center;font-weight:600}
+.v{display:flex;flex-direction:column;gap:6px}.h{display:flex;gap:6px;direction:ltr}
+.fa{background:var(--coral-soft)}.fb{background:var(--teal-soft)}.fw{background:var(--yellow-soft)}
+
+.goal{display:flex;gap:18px;align-items:center;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.goal .phone{width:150px;flex:none;box-shadow:none;border-radius:16px;padding:8px 7px;font-size:10px}
+.goal .phone .t{font-size:12px}
+.goal .phone .wh{font-size:9px;padding:1px 8px;margin-top:4px}
+.goal .phone .cols{direction:ltr;margin:6px 0 0;gap:0}
+.goal .phone .col{min-height:170px;border-radius:0;padding:6px 5px}
+.goal .phone .n{font-size:28px}
+.goal .phone .bt{font-size:9px;padding:2px 0}
+.goal-cap{font-size:13.5px;color:var(--navy)}
+.goal-cap b{display:block;font-family:var(--head);font-weight:700;color:var(--ink);font-size:14px;margin-bottom:2px}
+@media (max-width:520px){.goal{flex-direction:column;align-items:flex-start}}
+.task{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:22px 24px;margin:0 0 28px;box-shadow:6px 6px 0 var(--ink)}
+.task h3{font-size:20px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pts-badge{background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:4px 14px;border-radius:100px;white-space:nowrap}
+.task.adv{background:var(--purple-soft)}
+.task.adv .pts-badge{background:var(--purple);color:#fff}
+.success{font-weight:700;color:var(--teal);margin-top:8px}
+
+.score{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 22px;box-shadow:6px 6px 0 var(--ink)}
+.score label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.score label:last-child{border-bottom:0}
+.score input{width:20px;height:20px;accent-color:var(--teal)}
+.score .p{margin-inline-start:auto;font-family:var(--head);font-weight:700}
+.total{font-family:var(--head);font-weight:900;font-size:44px;line-height:1;margin-top:22px}
+.total small{font-family:'Assistant',sans-serif;font-size:15px;color:var(--soft);font-weight:400}
+
+.done{margin-top:44px;background:var(--navy);border-radius:16px;padding:32px 28px;text-align:center}
+.done .done-title{font-family:var(--head);color:var(--yellow);font-size:24px;font-weight:900;margin:0 0 8px}
+.done p{color:#EAEDF3;font-size:15px;margin:0}
+.done code{background:rgba(255,255,255,.16);color:var(--yellow)}
+footer{text-align:center;font-size:13px;color:#8B8F87;margin-top:32px}
+
+@media (max-width:620px){
+  h1{font-size:26px}.hero{padding:40px 16px 32px}
+  .hero-inner{grid-template-columns:minmax(0,1fr)}.phone{max-width:210px}
+  .step{padding:20px 18px 18px;box-shadow:4px 4px 0 var(--ink);grid-template-columns:minmax(0,1fr)}
+  .step h3{font-size:17px}.task{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+}
+
+.hero-inner{grid-template-columns:minmax(0,1fr) 300px}
+.duo{display:flex;gap:8px;align-items:center;justify-content:center}
+.duo .phone{width:128px;flex:none;padding:10px 8px;font-size:10px;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-radius:18px}
+.duo .arrow{font-family:var(--head);font-weight:900;font-size:26px}
+.phone .q{font-family:var(--head);font-weight:700;font-size:12px;line-height:1.3}
+.phone .row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.phone .row .bt{margin-top:0}
+.phone .big{font-family:var(--head);font-weight:900;font-size:24px}
+.phone.good{background:#DCF3EC}
+.phone .wh{align-self:center}
+.goal .phone{min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.goal .phone .bt{padding:3px 10px;align-self:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:13px;direction:ltr}
+.kv .k{font-family:var(--mono);background:var(--yellow-soft);border:2px solid var(--ink);border-radius:6px;padding:3px 8px}
+.kv .val{font-family:var(--mono);background:var(--teal-soft);border:2px solid var(--ink);border-radius:6px;padding:3px 8px;text-align:center}
+.stackd{display:flex;flex-direction:column;gap:4px}
+@media (max-width:620px){.hero-inner{grid-template-columns:minmax(0,1fr)}}
+
+.ai{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;font-size:12.5px;padding:3px 12px 3px 10px;border-radius:100px;border:2px solid var(--ink);vertical-align:middle;white-space:nowrap}
+.ai::before{width:18px;height:18px;border-radius:50%;color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ai.no{background:var(--coral-soft)}.ai.no::before{content:"\2715";background:var(--coral)}
+.ai.ok{background:var(--teal-soft)}.ai.ok::before{content:"\2713";background:var(--teal)}
+.ai.must{background:var(--purple-soft)}.ai.must::before{content:"\2605";background:var(--purple)}
+.step .ai,.task>.ai{margin-bottom:6px}
+.legend{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:6px 18px;margin:12px 0 20px}
+.legend>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.legend>div:last-child{border-bottom:0}
+.codebox.prompt{background:var(--purple-soft);border:2px solid var(--purple)}
+.codebox.prompt pre{direction:rtl;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Assistant',sans-serif;font-size:14.5px;line-height:1.7;background:transparent;color:var(--ink)}
+.codebox.prompt .bar{border-bottom:1px solid var(--purple)}
+.codebox.prompt .bar .lines{color:var(--purple);font-family:var(--head);font-weight:700}
+.codebox.prompt .bar button{color:var(--ink);border-color:var(--ink)}
+.rbs{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:10.5px}
+.rb{display:flex;align-items:center;gap:6px;text-align:right}
+.rb::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:#fff;flex:none;box-sizing:border-box}
+.rb.on::before{background:radial-gradient(circle,var(--ink) 0 38%,#fff 42%)}
+.dia .rb{font-weight:500;font-size:13px}
+.goal .phone .rbs{align-self:stretch;padding:0 6px}
+
+.et{border-bottom:2px solid var(--ink);text-align:right;padding:1px 3px;font-size:10.5px;align-self:stretch;margin:0 4px}
+.et.hint{color:#8B8F87}
+.et.big-et{font-size:16px;padding:6px 8px;margin:6px 0;background:#fff}
+.phone.dim{background:#8C929C;display:flex;align-items:center;justify-content:center}
+.dlg{background:#fff;border-radius:8px;padding:9px 9px 7px;text-align:right;font-size:10px;line-height:1.45;border:2px solid var(--ink)}
+.dlg .dt{font-family:var(--head);font-weight:700;font-size:11.5px;margin-bottom:3px}
+.dlg .db{display:flex;gap:12px;justify-content:flex-end;font-family:var(--head);font-weight:700;color:var(--teal);margin-top:7px}
+.dia-phone{width:440px;max-width:100%;margin:0 auto;min-height:170px;box-shadow:none;padding:14px}
+.dia-phone .dlg{font-size:13px;padding:12px}
+.dia-phone .dlg .dt{font-size:15px}
+.dia-phone .db{gap:18px}
+.lbl{display:inline-block;font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--purple);background:var(--purple-soft);border-radius:4px;padding:0 5px;direction:ltr;vertical-align:middle}
+
+.verify{background:var(--yellow-soft);border:3px solid var(--ink);border-radius:18px;padding:18px 22px 16px;margin:0 0 28px;box-shadow:6px 6px 0 var(--yellow)}
+.verify .v-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.verify .v-title{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:18px}
+.verify .v-title::before{content:"\1F5E3";content:"";width:26px;height:26px;border-radius:50%;background:var(--ink);flex:none;
+  -webkit-mask:none;display:inline-block;background-image:radial-gradient(circle at 50% 38%,var(--yellow) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 92%,var(--yellow) 0 38%,transparent 39%)}
+.verify p{font-size:15px}
+.verify .v-foot{color:var(--navy);font-size:14px;margin-bottom:0}
+.verify ul{font-size:15px;margin-bottom:0}
+.verify.inner{margin:16px 0 0;box-shadow:none;border-width:2px;padding:14px 16px 10px}
+.verify.inner .v-title{font-size:16px}
+.dialpad{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-family:var(--head);font-weight:700;font-size:11px;padding:0 8px}
+.dialpad span{background:var(--yellow-soft);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.callbtn{align-self:center;background:#2B8A3E;color:#fff;border-radius:14px;padding:3px 16px;font-size:10px;font-weight:700}
+.imp{background:#fff;border:1.5px solid var(--line);border-radius:8px;margin:8px 0 10px;font-size:13px;overflow:hidden;text-align:left}
+.imp-h{font-weight:700;text-align:center;padding:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+.imp-r{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;color:var(--ink)}
+.imp-r i{color:var(--soft);font-style:normal}
+.imp-r b{font-family:var(--head);font-weight:700;color:var(--coral)}
+.imp-r.ok{background:var(--teal-soft);outline:2px solid var(--teal);outline-offset:-2px}
+.imp-r.ok b{color:var(--teal)}
+
+.grows{display:flex;flex-direction:column;gap:5px;align-self:stretch;padding:0 4px}
+.gr{display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;align-items:end;text-align:right;font-size:10px}
+.gr.hd{font-family:var(--head);font-weight:700;color:var(--soft);font-size:9.5px}
+.gr .et{margin:0;text-align:center;font-family:var(--mono)}
+.et.bad{border-bottom-color:var(--coral);color:var(--coral)}
+.et.bad.hint{color:#B9A79F}
+.errpop{align-self:center;background:var(--coral);color:#fff;font-family:var(--head);font-weight:700;font-size:9.5px;border-radius:6px;padding:2px 8px;margin-top:-2px}
+.res{font-family:var(--head);font-weight:700;font-size:12px;color:var(--teal)}
+.goal .phone .res{font-size:11px}
+.goal .phone .grows{padding:0 2px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;direction:rtl}
+.flow .box{padding:8px 10px;min-width:0}
+.flow .sub{font-weight:400;font-size:12px}
+.fa-ar{font-size:12px;text-align:center;font-weight:600;line-height:1.5}
+.fa-ar code{font-size:11px}
+.v-id{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:2px 10px;border-radius:100px;margin-inline-end:8px;vertical-align:middle}
+
+.cloud{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:6px 6px 0 var(--ink);min-width:170px}
+.goal .cloud{box-shadow:none;flex:none}
+.cloud-h{font-family:var(--head);font-weight:700;font-size:13px;color:#C25E00;margin-bottom:2px}
+.cloud-path{font-family:var(--mono);font-size:11px;color:var(--soft);margin-bottom:6px;text-align:left}
+.cloud .kv{font-size:11px;gap:4px 6px}
+.cloud .kv .k,.cloud .kv .val{padding:2px 6px;border-width:1.5px}
+.tl{display:flex;flex-direction:column;gap:8px;max-width:560px;margin:0 auto}
+.tl-row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center}
+.tl-t{font-family:var(--mono);font-size:12px;color:var(--soft);text-align:right}
+.tl-b{border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-size:14px}
+.tree{font-family:var(--mono);font-size:13px;line-height:1.9;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 14px;max-width:360px;margin:0 auto;text-align:left}
+.tree .t1{padding-left:22px}.tree .t2{padding-left:44px}
+.tree .fd{font-weight:500}
+.tree .hl{background:var(--teal-soft);border-radius:4px;font-weight:500}
+.note .scroll td code{word-break:break-all}
+p code,li code{overflow-wrap:anywhere;display:inline-block;max-width:100%;vertical-align:baseline;line-height:1.5}
+@media (max-width:620px){.duo{flex-wrap:wrap}.cloud{min-width:0}.badge{white-space:normal;max-width:100%}}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--head);font-size:15px;border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px;margin:10px 0 12px;width:fit-content;max-width:100%}
+.where .w-k{font-weight:500;color:var(--soft)}
+.where b{font-weight:700}
+.where.as{background:#DFF3E4}
+.where.fb{background:#FFE6C7}
+.where.both{background:#FFF3D6}
+.where.win{background:#E3ECFA}
+.note.call{background:#FFF3D6;border:2.5px solid var(--ink)}.note.call::before{content:"✋";background:var(--yellow);color:var(--ink)}.note.call>b:first-child{color:var(--ink)}
+.v-hint{font-size:14px;color:var(--navy);font-style:italic;margin:6px 0 2px}
+
+.lv{align-self:stretch;display:flex;flex-direction:column;text-align:right;border-top:1px solid var(--line)}
+.lv .r{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:3px 4px;font-size:9.5px}
+.lv .r b{display:block;font-family:var(--head);font-weight:700;font-size:10px;line-height:1.25}
+.lv .r i{display:block;font-style:normal;color:var(--soft);font-size:8.5px;line-height:1.25}
+.lv .r .d{font-family:var(--mono);font-size:9px;color:var(--soft);flex:none}
+.lv.plain .r{font-size:10px;padding:4px}
+.lv .r.ugly{font-family:var(--mono);font-size:7.5px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.lv .r.sel{background:var(--yellow-soft)}
+.toast{align-self:center;background:#3C3C3C;color:#fff;border-radius:12px;padding:3px 10px;font-size:9.5px}
+.duo .lv .r b{font-size:9px}.duo .lv .r i{font-size:8px}
+
+.duo .phone .et{font-size:9px}
+.goal .phone .et{font-size:10px}
+.lv .r .d{white-space:nowrap;direction:rtl;unicode-bidi:isolate;font-family:var(--head)}
+
+details.howto{font-size:16px;padding:12px 20px;margin:36px 0 0;background:#fff}
+details.howto>summary{font-size:17px}
+details.howto .section-tag{margin-top:18px}
+
+.rowpic{max-width:420px;margin:8px 0 12px}
+.rp-outer{border:2px dashed var(--ink);border-radius:10px;padding:6px 8px;background:#fff}
+.rp-row{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.rp-col{flex:1;border:1.5px dashed var(--purple);border-radius:6px;padding:4px 8px}
+.rp-t{font-family:var(--head);font-weight:700;font-size:16px}
+.rp-a{font-size:13px;color:#757575}
+.rp-p{border:1.5px dashed var(--purple);border-radius:6px;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;white-space:nowrap;font-size:14px}
+.rowpic .lbl{font-size:10px}
+
+.brow{display:flex;gap:3px;align-self:stretch;direction:ltr}
+.brow span{flex:1;border:1.5px solid var(--ink);border-radius:6px;padding:2px 0;font-size:8.5px;background:#fff}
+.brow span.on{background:var(--yellow)}
+.frag{direction:ltr;align-self:stretch;border:2px dashed var(--purple);border-radius:8px;background:#EFEBE9;padding:6px 4px;display:flex;flex-direction:column;gap:2px;font-size:9.5px}
+.frag.small{background:var(--purple-soft);padding:4px}
+.frag .fn{font-family:var(--head);font-weight:700;font-size:14px}
+.frag .fb{align-self:center;background:var(--navy);color:#fff;border-radius:10px;padding:2px 10px;margin-top:3px;font-size:9px}
+.duo .frag .fn{font-size:11px}.duo .frag{font-size:8.5px}
+.nest{max-width:420px;margin:0 auto}
+.n-act{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.n-row{display:flex;gap:4px;direction:ltr}.n-row span{flex:1;text-align:center;border:1.5px solid var(--ink);border-radius:6px;font-size:12px;padding:2px 0}
+.n-cont{border:2px dashed var(--blue);border-radius:10px;padding:6px 8px;background:var(--blue-soft)}
+.n-frag{border:2px dashed var(--purple);border-radius:8px;background:#EFEBE9;padding:10px;text-align:center;font-family:var(--head);font-weight:700;margin-top:4px}
+.nest .lbl{display:block;width:fit-content;margin-bottom:4px;font-size:10.5px}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:4px;direction:ltr}
+.cl{display:flex;flex-direction:column;gap:4px;direction:ltr}
+.cc{border:1.5px solid var(--ink);border-radius:8px;background:#F1F1F1;padding:3px 4px;text-align:center;font-size:9px;line-height:1.25}
+.cc.on{background:#C8F7D4;border-color:#16A34A}
+.cc .e{font-size:20px;line-height:1.15}
+.cc .nm{font-family:var(--head);font-weight:700;font-size:10px}
+.cc .bb{display:flex;gap:3px;justify-content:center;margin-top:2px}
+.cc .bb span{border:1px solid var(--ink);border-radius:5px;padding:0 4px;font-size:8px;background:#fff}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:10px;direction:ltr;margin:4px 0}
+.cc,.cg>*{min-width:0}
+.toprow .btn{border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;background:#fff}
+.duo .phone{width:170px}
+
+.phone.dark{background:#212121;color:#fff;width:150px;direction:ltr}
+.phone.dark .big{font-size:40px;line-height:1.2}
+.phone.dark .clock{font-family:var(--head);font-weight:800;font-size:32px;color:#FF5252;line-height:1.1}
+.phone.dark .sm{font-size:10px;margin:4px 0}
+.phone.dark .field{border-bottom:1.5px solid #9E9E9E;color:#9E9E9E;width:70%;margin:6px auto;font-size:11px}
+.phone.dark .btn{background:#7C4DFF;color:#fff;border-radius:100px;padding:3px 0;width:75%;margin:5px auto 0;font-size:11px;font-weight:700}
+.quiz{background:#EEF2FF;border:3px solid var(--ink);border-radius:14px;padding:14px 18px;margin:22px 0;box-shadow:6px 6px 0 var(--ink)}
+.quiz .sc-head{display:inline-block;background:#3949AB;color:#fff;font-family:var(--head);font-weight:700;font-size:14px;padding:3px 12px;border-radius:100px;margin-bottom:8px}
+.quiz .qq{margin:0 0 10px;font-weight:600}
+.quiz .opts{display:flex;flex-direction:column;gap:8px}
+.quiz .opt{font:inherit;text-align:right;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.quiz .opt:hover{background:#F5F7FF}
+.quiz .opt .why{display:none;font-weight:400;font-size:14px;margin-top:6px;padding-top:6px;border-top:1px dashed #999}
+.quiz .opt.chosen .why{display:block}
+.quiz .opt.chosen.right{background:#DCFCE7;border-color:#16A34A}
+.quiz .opt.chosen.wrong{background:#FDE2E2;border-color:#C62828}
+.quiz .opt.chosen.right::before{content:"✓ ";color:#16A34A;font-weight:700}
+.quiz .opt.chosen.wrong::before{content:"✗ ";color:#C62828;font-weight:700}
+.quiz .qfull{margin-top:10px;background:#fff;border:2px dashed #3949AB;border-radius:10px;padding:8px 12px}
+.quiz .qafter{margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">מדריך עצמאי · CountDownTimer · onTick · onFinish · cancel</span>
+      <h1>מדריך 13: נטרול הפצצה</h1>
+      <p>לפצצה יש 30 שניות. הקוד שלה הוא מספר מ-1 עד 30. כל ניחוש שגוי מקבל רמז, "גבוה יותר" או "נמוך יותר", ועולה לכם 3 שניות. תספיקו?</p>
+    </div>
+    <div class="duo" role="img" aria-label="איור: שני מסכים כהים. בראשון פצצה, הספרה 17 באדום, רמז Go higher, שדה לקוד וכפתור Defuse. בשני סימן וי ירוק והטקסט Defused with 9 seconds left">
+      <div class="phone dark"><div class="big">💣</div><div class="clock">17</div><div class="sm">12 is too low. Go higher ⬆</div><div class="field">Code</div><div class="btn">Defuse</div></div>
+      <div class="arrow">←</div>
+      <div class="phone dark"><div class="big">✅</div><div class="clock">9</div><div class="sm">Defused with 9 seconds left!</div><div class="btn">New Game</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="intro-note">
+    <b>מה בונים היום:</b> פרויקט חדש ועצמאי, <code>MyBomb</code>, עם מסך אחד: טיימר שסופר לאחור, שדה לניחוש, רמזים, עונש של זמן על טעות, ומשחק חדש בלחיצה. ‏<b>המורה לא בכיתה.</b> אין קודים, אין נקודות אימות מול המורה, והמדריך לא נעול. במקומן יש חידונים קצרים, "בדקו את עצמכם". הם לא נספרים בציון, אבל <b>בשיעור הבא כל אחד ייענה בעל-פה על שאלה אחת מהם</b>.
+  </div>
+
+<nav aria-labelledby="toc-title">
+  <div class="toc-title" id="toc-title">חלקי המסמך</div>
+  <ul class="toc">
+    <li><a href="#warm">1 - הכנה</a></li>
+    <li><a href="#theory">2 - הסבר</a></li>
+    <li><a href="#build">3 - בונים צעד-צעד</a></li>
+    <li><a href="#ext">4 - הרחבה</a></li>
+    <li><a href="#score">5 - הניקוד שלי</a></li>
+  </ul>
+</nav>
+
+<details class="howto"><summary>איך עובדים היום, בלי המורה</summary>
+<span class="section-tag">ניקוד</span>
+<h2 class="section-title" id="points">איך צוברים נקודות</h2>
+<div class="scroll"><table>
+<tr><th>חלק</th><th>מה עושים</th><th class="pts">נקודות</th></tr>
+<tr><td>הכנה</td><td>פרויקט, מסך ו-initViews</td><td class="pts">10</td></tr>
+<tr><td>הפרויקט</td><td>חמישה צעדים: טיימר, פיצוץ, נטרול, רמזים ועונש, משחק חדש</td><td class="pts">70</td></tr>
+<tr><td>הרחבה</td><td>עשר השניות האחרונות, ועצירה ביציאה</td><td class="pts">20</td></tr>
+</table></div>
+<h3>החידונים "בדקו את עצמכם"</h3>
+<p>אחרי כל צעד יש שאלה קצרה עם כמה תשובות, ורק אחת נכונה. החידון לא נספר בציון. <b>לכל תשובה יש הסבר</b>, גם לשגויות. ההסבר של תשובה שגויה מסביר בדיוק את הטעות שהיא מייצגת. בשתי שאלות תתבקשו <b>לנחש לפני ניסוי</b>: קודם בוחרים מה יקרה, ואז מריצים ורואים. בשיעור הבא, כל אחד ייענה בעל-פה על שאלה אחת מהחידונים, אז כדאי להבין ולא רק ללחוץ.</p>
+<div class="note warn"><b>נתקעתם?</b><p>קודם: Logcat (ראו בתחילת חלק 3). אחר כך: שאלו חבר או חברה. לא ממשיכים לצעד הבא עם אפליקציה שלא רצה.</p></div>
+</details>
+
+<span class="section-tag">חלק 1</span>
+<h2 class="section-title" id="warm">הכנה: פרויקט ומסך</h2>
+<ol>
+  <li><b>צרו פרויקט חדש</b> בשם <code>MyBomb</code>. תבנית <code>Empty Views Activity</code>, שפה <code>Java</code>, ‏Minimum SDK ‏<code>API 26</code>, ‏Build configuration language ‏<code>Groovy DSL</code>.</li>
+  <li><b>repository חדש</b>, ‏<code>MyBomb</code>, כמו בכל פרויקט. תזכורת: <a href="https://amit4change.com/guides/android-for-dummies/GitHub_Guide.html" target="_blank" rel="noopener">מדריך GitHub</a>.</li>
+  <li><b>המסך.</b> פתחו את <code>activity_main.xml</code> במצב Code, מחקו הכול, והדביקו את ה-XML שברמז. הוא שלם, עם כל ה-id-ים.</li>
+  <li><b>משתנים ו-initViews.</b> ב-<code>MainActivity</code>: משתני מחלקה לששת הרכיבים, ‏<code>tvBomb</code>, ‏<code>tvTimer</code>, ‏<code>tvHint</code>, ‏<code>etGuess</code>, ‏<code>btnDefuse</code>, ‏<code>btnNewGame</code>, ופעולת עזר <code>initViews()</code> עם כל ה-<code>findViewById</code>, שנקראת מ-<code>onCreate</code>.</li>
+</ol>
+<details><summary>ה-XML של המסך, להעתקה</summary>
+<div class="file">res/layout/activity_main.xml</div>
+<div class="codebox"><pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp"
+    android:background="#212121"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="DEFUSE THE BOMB"
+        android:textColor="#FFFFFF"
+        android:textSize="26sp"
+        android:textStyle="bold" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvBomb"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="💣"
+        android:textSize="96sp" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvTimer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="30"
+        android:textColor="#FF5252"
+        android:textSize="64sp"
+        android:textStyle="bold" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Enter a code from 1 to 30"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" /&gt;
+
+    &lt;EditText
+        android:id="@+id/etGuess"
+        android:layout_width="160dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:hint="Code"
+        android:inputType="number"
+        android:maxLength="2"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#9E9E9E"
+        android:textSize="24sp" /&gt;
+
+    &lt;Button
+        android:id="@+id/btnDefuse"
+        android:layout_width="160dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Defuse" /&gt;
+
+    &lt;Button
+        android:id="@+id/btnNewGame"
+        android:layout_width="160dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="New Game" /&gt;
+&lt;/LinearLayout&gt;</pre></div>
+<p><code>inputType="number"</code> מציג מקלדת של ספרות בלבד. ‏<code>maxLength="2"</code> לא נותן להקליד יותר משתי ספרות. כך <code>Integer.parseInt</code> תמיד יקבל מספר קטן.</p>
+</details>
+<details><summary>רמז: initViews, ואיפה כל חלק נמצא</summary>
+<p>שלושה חלקים, בשלושה מקומות שונים ב-<code>MainActivity.java</code>. הקוד שכבר נמצא שם נשאר:</p>
+<div class="file">MainActivity.java (השלד, לא להחליף את כל הקובץ)</div>
+<div class="codebox open skel"><pre>public class MainActivity extends AppCompatActivity {
+
+    // (1) fields: right after the class line
+    TextView tvBomb, tvTimer, tvHint;
+    EditText etGuess;
+    Button btnDefuse, btnNewGame;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // ... the lines Android Studio created stay here ...
+
+        initViews();   // (3) call it, after the existing lines
+    }
+
+    // (2) the method: after onCreate ends, outside it
+    void initViews() {
+        tvBomb = findViewById(R.id.tvBomb);
+        tvTimer = findViewById(R.id.tvTimer);
+        tvHint = findViewById(R.id.tvHint);
+        etGuess = findViewById(R.id.etGuess);
+        btnDefuse = findViewById(R.id.btnDefuse);
+        btnNewGame = findViewById(R.id.btnNewGame);
+    }
+}</pre></div>
+<p><b>(1)</b> המשתנים נכתבים בתחילת המחלקה, מתחת לשורה <code>public class MainActivity</code>, ולא בתוך מתודה. כך כל המתודות במחלקה רואות אותם.</p>
+<p><b>(2)</b> הפעולה <code>initViews()</code> נכתבת <b>אחרי</b> הסוגר <code>}</code> שסוגר את <code>onCreate</code>, ולפני הסוגר האחרון של המחלקה.</p>
+<p><b>(3)</b> הקריאה <code>initViews();</code> נכתבת <b>בתוך</b> <code>onCreate</code>, אחרי השורות שכבר היו שם. היא חייבת לבוא אחרי <code>setContentView</code>: לפני שהמסך נטען, אין רכיבים למצוא.</p>
+</details>
+
+<div class="note run"><b>סיימתם את ההכנה כש...</b><p>האפליקציה רצה, ורואים מסך כהה עם 💣, ‏30 באדום, רמז, שדה וכפתורים, שעוד לא עושים כלום. עשו Commit ו-Push.</p></div>
+
+<span class="section-tag">חלק 2</span>
+<h2 class="section-title" id="theory">הסבר: CountDownTimer</h2>
+<h3>טיימר של מטבח, עם שני צלצולים</h3>
+<p>דמיינו טיימר של מטבח, שמצלצל צלצול קטן בכל שנייה, וצלצול גדול בסוף. זה בדיוק <code>CountDownTimer</code>: מגדירים לו כמה זמן בסך הכול וכל כמה זמן לצלצל, ונותנים לו שתי מתודות, אחת לכל צלצול.</p>
+<div class="codebox"><pre>        new CountDownTimer(30000, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                // every second: how much time is left?
+            }
+
+            @Override
+            public void onFinish() {
+                // time is up
+            }
+        }.start();</pre></div>
+<div class="scroll"><table>
+<tr><th>חלק</th><th>מה הוא אומר</th></tr>
+<tr><td><code>30000</code></td><td>הזמן הכולל, ב<b>מילישניות</b>. 1000 מילישניות הן שנייה, ולכן 30000 הן 30 שניות.</td></tr>
+<tr><td><code>1000</code></td><td>כל כמה זמן קוראים ל-<code>onTick</code>. כאן: כל שנייה.</td></tr>
+<tr><td><code>onTick(millisUntilFinished)</code></td><td>הצלצול הקטן. מקבלים כמה מילישניות נשארו.</td></tr>
+<tr><td><code>onFinish()</code></td><td>הצלצול הגדול. נקרא פעם אחת, כשהזמן נגמר.</td></tr>
+<tr><td><code>start()</code></td><td>מפעיל. בלי <code>start</code>, הטיימר קיים אבל לא סופר.</td></tr>
+<tr><td><code>cancel()</code></td><td>עוצר לגמרי. ‏<code>onFinish</code> לא ייקרא.</td></tr>
+</table></div>
+<p>הצורה <code>new CountDownTimer(...) { ... }</code> מוכרת לכם: זה בדיוק כמו <code>new View.OnClickListener() { ... }</code>. יוצרים אובייקט, ובאותו מקום כותבים את המתודות שלו.</p>
+<h3>שני דברים שהטיימר לא יודע לעשות</h3>
+<p><b>1. אי אפשר לשנות לו את הזמן.</b> לטיימר שכבר רץ אין מתודה "תוריד 3 שניות". כדי לקצר, עוצרים אותו עם <code>cancel()</code>, ויוצרים טיימר <b>חדש</b> עם הזמן שנשאר. כך נעשה בצעד 4.</p>
+<p><b>2. הוא לא עוצר לבד.</b> טיימר שהפעלתם ממשיך לרוץ עד הסוף, גם אם יצרתם טיימר נוסף, וגם אם יצאתם מהמסך. מי שהפעיל, אחראי לעצור. את זה תגלו בעצמכם בצעד 5.</p>
+
+<span class="section-tag">חלק 3</span>
+<h2 class="section-title" id="build">בונים צעד-צעד</h2>
+<p>אחרי כל תיבה כחולה של "הריצו ובדקו" מריצים ובודקים. לא ממשיכים הלאה עם שגיאה. וכשזה עובד, Commit ו-Push.</p>
+<div class="note warn"><b>האפליקציה קורסת?</b><p>פתחו את Logcat. בשורת החיפוש מחקו את מה שכתוב, וכתבו <code>FATAL</code>. מתחת ל-<code>FATAL EXCEPTION</code> קראו שתי שורות: את השורה שמסבירה מה קרה, ואת השורה הראשונה שמתחילה ב-<code>at com.example.mybomb</code>. השורה הזו היא הקוד שלכם, ולחיצה עליה קופצת לשורה שקרסה.</p></div>
+
+<div class="step"><div class="num">1</div><div>
+<h3>הטיימר סופר</h3>
+<p>ב-<code>MainActivity</code>, הוסיפו שלושה משתני מחלקה. הראשון הוא קבוע (<code>final</code>), הזמן ההתחלתי:</p>
+<div class="codebox"><pre>    final long START_TIME = 30000;
+
+    CountDownTimer timer;
+    long timeLeft;</pre></div>
+<p>הוסיפו מחוץ ל-<code>onCreate</code> מתודה שמפעילה טיימר:</p>
+<div class="file">MainActivity.java (מתודה מחוץ ל-onCreate)</div>
+<div class="codebox"><pre>    void startTimer(long millis) {
+        timer = new CountDownTimer(millis, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                timeLeft = millisUntilFinished;
+                long seconds = millisUntilFinished / 1000;
+                tvTimer.setText(seconds + "");
+            }
+
+            @Override
+            public void onFinish() {
+            }
+        };
+        timer.start();
+    }</pre></div>
+<p>ובסוף <code>onCreate</code>, אחרי <code>initViews();</code>: ‏<code>startTimer(START_TIME);</code></p>
+<div class="note warn"><b>CountDownTimer באדום?</b><p><code>Alt+Enter</code>, ו-<code>android.os.CountDownTimer</code>.</p></div>
+<div class="note why"><b>מה כתבנו פה</b><p><code>startTimer</code> מקבל כמה מילישניות לספור, יוצר טיימר, שומר אותו במשתנה <code>timer</code> כדי שנוכל לעצור אותו אחר כך, ומפעיל אותו. בכל שנייה <code>onTick</code> שומר ב-<code>timeLeft</code> כמה זמן נשאר, ומציג את הזמן בשניות. ‏<code>seconds + ""</code> הופך מספר לטקסט, כי <code>setText</code> עם מספר לבד מחפש משאב ב-<code>R.string</code>, ויקרוס.</p></div>
+<div class="note run"><b>הריצו ובדקו, ושימו לב למספר הראשון</b><p>המספר יורד כל שנייה. <b>מה המספר הראשון שמופיע?</b> הסתכלו טוב מיד כשהאפליקציה עולה.</p></div>
+<div class="note why"><b>גלו בעצמכם</b><p>הספירה מתחילה ב-29 ולא ב-30. למה? הוסיפו זמנית, בשורה הראשונה בתוך <code>onTick</code>:</p></div>
+<div class="codebox"><pre>                Log.d("BOMB", "ms: " + millisUntilFinished);</pre></div>
+<div class="note warn"><b>Log באדום?</b><p><code>Alt+Enter</code>, ו-<code>android.util.Log</code>.</p></div>
+<p>הריצו, וב-Logcat, בשורת החיפוש, כתבו <code>tag:BOMB</code>. מה המספר הראשון שמופיע שם?</p>
+<p>התיקון: ב-<code>onTick</code>, החליפו את השורה של <code>seconds</code> בשורה הזו:</p>
+<div class="codebox"><pre>                long seconds = (millisUntilFinished + 999) / 1000;</pre></div>
+<p>הריצו שוב: עכשיו מתחילים ב-30. את שורת ה-Log אפשר למחוק.</p>
+</div></div>
+
+<div class="quiz">
+  <div class="sc-head">בדקו את עצמכם · שאלה 1</div>
+  <p class="qq">למה, בלי התיקון, הספירה התחילה ב-29?</p>
+  <div class="opts"><button type="button" class="opt" data-ok="0">הטיימר מתחיל לספור רק אחרי שנייה אחת<span class="why">לא. הקריאה הראשונה ל-<code>onTick</code> מגיעה כמעט מיד, כמה מילישניות אחרי <code>start()</code>. ראיתם את זה ב-Logcat.</span></button><button type="button" class="opt" data-ok="1">הקריאה הראשונה מגיעה עם קצת פחות מ-30000, למשל 29996, וחילוק של מספרים שלמים זורק את השבר<span class="why">נכון.</span></button><button type="button" class="opt" data-ok="0"><code>START_TIME</code> צריך להיות 31000<span class="why">זה רק היה מסתיר את הבעיה: הספירה הייתה מתחילה ב-30, אבל המשחק היה נמשך 31 שניות.</span></button><button type="button" class="opt" data-ok="0"><code>setText</code> מעגל מספרים כלפי מטה<span class="why"><code>setText</code> לא מעגל כלום, הוא מציג את מה שקיבל. העיגול קרה שורה לפני, בחילוק.</span></button></div>
+  <div class="qfull" hidden><b>ההסבר המלא:</b> 29996 חלקי 1000 הוא 29.996, וחילוק של <code>long</code> ב-<code>long</code> זורק את השבר, ולכן מתקבל 29. הוספת 999 "מעגלת למעלה": 29996 ועוד 999 הם 30995, ואחרי החילוק מתקבל 30. למה 999 ולא 1000? עם 1000, ערך שנופל בדיוק על שנייה שלמה, למשל 29000, היה מוצג כ-30 במקום 29.</div>
+</div>
+
+<div class="step"><div class="num">2</div><div>
+<h3>בום: onFinish</h3>
+<p>לפצצה צריך קוד סודי. הוסיפו משתני מחלקה:</p>
+<div class="codebox"><pre>    final int MAX_CODE = 30;
+
+    int secretCode;
+    Random random = new Random();</pre></div>
+<p>ב-<code>onCreate</code>, <b>לפני</b> השורה <code>startTimer(START_TIME);</code>, הוסיפו שורה שמגרילה קוד:</p>
+<div class="codebox"><pre>        secretCode = random.nextInt(MAX_CODE) + 1;</pre></div>
+<p>הוסיפו מתודה שמפוצצת:</p>
+<div class="file">MainActivity.java (מתודה מחוץ ל-onCreate)</div>
+<div class="codebox"><pre>    void explode() {
+        tvBomb.setText("💥");
+        tvHint.setText("BOOM! The code was " + secretCode);
+        btnDefuse.setEnabled(false);
+    }</pre></div>
+<p>ובתוך <code>onFinish</code> הריק, כתבו:</p>
+<div class="codebox"><pre>                timeLeft = 0;
+                tvTimer.setText("0");
+                explode();</pre></div>
+<div class="note warn"><b>Random באדום?</b><p><code>Alt+Enter</code> ← <code>Import class</code>. ‏Android Studio מציע שתי אפשרויות: בחרו <b><code>java.util.Random</code></b>. האפשרות השנייה, <code>kotlin.random.Random</code>, שייכת לשפה אחרת (Kotlin), ואין לה בנאי רגיל, ולכן <code>new Random()</code> יהיה באדום.</p></div>
+<div class="note why"><b>מה כתבנו פה</b><p><code>random.nextInt(30)</code> מחזיר מספר מ-0 עד 29. ‏<code>+ 1</code> מזיז את הטווח ל-1 עד 30. ‏<code>setEnabled(false)</code> מכבה את כפתור Defuse: אחרי פיצוץ אין מה לנטרל. ‏<code>onTick</code> האחרון מגיע כשנשארה בערך שנייה, ולכן את ה-0 כותבים בעצמנו, ב-<code>onFinish</code>.</p></div>
+<div class="note run"><b>הריצו ובדקו</b><p>חכו 30 שניות: מופיעים 💥, ‏0, והקוד הסודי. כפתור Defuse אפור, ואי אפשר ללחוץ עליו.</p></div>
+</div></div>
+
+<div class="quiz">
+  <div class="sc-head">בדקו את עצמכם · שאלה 2</div>
+  <p class="qq">מה ישתנה אם ניצור את הטיימר עם <code>new CountDownTimer(millis, 500)</code>?</p>
+  <div class="opts"><button type="button" class="opt" data-ok="0">המשחק יימשך 15 שניות<span class="why">לא. את הזמן הכולל קובע רק הפרמטר הראשון. השני קובע כל כמה זמן נקראת <code>onTick</code>.</span></button><button type="button" class="opt" data-ok="0"><code>onFinish</code> תיקרא פעמיים<span class="why"><code>onFinish</code> נקראת תמיד פעם אחת בדיוק, בסוף.</span></button><button type="button" class="opt" data-ok="0">המספרים יירדו פי שניים מהר<span class="why">המספר מחושב מ-<code>millisUntilFinished</code>, שיורד בקצב של שעון אמיתי. כל מספר פשוט יוצג פעמיים ברצף.</span></button><button type="button" class="opt" data-ok="1"><code>onTick</code> תיקרא בערך 60 פעמים במקום 30, והמסך ייראה כמעט אותו דבר<span class="why">נכון.</span></button></div>
+  <div class="qfull" hidden><b>ההסבר המלא:</b> הפרמטר הראשון הוא הזמן הכולל, והשני הוא המרווח בין הצלצולים הקטנים. עם 500, יש צלצול כל חצי שנייה, אבל החישוב של השניות נותן את אותו מספר פעמיים ברצף. ‏<code>onFinish</code> עדיין נקראת פעם אחת, אחרי 30 שניות.</div>
+</div>
+
+<div class="step"><div class="num">3</div><div>
+<h3>נטרול: הקוד הנכון עוצר את הטיימר</h3>
+<p>הוסיפו שתי מתודות. הראשונה בודקת ניחוש, והשנייה מנטרלת:</p>
+<div class="file">MainActivity.java (מתודות מחוץ ל-onCreate)</div>
+<div class="codebox"><pre>    void checkGuess() {
+        String text = etGuess.getText().toString();
+        if (text.isEmpty()) {
+            Toast.makeText(this, "Enter a code first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        int guess = Integer.parseInt(text);
+        etGuess.setText("");
+
+        if (guess == secretCode) {
+            defuse();
+        }
+    }
+
+    void defuse() {
+        timer.cancel();
+        tvBomb.setText("✅");
+        tvHint.setText("Defused with " + (timeLeft + 999) / 1000 + " seconds left!");
+        btnDefuse.setEnabled(false);
+    }</pre></div>
+<p>ובסוף <code>onCreate</code>, מאזין לכפתור:</p>
+<div class="codebox"><pre>        btnDefuse.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                checkGuess();
+            }
+        });</pre></div>
+<div class="note why"><b>מה כתבנו פה</b><p>אם השדה ריק, <code>Integer.parseInt("")</code> היה קורס. לכן בודקים קודם, ויוצאים עם <code>return</code>. ‏<code>this</code> ב-Toast הוא ה-Activity, כי <code>checkGuess</code> היא מתודה של ה-Activity, ולא של מאזין. ב-<code>defuse</code>, השורה הראשונה, <code>timer.cancel()</code>, עוצרת את הספירה.</p></div>
+<div class="note run"><b>הריצו ובדקו</b><p>אין עדיין רמזים, אז כדי לבדוק "רמו" קצת: הוסיפו זמנית ב-<code>onCreate</code>, אחרי השורה שמגרילה את <code>secretCode</code>, הודעה שמציגה את הקוד על המסך:</p></div>
+<div class="codebox"><pre>        Toast.makeText(this, "Secret code: " + secretCode, Toast.LENGTH_LONG).show();</pre></div>
+<p>הריצו. בתחתית המסך מופיעה לכמה שניות ההודעה עם הקוד. הקלידו אותו ולחצו Defuse: מופיע ✅, והספירה נעצרת. מספר אחר: לא קורה כלום. זה התפקיד של הצעד הבא.</p>
+<div class="quiz">
+  <div class="sc-head">נחשו לפני הניסוי · שאלה 3</div>
+  <p class="qq">דמיינו שמחקתם את <code>timer.cancel();</code> מ-<code>defuse</code>, ונטרלתם את הפצצה. מה יקרה אם תחכו?</p>
+  <div class="opts"><button type="button" class="opt" data-ok="0">כלום. ה-✅ נשאר, כי המשחק נגמר<span class="why">הטיימר לא יודע שהמשחק נגמר. אף אחד לא אמר לו.</span></button><button type="button" class="opt" data-ok="0">האפליקציה תקרוס<span class="why">אין כאן <code>null</code> ואין חלוקה באפס. הקוד ממשיך לרוץ בדיוק כמו שנכתב, וזו הבעיה.</span></button><button type="button" class="opt" data-ok="1">המספרים ימשיכו לרדת, וב-0 יופיעו 💥 ו-BOOM, למרות הנטרול<span class="why">נכון. עכשיו בדקו באמולטור.</span></button><button type="button" class="opt" data-ok="0">הספירה תיעצר, כי כפתור Defuse כבוי<span class="why">הכפתור והטיימר לא קשורים זה לזה. כיבוי של כפתור לא משפיע על טיימר.</span></button></div>
+  <div class="qfull" hidden><b>ההסבר המלא:</b> הטיימר רץ עד הסוף, וקורא ל-<code>onFinish</code>, ו-<code>onFinish</code> מפוצצת. רק <code>cancel()</code> עוצר אותו.</div>
+  <p class="qafter"><b>עכשיו נסו באמת:</b> מחקו זמנית את <code>timer.cancel();</code>, נטרלו, וחכו. צדקתם? <b>החזירו את השורה</b> אחרי הניסוי.</p>
+</div>
+
+</div></div>
+
+
+<div class="step"><div class="num">4</div><div>
+<h3>רמזים, ועונש של 3 שניות</h3>
+<p>הוסיפו <b>למחלקה</b> קבוע נוסף, בתחילת המחלקה, ליד <code>START_TIME</code>:</p>
+<div class="codebox"><pre>    final long PENALTY = 3000;</pre></div>
+<p>ב-<code>checkGuess</code>, אחרי ה-<code>if</code> של הניחוש הנכון, הוסיפו <code>else</code>:</p>
+<div class="codebox"><pre>        if (guess == secretCode) {
+            defuse();
+        } else {
+            if (guess &lt; secretCode) {
+                tvHint.setText(guess + " is too low. Go higher ⬆");
+            } else {
+                tvHint.setText(guess + " is too high. Go lower ⬇");
+            }
+            applyPenalty();
+        }</pre></div>
+<p>והמתודה שמורידה זמן:</p>
+<div class="file">MainActivity.java (מתודה מחוץ ל-onCreate)</div>
+<div class="codebox"><pre>    void applyPenalty() {
+        timer.cancel();
+        timeLeft = timeLeft - PENALTY;
+        if (timeLeft &lt;= 0) {
+            timeLeft = 0;
+            tvTimer.setText("0");
+            explode();
+        } else {
+            startTimer(timeLeft);
+        }
+    }</pre></div>
+<div class="note why"><b>מה כתבנו פה</b><p>אי אפשר לקצר טיימר שרץ. לכן: עוצרים אותו, מחשבים כמה זמן נשאר פחות 3 שניות, ומפעילים טיימר <b>חדש</b> עם הזמן הזה. אם לא נשאר זמן, מפוצצים מיד. ‏<code>startTimer</code> נכתבה בצעד 1 כך שהיא מקבלת כל זמן, ולא רק 30 שניות. זו הסיבה.</p></div>
+<div class="note run"><b>הריצו ובדקו</b><p>נחשו 15: מופיע רמז, והמספר האדום קופץ 3 שניות למטה. המשיכו לפי הרמזים עד ✅. ‏<b>עכשיו מחקו</b> את שורת ה-Toast של הקוד הסודי, שכבר לא צריך אותה. נסו לנצח בלי לרמות.</p></div>
+</div></div>
+
+<div class="quiz">
+  <div class="sc-head">בדקו את עצמכם · שאלה 4</div>
+  <p class="qq">תלמיד כתב ב-<code>applyPenalty</code> רק שורה אחת: <code>timeLeft = timeLeft - PENALTY;</code>, בלי <code>cancel</code> ובלי טיימר חדש. מה יקרה אחרי ניחוש שגוי?</p>
+  <div class="opts"><button type="button" class="opt" data-ok="0">הטיימר יסיים 3 שניות מוקדם יותר<span class="why">זו הטעות שהשאלה בודקת. הטיימר לא קורא את <code>timeLeft</code>, הוא רק כותב אליו. יש לו זמן סיום משלו, מהרגע שנוצר.</span></button><button type="button" class="opt" data-ok="0">הספירה תיעצר<span class="why">רק <code>cancel()</code> עוצר טיימר, והשורה הזו לא קוראת לו.</span></button><button type="button" class="opt" data-ok="0">ירוצו שני טיימרים<span class="why">טיימר חדש נוצר רק ב-<code>startTimer</code>, והשורה הזו לא קוראת לה.</span></button><button type="button" class="opt" data-ok="1">המספר ימשיך לרדת כרגיל, והפצצה תתפוצץ בזמן המקורי<span class="why">נכון.</span></button></div>
+  <div class="qfull" hidden><b>ההסבר המלא:</b> <code>timeLeft</code> הוא משתנה שלנו, שהטיימר רק מעדכן בכל <code>onTick</code>. בקריאה הבאה ל-<code>onTick</code> הוא אפילו יידרס בחזרה לערך של הטיימר. לכן כדי לקצר: עוצרים, ויוצרים טיימר חדש עם הזמן הקצר.</div>
+</div>
+
+<div class="step"><div class="num">5</div><div>
+<h3>משחק חדש, ושני טיימרים</h3>
+<p>הוסיפו מתודה שמתחילה משחק מאפס:</p>
+<div class="file">MainActivity.java (מתודה מחוץ ל-onCreate)</div>
+<div class="codebox"><pre>    void newGame() {
+        secretCode = random.nextInt(MAX_CODE) + 1;
+        timeLeft = START_TIME;
+        tvBomb.setText("💣");
+        tvHint.setText("Enter a code from 1 to " + MAX_CODE);
+        etGuess.setText("");
+        btnDefuse.setEnabled(true);
+        startTimer(START_TIME);
+    }</pre></div>
+<p>ב-<code>onCreate</code>: <b>מחקו</b> את השורה של <code>secretCode = random...</code> ואת <code>startTimer(START_TIME);</code>, וכתבו במקומן <code>newGame();</code>. בסוף <code>onCreate</code>, מאזין לכפתור <code>btnNewGame</code> שקורא ל-<code>newGame()</code>, באותה צורה כמו המאזין של Defuse.</p>
+<div class="note run"><b>הריצו ובדקו</b><p>נצחו או התפוצצו, ולחצו New Game: 💣 חוזר, ‏30, והכפתור פעיל. עד כאן, הכול תקין.</p></div>
+<div class="quiz">
+  <div class="sc-head">נחשו לפני הניסוי · שאלה 5</div>
+  <p class="qq">בלי תיקון, לוחצים New Game שלוש פעמים מהר, באמצע משחק. מה יקרה?</p>
+  <div class="opts"><button type="button" class="opt" data-ok="0">נוצר משחק חדש, והישן נמחק<span class="why">הטיימר הישן לא נמחק. הוא אובייקט שרץ עד הסוף. רק המשתנה <code>timer</code> עבר להצביע על החדש.</span></button><button type="button" class="opt" data-ok="0">האפליקציה תקרוס<span class="why">אין קריסה. כמה טיימרים כותבים לאותו <code>TextView</code>. זה חוקי, רק לא מה שרצינו.</span></button><button type="button" class="opt" data-ok="1">המספרים יקפצו בין ערכים שונים, והפצצה תתפוצץ מוקדם מדי<span class="why">נכון. עכשיו בדקו באמולטור.</span></button><button type="button" class="opt" data-ok="0">הספירה תהיה מהירה פי 3<span class="why">זה אולי נראה כך, אבל אף טיימר לא מהיר יותר. שלושה טיימרים, וכל אחד כותב את המספר שלו.</span></button></div>
+  <div class="qfull" hidden><b>ההסבר המלא:</b> כל לחיצה יוצרת טיימר חדש, והקודמים ממשיכים לרוץ. הטיימר הוותיק מגיע ל-0 ראשון, וקורא ל-<code>onFinish</code>, שמפוצץ באמצע המשחק החדש. המשתנה <code>timer</code> זוכר רק את האחרון, ולכן עוצרים את הקודם <b>לפני</b> שיוצרים חדש. ולמה <code>if (timer != null)</code>? בפעם הראשונה, מ-<code>onCreate</code>, עוד אין טיימר, ו-<code>timer.cancel()</code> היה קורס עם <code>NullPointerException</code>.</div>
+  <p class="qafter"><b>עכשיו נסו באמת:</b> לחצו New Game שלוש פעמים מהר, באמצע משחק, וחכו כמה שניות. צדקתם?</p>
+</div>
+
+<p>התיקון: בתחילת <code>newGame()</code>, לפני כל השאר, הוסיפו:</p>
+<div class="codebox"><pre>        if (timer != null) {
+            timer.cancel();
+        }</pre></div>
+<div class="note run"><b>בדיקת סיום של הפרויקט</b><p>הספירה מתחילה ב-30. ניחוש שגוי נותן רמז ומוריד 3 שניות. ניחוש נכון: ✅, והספירה נעצרת. בזמן 0: 💥 והקוד. ‏New Game, גם באמצע משחק ושוב ושוב, מתחיל משחק נקי, עם ספירה אחת רגילה.</p></div>
+</div></div>
+
+
+<span class="section-tag">חלק 4</span>
+<h2 class="section-title" id="ext">הרחבה</h2>
+<p>ההרחבה שווה 20 נקודות.</p>
+<div class="task">
+<h3><span>הרחבה: לחץ של עשר השניות האחרונות</span><span class="pts-badge">20 נק'</span></h3>
+<ul>
+  <li><b>צבע:</b> ב-10 השניות האחרונות, המספר הופך לצהוב (<code>#FFEB3B</code>), והאימוג'י מתחלף בכל שנייה בין 💣 ל-🔥. מעל 10 שניות, הכול חוזר לאדום ול-💣. זה חשוב גם אחרי New Game.</li>
+  <li><b>עצירה ביציאה:</b> כשיוצאים מהמסך, הטיימר נעצר.</li>
+</ul>
+<p class="success">הצלחה: ב-10 השניות האחרונות המספר צהוב והפצצה "מהבהבת". ‏New Game מחזיר לאדום. ויציאה מהאפליקציה בלחיצה על Back באמצע משחק לא משאירה טיימר שרץ ברקע.</p>
+<details><summary>רמז 1: הצבע והאימוג'י ב-onTick</summary>
+<p>ב-<code>onTick</code> כבר יש לכם <code>seconds</code>. ‏<code>tvTimer.setTextColor(Color.parseColor("#FFEB3B"))</code> משנה צבע. כדי להחליף אימוג'י בכל שנייה: ‏<code>seconds % 2 == 0</code> אמת בשנייה זוגית, ושקר באי-זוגית. זכרו לקבוע את <b>שני</b> המצבים, עם if ו-else, כדי שמשחק חדש יתחיל אדום.</p>
+</details>
+<details><summary>רמז 2: עצירה ביציאה</summary>
+<p>ל-Activity יש מתודה שנקראת כשהמסך נסגר לגמרי, <code>onDestroy</code>. כתבו אותה מחוץ ל-<code>onCreate</code>:</p>
+<div class="codebox"><pre>    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (timer != null) {
+            timer.cancel();
+        }
+    }</pre></div>
+<p>כדי לראות שזה עובד: ‏<code>Log.d("BOMB", "tick")</code> ב-<code>onTick</code>, ו-<code>tag:BOMB</code> ב-Logcat. לחצו Back באמצע משחק. עם <code>onDestroy</code>, השורות נעצרות. בלעדיה, הן ממשיכות.</p>
+</details>
+<div style="margin-top:14px"></div>
+<div class="quiz">
+  <div class="sc-head">בדקו את עצמכם · הרחבה</div>
+  <p class="qq">בלי <code>onDestroy</code>: לוחצים Back באמצע משחק, והאפליקציה נעלמת מהמסך. מה קורה לטיימר?</p>
+  <div class="opts"><button type="button" class="opt" data-ok="0">הוא נעצר, כי המסך נסגר<span class="why">זו ההנחה הטבעית, והיא שגויה. הטיימר לא קשור למסך, ואף אחד לא קרא ל-<code>cancel()</code>.</span></button><button type="button" class="opt" data-ok="1">הוא ממשיך לספור ברקע עד הסוף, ואז <code>onFinish</code> מנסה לפוצץ מסך שכבר לא מוצג<span class="why">נכון.</span></button><button type="button" class="opt" data-ok="0">האפליקציה קורסת ב-<code>onFinish</code><span class="why">בדרך כלל לא. הרכיבים עדיין קיימים בזיכרון, הם רק לא מוצגים. העבודה פשוט מיותרת.</span></button></div>
+  <div class="qfull" hidden><b>ההסבר המלא:</b> הטיימר ממשיך לקרוא ל-<code>onTick</code> כל שנייה, עד שהזמן שלו נגמר. אם פותחים שוב את האפליקציה מיד, נוצר Activity חדש עם טיימר חדש, והישן עדיין רץ: שניים במקביל. מי שמפעיל טיימר, אחראי לעצור אותו.</div>
+</div>
+</div>
+
+<span class="section-tag">חלק 5</span>
+<h2 class="section-title" id="score">הניקוד שלי</h2>
+<p>סמנו מה שסיימתם. הסימון נשמר בדפדפן שלכם בלבד. הציון עצמו ייקבע אחרי שהמורה יעבור על הפרויקט ב-GitHub, ועל השאלה בעל-פה בשיעור הבא.</p>
+<div class="score" id="score-list">
+  <label><input type="checkbox" data-p="10" data-k="warm">הכנה: פרויקט ומסך<span class="p">10</span></label>
+  <label><input type="checkbox" data-p="70" data-k="base">הפרויקט: צעדים 1 עד 5 עובדים<span class="p">70</span></label>
+  <label><input type="checkbox" data-p="20" data-k="e1">הרחבה: עשר השניות האחרונות, ועצירה ביציאה<span class="p">20</span></label>
+</div>
+<div class="total" aria-live="polite"><span id="total">0</span> <small>נקודות מתוך 100</small></div>
+
+<div class="done">
+  <div class="done-title">סיימתם</div>
+  <p>ודאו שהשינויים האחרונים עברו Commit ו-Push. את הקישור ל-repository מגישים ב-Classroom.</p>
+  <p style="margin-top:10px">במחשב של הכיתה, בסוף השיעור: שלב הניתוק ממדריך GitHub.</p>
+</div>
+<footer>מדריך 13 בסדרה. פרויקט עצמאי, בלי נקודות אימות מול המורה.</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY='guide13-bomb';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  var boxes=document.querySelectorAll('#score-list input');
+  function calc(){
+    var t=0;
+    boxes.forEach(function(b){if(b.checked)t+=Number(b.dataset.p);saved[b.dataset.k]=b.checked;});
+    document.getElementById('total').textContent=t;
+    try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+  }
+  boxes.forEach(function(b){b.checked=!!saved[b.dataset.k];b.addEventListener('change',calc);});
+  calc();
+
+  document.querySelectorAll('.codebox').forEach(function(box){
+    var pre=box.querySelector('pre');
+    var n=pre.textContent.split('\n').length;
+    var isPrompt=box.classList.contains('prompt');var long=n>8&&!isPrompt&&!box.classList.contains('open');
+    var bar=document.createElement('div');bar.className='bar';
+    var info=document.createElement('span');info.className='lines';info.textContent=isPrompt?'פרומפט להעתקה':(box.classList.contains('skel')?'שלד להבנה, לא להעתקה':n+' שורות');
+    bar.appendChild(info);
+    var more=null,tog=null;
+    function set(shut){
+      box.classList.toggle('shut',shut);
+      tog.textContent=shut?'פתיחת כל הקוד':'סגירה';
+      tog.setAttribute('aria-expanded',String(!shut));
+    }
+    if(long){
+      tog=document.createElement('button');tog.type='button';
+      tog.addEventListener('click',function(){set(!box.classList.contains('shut'));});
+      bar.appendChild(tog);
+      more=document.createElement('button');more.type='button';more.className='more';
+      more.textContent='יש עוד קוד, לחצו לפתיחה';
+      more.addEventListener('click',function(){set(false);});
+    }
+    var btn=document.createElement('button');btn.type='button';btn.textContent='העתקה';
+    btn.addEventListener('click',function(){
+      var text=pre.textContent;
+      function ok(){btn.textContent='הועתק';setTimeout(function(){btn.textContent='העתקה';},1500);}
+      function fallback(){
+        try{
+          var ta=document.createElement('textarea');ta.value=text;ta.style.position='absolute';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();
+        }catch(e){btn.textContent='סמנו והעתיקו ידנית';}
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);}else{fallback();}
+    });
+    if(!box.classList.contains('skel'))bar.appendChild(btn);
+    box.insertBefore(bar,pre);
+    if(long){box.appendChild(more);set(true);}
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('.quiz').forEach(function(q){
+  q.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      b.classList.add('chosen', b.dataset.ok==='1' ? 'right' : 'wrong');
+      if(b.dataset.ok==='1'){ q.querySelector('.qfull').hidden=false; }
+    });
+  });
+});
+</script>
+</body>
+</html>
