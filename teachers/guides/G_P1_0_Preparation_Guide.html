@@ -236,7 +236,7 @@ td.mid{text-align:center;font-family:var(--head);font-weight:700;background:var(
 <div class="where win"><span class="w-k">איפה עובדים:</span> <b>PowerShell</b> (ב-Mac: <b>Terminal</b>)</div>
 <p>הדביקו והריצו. הדגל <code>--verbose</code> מדפיס בסוף נתונים על הריצה:</p><div class="file">PowerShell / Terminal</div>
 <div class="codebox"><pre>ollama run gemma4:e2b --verbose "Write one multiple-choice question about Java for loops, with 4 answers."</pre></div>
-<p>בסוף הפלט חפשו את השורה <code>eval rate</code> (השורה האחרונה, לא <code>prompt eval rate</code>). רשמו את המספר שלפני <code>tokens/s</code>.</p><p>הריצו את אותה פקודה פעם שנייה ורשמו שוב. בפעם הראשונה המודל גם נטען לזיכרון, ולכן המספר השני הוא הנכון.</p><div class="scroll"><table><tr><th>מהירות (טוקנים לשנייה)</th><th>מה זה אומר</th></tr><tr><td>10 ומעלה</td><td>מצוין. תשובה של כמה שאלות תוך פחות מחצי דקה.</td></tr><tr><td>בין 4 ל-10</td><td>עובד, אבל לאט: עשרות שניות לתשובה. מספיק למפגש.</td></tr><tr><td>פחות מ-4</td><td>איטי מדי לעבודה נוחה. ראו צעד 5.</td></tr></table></div><div class="note why"><b>למה השאלה באנגלית</b><p>חלון PowerShell מציג לפעמים עברית כסימנים משובשים. כאן מודדים רק מהירות. את העברית נבדוק במפגש, מתוך האפליקציה.</p></div>
+<p>בסוף הפלט חפשו את השורה <code>eval rate</code> (השורה האחרונה, לא <code>prompt eval rate</code>). רשמו את המספר שלפני <code>tokens/s</code>.</p><p>הריצו את אותה פקודה פעם שנייה, ורשמו את ה-eval rate משתי הריצות.</p><div class="scroll"><table><tr><th>מהירות (טוקנים לשנייה)</th><th>מה זה אומר</th></tr><tr><td>10 ומעלה</td><td>מצוין. תשובה של כמה שאלות תוך פחות מחצי דקה.</td></tr><tr><td>בין 4 ל-10</td><td>עובד, אבל לאט: עשרות שניות לתשובה. מספיק למפגש.</td></tr><tr><td>פחות מ-4</td><td>איטי מדי לעבודה נוחה. ראו צעד 5.</td></tr></table></div><div class="note why"><b>למה השאלה באנגלית</b><p>חלון PowerShell מציג לפעמים עברית כסימנים משובשים. כאן מודדים רק מהירות. את העברית נבדוק במפגש, מתוך האפליקציה.</p></div>
 <div class="note warn"><b>גם הגבולות האלה הם הערכה</b><p>הם מבוססים על אורך תשובה טיפוסי של כמה מאות טוקנים. המדידות במחשבים שלכם יעזרו לכייל אותם.</p></div>
 </div></div>
 <div class="step"><div class="num">5</div><div>
@@ -265,6 +265,24 @@ td.mid{text-align:center;font-family:var(--head);font-weight:700;background:var(
 
 <script>
 {
+  (function(){
+    var st=document.createElement('style');st.textContent='.codebox pre .cm{direction:rtl;unicode-bidi:isolate;color:#9FD8B0}';document.head.appendChild(st);
+    var heb=/[\u0590-\u05FF]/,re=/^(\s*)(\/\/|#|<!--)(\s?)(.*)$/;
+    document.querySelectorAll('.codebox pre').forEach(function(pre){
+      if(pre.children.length)return;
+      var lines=pre.textContent.split('\n');
+      if(!lines.some(function(l){var m=l.match(re);return m&&heb.test(m[4]);}))return;
+      pre.textContent='';
+      lines.forEach(function(l,i){
+        var nl=i<lines.length-1?'\n':'',m=l.match(re);
+        if(m&&heb.test(m[4])){
+          var s=document.createElement('span');s.className='cml';s.appendChild(document.createTextNode(m[1]+m[2]+m[3]));
+          var c=document.createElement('span');c.className='cm';c.textContent=m[4];s.appendChild(c);
+          s.appendChild(document.createTextNode(nl));pre.appendChild(s);
+        }else pre.appendChild(document.createTextNode(l+nl));
+      });
+    });
+  })();
   document.querySelectorAll('.codebox').forEach(function(box){
     var pre=box.querySelector('pre');
     var n=pre.textContent.split('\n').length;
@@ -286,10 +304,10 @@ td.mid{text-align:center;font-family:var(--head);font-weight:700;background:var(
       more.textContent='יש עוד קוד, לחצו לפתיחה';
       more.addEventListener('click',function(){set(false);});
     }
-    var btn=document.createElement('button');btn.type='button';btn.textContent='העתקה';
+    var cl=pre.querySelector('.cml')?'העתקה בלי ההערות':'העתקה';var btn=document.createElement('button');btn.type='button';btn.textContent=cl;
     btn.addEventListener('click',function(){
-      var text=pre.textContent;
-      function ok(){btn.textContent='הועתק';setTimeout(function(){btn.textContent='העתקה';},1500);}
+      var c=pre.cloneNode(true);c.querySelectorAll('.cml').forEach(function(e){e.remove();});var text=c.textContent;
+      function ok(){btn.textContent='הועתק';setTimeout(function(){btn.textContent=cl;},1500);}
       function fallback(){
         try{
           var ta=document.createElement('textarea');ta.value=text;ta.style.position='absolute';ta.style.opacity='0';
