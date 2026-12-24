@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך G_P1_B: שאלות כ-JSON לפי סכמה</title>
+<meta name="claude:search" content="מדריך צעד-צעד בעברית למורים: מודל Gemma 4 מקומי דרך Ollama מחזיר שאלות כ-JSON לפי JSON Schema, והאפליקציה ב-Java ממירה אותן לאובייקטים ומריצה בוחן. נתיב 1 בהשתלמות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: מדריך צעד-צעד בסדרה הקיימת, שפה זהה למדריכים 7–10
+   IDEA: מחברת עבודה צבעונית עם כרטיסי צעד ממוספרים
+   PICTURE: שני מסכי טלפון: שאלה וחץ ותשובה מהמודל
+   COLOUR and TYPE: צהוב, דיו, כחול-לילה; Rubik + Assistant + JetBrains Mono
+   LAYOUT: hero צהוב, פתק פתיחה, תוכן עניינים, חלקים וכרטיסי צעד */
+:root{
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --yellow:#FFC83D; --yellow-soft:#FFF3D6;
+  --ink:#1A1A1A; --navy:#20304D;
+  --teal:#1B8A75; --teal-soft:#DCF3EC;
+  --coral:#E85B3A; --coral-soft:#FCE4DC;
+  --blue:#2F6FDB; --blue-soft:#E2EBFB;
+  --purple:#7B4FE0; --purple-soft:#EDE5FC;
+  --paper:#FFFDF7; --soft:#5A6477; --line:#E4DFD0;
+  --head:'Rubik',sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Assistant',sans-serif;font-size:16px;line-height:1.75;overflow-x:clip}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px 90px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+ul,ol{padding-inline-start:22px;margin:0 0 12px}
+li{margin-bottom:6px}
+.hero{background:var(--yellow);border-bottom:5px solid var(--ink);padding:52px 20px 40px;margin:0 0 32px}
+.hero-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:center}
+.badge{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:5px 14px;border-radius:100px;margin-bottom:16px}
+h1{font-family:var(--head);font-weight:900;font-size:34px;line-height:1.18;margin:0 0 12px}
+.hero p{font-size:17px;font-weight:500;max-width:58ch;margin:0}
+.phone{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:12px 10px;font-size:12px;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.phone .bt{background:var(--navy);color:#fff;border-radius:14px;padding:3px 10px;font-size:11px;align-self:center}
+.phone .q{font-family:var(--head);font-weight:700;font-size:12px;line-height:1.3}
+.duo{display:flex;gap:8px;align-items:center;justify-content:center}
+.duo .phone{width:128px;flex:none;padding:10px 8px;font-size:10px;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-radius:18px}
+.duo .arrow{font-family:var(--head);font-weight:900;font-size:26px}
+.et{border-bottom:2px solid var(--ink);text-align:right;padding:1px 3px;font-size:10px;align-self:stretch;margin:0 4px}
+.ans{background:var(--teal-soft);border-radius:8px;padding:6px;text-align:right;font-size:9.5px;line-height:1.45}
+.intro-note{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:16px 20px;margin:-16px 0 32px;font-size:14px;box-shadow:6px 6px 0 var(--ink)}
+.toc-title{font-family:var(--head);font-weight:700;font-size:18px;margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:100px;padding:4px 14px;font-family:var(--head);font-weight:500;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:var(--yellow);outline:none}
+.section-tag{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--purple);background:var(--purple-soft);padding:3px 10px;border-radius:100px;margin:44px 0 10px}
+h2.section-title{font-family:var(--head);font-weight:900;font-size:26px;line-height:1.25;margin:0 0 14px}
+h3{font-family:var(--head);font-weight:700;font-size:18px;margin:26px 0 8px}
+code{font-family:var(--mono);font-size:.86em;direction:ltr;unicode-bidi:isolate;background:var(--yellow-soft);padding:1px 6px;border-radius:5px}
+p code,li code{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.scroll{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;margin:12px 0 20px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--head);font-weight:700;background:var(--yellow-soft);border-bottom:2px solid var(--ink)}
+.step{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px 24px 22px;margin:0 0 28px;box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);font-family:var(--head);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:20px;margin:6px 0 12px}
+pre{direction:ltr;text-align:left;background:var(--navy);color:#EAEDF3;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;overflow-x:auto;margin:0;tab-size:4}
+.codebox{margin:14px 0;border-radius:10px;overflow:hidden;background:var(--navy)}
+.codebox.shut pre{max-height:9.6em;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.2)}
+.bar .lines{color:#8FA3C8;font-family:var(--mono);font-size:12px;margin-inline-end:auto}
+.bar button,.more{font-family:var(--head);font-size:13px;font-weight:500;background:transparent;color:#EAEDF3;border:1.5px solid #EAEDF3;border-radius:100px;padding:1px 12px;cursor:pointer;min-height:28px}
+.bar button:hover,.bar button:focus-visible,.more:hover,.more:focus-visible{background:var(--yellow);border-color:var(--yellow);color:var(--ink);outline:none}
+.more{display:none;width:100%;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;padding:7px}
+.codebox.shut .more{display:block}
+.file{direction:ltr;text-align:left;font-family:var(--mono);font-size:12.5px;color:var(--soft);margin:12px 0 -8px}
+.note{margin:14px 0;border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;font-size:14px;color:var(--navy)}
+.note::before{grid-column:1;grid-row:1 / span 30;width:26px;height:26px;border-radius:50%;color:#fff;font-family:var(--head);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+.note>*{grid-column:2;min-width:0}
+.note>b:first-child{font-family:var(--head);font-weight:700;font-size:13px;display:block;margin-bottom:2px}
+.note p{margin:0 0 8px}.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note.why{background:var(--teal-soft)}.note.why::before{content:"?";background:var(--teal)}.note.why>b:first-child{color:var(--teal)}
+.note.run{background:var(--blue-soft)}.note.run::before{content:"\2713";background:var(--blue)}.note.run>b:first-child{color:var(--blue)}
+.note.warn{background:var(--coral-soft)}.note.warn::before{content:"!";background:var(--coral)}.note.warn>b:first-child{color:var(--coral)}
+details{background:var(--yellow-soft);border:2px dashed var(--ink);border-radius:14px;padding:10px 18px;margin:12px 0;font-size:14px}
+summary{cursor:pointer;font-family:var(--head);font-weight:700;font-size:15px}
+details[open] summary{margin-bottom:8px}
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+.dia figure{margin:0;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:16px}
+.dia figcaption{font-size:12.5px;color:var(--navy);margin-top:10px;text-align:center}
+.box{border:2px solid var(--ink);border-radius:6px;padding:8px 10px;font-size:13px;text-align:center;font-weight:600}
+.fa{background:var(--coral-soft)}.fb{background:var(--teal-soft)}.fw{background:var(--yellow-soft)}.fp{background:var(--purple-soft)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;direction:rtl}
+.flow .sub{font-weight:400;font-size:12px}
+.fa-ar{font-size:12px;text-align:center;font-weight:600;line-height:1.5}
+.fa-ar code{font-size:11px}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--head);font-size:15px;border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px;margin:10px 0 12px;width:fit-content;max-width:100%}
+.where .w-k{font-weight:500;color:var(--soft)}
+.where b{font-weight:700}
+.where.as{background:#DFF3E4}
+.where.win{background:#E3ECFA}
+.done{margin-top:44px;background:var(--navy);border-radius:16px;padding:32px 28px;text-align:center}
+.done .done-title{font-family:var(--head);color:var(--yellow);font-size:24px;font-weight:900;margin:0 0 8px}
+.done p{color:#EAEDF3;font-size:15px;margin:0}
+.done code{background:rgba(255,255,255,.16);color:var(--yellow)}
+footer{text-align:center;font-size:13px;color:#8B8F87;margin-top:32px}
+@media (max-width:620px){
+  h1{font-size:26px}.hero{padding:40px 16px 32px}
+  .hero-inner{grid-template-columns:minmax(0,1fr)}
+  .step{padding:20px 18px 18px;box-shadow:4px 4px 0 var(--ink);grid-template-columns:minmax(0,1fr)}
+  .step h3{font-size:17px}
+  .duo{flex-wrap:wrap}.badge{white-space:normal;max-width:100%}
+}
+.tcall{font-family:var(--mono);font-size:9px;background:var(--purple-soft);color:var(--purple);border-radius:6px;padding:2px 6px;direction:ltr}
+td.mid{text-align:center;font-family:var(--head);font-weight:700;background:var(--blue-soft);color:var(--blue)}
+.seq{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:10px 14px 16px;margin:14px 0 22px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:0 8px;align-items:stretch}
+.lc{background:linear-gradient(var(--line),var(--line)) center/2px 100% no-repeat;padding:6px 0;display:flex;align-items:center}
+.sh{margin-bottom:4px}
+.lh{font-family:var(--head);font-weight:700;font-size:14px;text-align:center;border:2.5px solid var(--ink);border-radius:10px;padding:6px 4px}
+.lh.app{background:var(--yellow-soft)}.lh.grq{background:var(--purple-soft)}
+.act{position:relative;background:var(--yellow-soft);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.55;width:100%}
+.act.g{background:var(--purple-soft)}
+.act b{font-family:var(--head);font-weight:700}
+.mc{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;border-radius:7px;padding:4px 8px;margin-top:6px;font-size:12.5px;border:1.5px solid var(--ink)}
+.mc i{font-style:normal;font-family:var(--head);font-weight:900}
+.mc.sys{background:#EEF0F3}.mc.usr{background:#fff}.mc.ast{background:var(--purple-soft)}.mc.tol{background:var(--teal-soft)}
+.am{display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+.al{font-size:12.5px;font-weight:600;text-align:center;color:var(--navy);line-height:1.4}
+.arr{position:relative;border-top:2.5px solid var(--ink);margin:6px 4px 2px}
+.arr::after{content:"";position:absolute;top:-8px;border:6.5px solid transparent}
+.arr.to-g::after{left:-6px;border-right:10px solid var(--ink);border-left:0}
+.arr.to-a::after{right:-6px;border-left:10px solid var(--ink);border-right:0}
+.arr.to-a{border-top-style:dashed}
+@media (max-width:620px){.seq{padding:8px 8px 12px}.act{font-size:12.5px;padding:6px 7px}.al{font-size:11.5px}.lh{font-size:12.5px}}
+.codebox.find{background:#3A4660;border:2px dashed #8FA3C8}
+.codebox.find pre{background:transparent}
+.loop{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:16px;margin:14px 0 22px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.lp-box{border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;text-align:center;line-height:1.45;max-width:260px}
+.lp-box .sub{font-weight:400;font-size:12.5px}
+.lp-box.back{background:#fff;border-style:dashed;font-family:var(--head);font-weight:700}
+.lp-q{font-family:var(--head);font-weight:700;font-size:14px;background:var(--blue-soft);border:2px solid var(--blue);border-radius:100px;padding:5px 16px;text-align:center}
+.lp-ar{font-family:var(--head);font-weight:900;font-size:20px;line-height:1}
+.lp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%;margin-top:4px}
+.lp-col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.lp-lbl{font-family:var(--head);font-weight:700;font-size:12.5px;border-radius:100px;padding:1px 12px;color:#fff}
+.lp-lbl.yes{background:var(--teal)}.lp-lbl.no{background:var(--coral)}
+.duo .phone .tcall{font-size:8.5px}
+@media (max-width:620px){.lp-box{font-size:12.5px;padding:6px 8px}.loop{padding:10px}}
+
+/* תוספות למדריכי G: סוג צעד, ריצה אמיתית, שאלה פתוחה, מקום לנקודת אימות */
+.step-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 10px}
+.step-head h3{margin:0}
+.mode{display:inline-block;font-family:var(--head);font-weight:700;font-size:12.5px;border-radius:100px;padding:3px 12px;border:2px solid var(--ink);white-space:nowrap}
+.mode.live{background:var(--coral);color:#fff}
+.mode.pre{background:#ECEEF2;color:var(--navy)}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.legend div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.step.pre{background:#FBFBFC;box-shadow:4px 4px 0 #9AA3B5;border-color:#6B7385}
+.step.pre .num{background:#ECEEF2}
+.real{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--purple);margin:18px 0 22px;overflow:hidden}
+.real-h{background:var(--purple);color:#fff;font-family:var(--head);font-weight:700;font-size:14px;padding:6px 14px}
+.real-b{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;padding:14px 16px;font-size:14.5px}
+.real-b.noimg{grid-template-columns:minmax(0,1fr)}
+.real-b img{width:100%;height:auto;border:2px solid var(--ink);border-radius:12px;display:block}
+.real-b figure{margin:0}
+.real-b figcaption{font-size:12px;color:var(--soft);text-align:center;margin-top:4px}
+.real-b p{margin:0 0 8px}
+.real .fix{background:var(--teal-soft);border-radius:8px;padding:8px 12px;margin-top:8px}
+.note.open{background:var(--purple-soft)}.note.open::before{content:"\2726";background:var(--purple)}.note.open>b:first-child{color:var(--purple)}
+.note.open ul{margin-bottom:0}
+.stu{border:2px dashed var(--teal);border-radius:10px;padding:8px 14px;margin:14px 0;font-size:14px;background:#F6FBF9}
+.stu b{font-family:var(--head);font-size:13px;color:var(--teal);display:block}
+@media (max-width:620px){.real-b{grid-template-columns:minmax(0,1fr)}.real-b figure{max-width:240px;margin:0 auto}}
+.seq{display:block;width:100%;min-width:720px;height:auto;margin:10px 0 16px;background:transparent}.seq .pn{font:700 15px Rubik,sans-serif}.seq .pc{font:500 11.5px "JetBrains Mono",monospace;fill:#5A6477}.seq .cd{font:500 13px "JetBrains Mono",monospace}.seq .he{font:500 13px Assistant,sans-serif;fill:#3A3442}.seq .ph{font:700 13px Rubik,sans-serif;fill:#1F1B24}.seq .nm{font:900 11px Rubik,sans-serif}.seq .ft{font:700 13px "JetBrains Mono",monospace}.seq .fg{font:700 13px Assistant,sans-serif}.seq .st{font:700 12px Rubik,sans-serif}.seqcap{display:inline-block;background:var(--purple-soft);border:2px solid var(--purple);border-radius:10px;padding:6px 12px;font-size:14px;margin:6px 0 0}.seqcap b{color:var(--purple)}.seqleg{font-size:13px;color:var(--soft);margin:-8px 0 16px}.seq{display:block;width:100%;min-width:720px;height:auto;margin:10px 0 16px;background:transparent}.seq .pn{font:700 15px Rubik,sans-serif}.seq .pc{font:500 11.5px "JetBrains Mono",monospace;fill:#5A6477}.seq .cd{font:500 13px "JetBrains Mono",monospace}.seq .he{font:500 13px Assistant,sans-serif;fill:#3A3442}.seq .ph{font:700 13px Rubik,sans-serif;fill:#1F1B24}.seq .nm{font:900 11px Rubik,sans-serif}.seq .ft{font:700 13px "JetBrains Mono",monospace}.seq .fg{font:700 13px Assistant,sans-serif}.seq .st{font:700 12px Rubik,sans-serif}.seqcap{display:inline-block;background:var(--purple-soft);border:2px solid var(--purple);border-radius:10px;padding:6px 12px;font-size:14px;margin:6px 0 0}.seqcap b{color:var(--purple)}.seqleg{font-size:13px;color:var(--soft);margin:-8px 0 16px}.note.alarm{background:#C62828;color:#fff}.note.alarm>b:first-child{color:#fff}.note.alarm::before{background:#fff;color:#C62828}</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">מדריך למורים · נתיב 1 · JSON Schema · Ollama · Gemma 4</span>
+      <h1>מדריך G_P1_B: שאלות כ-JSON לפי סכמה</h1>
+      <p class="byline" style="font-family:var(--head);font-weight:700;font-size:14px;margin:0 0 10px">עמית פלטי · <span dir="ltr">amit.palti@gmail.com</span></p>
+      <p class="asver" style="font-size:13.5px;font-weight:500;margin:0 0 10px">ההנחיות נבדקו מול <span dir="ltr">Android Studio Quail 3 (2026.1.3)</span></p>
+      <p>המודל מחזיר את השאלות כ-JSON בצורה שהשרת אוכף. האפליקציה הופכת אותו לאובייקטי Java ומריצה עליהם בוחן עם ציון.</p>
+    </div>
+    <div class="duo" role="img" aria-label="איור: מחרוזת JSON שהמודל החזיר, חץ, ומסך בוחן עם 4 כפתורי תשובה">
+      <div class="phone"><div class="q">התוכן שחזר</div>
+        <div class="ans" dir="ltr" style="text-align:left;font-family:var(--mono);font-size:9px">{"questions":[<br>&nbsp;{"question":"…",<br>&nbsp;&nbsp;"options":[…4],<br>&nbsp;&nbsp;"correctIndex":1,<br>&nbsp;&nbsp;"explanation":"…"}<br>]}</div></div>
+      <div class="arrow">←</div>
+      <div class="phone"><div class="q">מחולל שאלות</div>
+        <div class="ans">שאלה 1 מתוך 3: כמה פעמים תרוץ הלולאה?</div><div class="bt">א. 4</div><div class="bt" style="background:#2E7D4F">ב. 5</div><div class="bt">ג. 6</div><div class="bt">ד. אינסוף</div><div class="ans">נכון!</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="intro-note"><b>נקודת המוצא:</b> הפרויקט <code>QuizGen</code> מסוף G_P1_A, עם Ollama ו-<code>gemma4:e2b</code> שעובדים.<br><br><b>מה בונים היום:</b> המודל מחזיר את השאלות כ-JSON בצורה קבועה, שהשרת אוכף. האפליקציה ממירה אותו לאובייקטי <code>Question</code>, ומריצה עליהם בוחן: לוחצים על תשובה, האפליקציה בודקת ומציגה ציון. בזמן שעונים, האפליקציה כבר מבקשת מהמודל את הסט הבא.<br><br><b>מה תדעו לעשות בסוף המדריך:</b><ol><li>להבחין בין המעטפה של התשובה לבין התוכן שלה.</li><li>לכתוב JSON Schema פשוט.</li><li>לבקש מהמודל תשובה לפי סכמה.</li><li>להסביר מה הסכמה מבטיחה ומה לא.</li><li>להמיר את התשובה לאובייקטים של Java.</li><li>להשתמש בפלט של המודל כנתונים באפליקציה.</li><li>לכתוב הודעות ל-Logcat ולסנן אותן.</li><li>להכין מראש בקשה ברקע, כדי להסתיר את זמן התגובה.</li><li>לזהות שגיאות פענוח ולמצוא את הסיבה.</li></ol>
+<div class="legend">
+<div><span class="mode live">מודבק בשידור</span> צעד שבו נמצא החומר הנלמד. במפגש עמית מדביק אותו מול המצלמה, ואתם מנבאים לפני כל הרצה.</div>
+<div><span class="mode pre">במפגש: הודבק מראש</span> צעד תשתית. במפגש הוא כבר מוכן בפרויקט ומדלגים עליו. מי שבונה לבד מבצע את כל הצעדים, כולל אלה.</div>
+</div>
+</div>
+
+<nav aria-labelledby="toc-title">
+  <div class="toc-title" id="toc-title">חלקי המסמך</div>
+  <ul class="toc"><li><a href="#theory">1 - הסבר</a></li><li><a href="#build">2 - בונים צעד-צעד</a></li><li><a href="#understand">3 - הבנה</a></li></ul>
+</nav>
+
+<span class="section-tag">חלק 1</span>
+<h2 class="section-title" id="theory">הסבר: JSON בתוך התשובה</h2>
+
+<h3>שתי שכבות של JSON</h3>
+<p>ב-G_P1_A הבקשה והתשובה היו JSON, אבל התוכן בשדה <code>content</code> היה טקסט חופשי. היום גם התוכן הוא JSON:</p>
+<div class="scroll"><table>
+<tr><th>שכבה</th><th>מי קובע את הצורה</th><th>ב-G_P1_A</th><th>היום</th></tr>
+<tr><td>המעטפה (<code>choices</code>, <code>usage</code>)</td><td>הפורמט הסטנדרטי של השרת</td><td>JSON</td><td>JSON</td></tr>
+<tr><td>התוכן (<code>content</code>)</td><td>אנחנו, בסכמה</td><td>טקסט חופשי</td><td>מחרוזת שמכילה JSON</td></tr>
+</table></div>
+
+<h3>מה זה JSON Schema</h3>
+<p>מסמך JSON שמתאר צורה של JSON אחר: אילו שדות, מאיזה סוג, כמה איברים. זו הסכמה של המדריך:</p>
+<div class="file">הסכמה (נבנית בקוד ב-QuizSchema)</div>
+<div class="codebox ex"><pre>{
+  "type": "object",
+  "properties": {
+    "questions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "question":     { "type": "string" },
+          "options":      { "type": "array", "items": { "type": "string" },
+                            "minItems": 4, "maxItems": 4 },
+          "correctIndex": { "type": "integer", "enum": [0, 1, 2, 3] },
+          "explanation":  { "type": "string" }
+        },
+        "required": ["question", "options", "correctIndex", "explanation"]
+      }
+    }
+  },
+  "required": ["questions"]
+}</pre></div>
+<div class="scroll"><table>
+<tr><th>מילה</th><th>משמעות</th></tr>
+<tr><td><code>type</code></td><td>סוג הערך: <code>object</code>, <code>array</code>, <code>string</code>, <code>integer</code></td></tr>
+<tr><td><code>properties</code></td><td>השדות של אובייקט, ולכל שדה סכמה משלו</td></tr>
+<tr><td><code>required</code></td><td>שדות שחייבים להופיע</td></tr>
+<tr><td><code>items</code></td><td>הסכמה של כל איבר במערך</td></tr>
+<tr><td><code>minItems</code>, <code>maxItems</code></td><td>מספר האיברים במערך</td></tr>
+<tr><td><code>enum</code></td><td>רשימה סגורה של ערכים מותרים</td></tr>
+</table></div>
+<p>תוכן שמתאים לסכמה (שאלה אחת, באנגלית לקריאות):</p>
+<div class="codebox ex"><pre>{
+  "questions": [
+    {
+      "question": "Which loop runs at least once?",
+      "options": ["for", "while", "do-while", "for-each"],
+      "correctIndex": 2,
+      "explanation": "The condition is checked after the body."
+    }
+  ]
+}</pre></div>
+
+<h3>איך השרת אוכף את הסכמה</h3>
+<p>שולחים את הסכמה בשדה <code>response_format</code> של הבקשה:</p>
+<div class="codebox ex"><pre>{
+  "model": "gemma4:e2b",
+  "messages": [ ... ],
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": { "name": "response", "schema": { "type": "object" } }
+  }
+}</pre></div>
+<p>המודל כותב טוקן אחרי טוקן. השרת Ollama הופך את הסכמה ל<b>דקדוק</b>, ובכל צעד מאפשר למודל רק טוקנים שמשאירים את הטקסט בצורה חוקית. אחרי <code>"correctIndex":</code> מותרים רק 0 עד 3. המודל לא יכול לכתוב משפט פתיחה או להשמיט שדה. בתוך מחרוזת הוא חופשי, ולכן <code>**</code> של Markdown עלול להופיע בתוך טקסט השאלה.</p>
+<div class="scroll"><table>
+<tr><th>הסכמה מבטיחה</th><th>הסכמה לא מבטיחה</th></tr>
+<tr><td>שלוש שאלות, ארבע תשובות לכל אחת</td><td>שהתשובה שמסומנת נכונה היא באמת הנכונה</td></tr>
+<tr><td>מספר שלם בין 0 ל-3 ב-<code>correctIndex</code></td><td>שהשאלות בעברית תקינה</td></tr>
+<tr><td>כל השדות קיימים</td><td>שהשאלות על הנושא שביקשתם</td></tr>
+<tr><td>אין טקסט מחוץ ל-JSON</td><td>שאין סימני עיצוב בתוך מחרוזת</td></tr>
+</table></div>
+<div class="note why"><b>למה גם להסביר בהנחיית המערכת</b><p>הסכמה קובעת צורה, לא משמעות. המודל לא יודע ש-<code>correctIndex</code> סופר מ-0, אלא אם כותבים לו. לכן הנחיית המערכת מתארת את השדות במילים.</p></div>
+
+<h3>סדר הפעולות: תרשים רצף</h3>
+<p>כל עמודה היא מחלקה (או השרת), והזמן זורם מלמעלה למטה. חץ מלא הוא קריאה, חץ מקווקו הוא ערך שחוזר.</p>
+<div class="scroll"><svg class="seq" viewBox="0 0 960 978" role="img" aria-label="תרשים רצף: המסך בונה הודעות, מקבל סכמה, שולח ללקוח, הלקוח לשרת, התשובה חוזרת, ורק אז נבנים שלושה אובייקטי Question" xmlns="http://www.w3.org/2000/svg" style="direction:ltr"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F1B24"/></marker></defs><rect x="0" y="56" width="960" height="421.0" fill="#FFF3D6"/><rect x="0" y="477.0" width="960" height="501.0" fill="#E8F4EE"/><text x="952" y="68" class="ph" text-anchor="end">לפני התשובה: אין אובייקטי שאלה</text><text x="952" y="493.0" class="ph" text-anchor="end">אחרי התשובה: נבנים האובייקטים</text><line x1="880" y1="44" x2="880" y2="972" stroke="#1F1B24" stroke-dasharray="5 5" stroke-width="1.5"/><rect x="802" y="4" width="156" height="40" rx="8" fill="#fff" stroke="#1F1B24" stroke-width="2"/><text x="880" y="21" class="pn" text-anchor="middle">המסך</text><text x="880" y="37" class="pc" text-anchor="middle">MainActivity</text><line x1="690" y1="44" x2="690" y2="972" stroke="#1F1B24" stroke-dasharray="5 5" stroke-width="1.5"/><rect x="612" y="4" width="156" height="40" rx="8" fill="#fff" stroke="#1F1B24" stroke-width="2"/><text x="690" y="21" class="pn" text-anchor="middle">הסכמה</text><text x="690" y="37" class="pc" text-anchor="middle">QuizSchema</text><line x1="500" y1="44" x2="500" y2="972" stroke="#1F1B24" stroke-dasharray="5 5" stroke-width="1.5"/><rect x="422" y="4" width="156" height="40" rx="8" fill="#fff" stroke="#1F1B24" stroke-width="2"/><text x="500" y="21" class="pn" text-anchor="middle">הלקוח</text><text x="500" y="37" class="pc" text-anchor="middle">LlmClient</text><line x1="310" y1="44" x2="310" y2="972" stroke="#1F1B24" stroke-dasharray="5 5" stroke-width="1.5"/><rect x="232" y="4" width="156" height="40" rx="8" fill="#EDE4F6" stroke="#1F1B24" stroke-width="2"/><text x="310" y="21" class="pn" text-anchor="middle">השרת והמודל</text><text x="310" y="37" class="pc" text-anchor="middle">Ollama</text><line x1="120" y1="44" x2="120" y2="972" stroke="#1F1B24" stroke-dasharray="5 5" stroke-width="1.5"/><rect x="42" y="4" width="156" height="40" rx="8" fill="#fff" stroke="#1F1B24" stroke-width="2"/><text x="120" y="21" class="pn" text-anchor="middle">השאלה</text><text x="120" y="37" class="pc" text-anchor="middle">Question</text><path d="M880,104 h-34 v22 h30" fill="none" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="838" y="110" class="cd" text-anchor="end">generate(topic)</text><text x="838" y="128" class="he" text-anchor="end">בונה את ההודעות</text><circle cx="896" cy="115" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="896" y="119" class="nm" text-anchor="middle">1</text><line x1="878" y1="174" x2="694" y2="174" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="785.0" y="167" class="cd" text-anchor="middle">build()</text><circle cx="864" cy="188" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="864" y="192" class="nm" text-anchor="middle">2</text><line x1="692" y1="236" x2="876" y2="236" stroke="#1F1B24" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/><text x="785.0" y="229" class="cd" text-anchor="middle">schema</text><circle cx="706" cy="250" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="706" y="254" class="nm" text-anchor="middle">3</text><line x1="878" y1="298" x2="504" y2="298" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="690.0" y="291" class="cd" text-anchor="middle">chat(messages, schema)</text><circle cx="864" cy="312" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="864" y="316" class="nm" text-anchor="middle">4</text><line x1="498" y1="360" x2="314" y2="360" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="405.0" y="353" class="cd" text-anchor="middle">POST /chat/completions</text><text x="405.0" y="377" class="he" text-anchor="middle">הסכמה בתוך הבקשה</text><circle cx="484" cy="374" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="484" y="378" class="nm" text-anchor="middle">5</text><path d="M310,414 h-34 v22 h30" fill="none" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="268" y="428" class="he" text-anchor="end">כותב רק לפי הסכמה</text><circle cx="326" cy="425" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="326" y="429" class="nm" text-anchor="middle">6</text><line x1="312" y1="484" x2="496" y2="484" stroke="#1F1B24" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/><text x="405.0" y="477" class="cd" text-anchor="middle">JSON</text><text x="405.0" y="501" class="he" text-anchor="middle">המעטפה</text><circle cx="326" cy="498" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="326" y="502" class="nm" text-anchor="middle">7</text><line x1="502" y1="546" x2="876" y2="546" stroke="#1F1B24" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/><text x="690.0" y="539" class="cd" text-anchor="middle">response</text><circle cx="516" cy="560" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="516" y="564" class="nm" text-anchor="middle">8</text><path d="M880,600 h-34 v22 h30" fill="none" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="838" y="606" class="cd" text-anchor="end">new JSONObject(content)</text><text x="838" y="624" class="he" text-anchor="end">שולף את התוכן מהמעטפה</text><circle cx="896" cy="611" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="896" y="615" class="nm" text-anchor="middle">9</text><line x1="878" y1="670" x2="124" y2="670" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="500.0" y="663" class="cd" text-anchor="middle">listFromJson(quiz)</text><text x="500.0" y="687" class="he" text-anchor="middle">רק התוכן, בלי המעטפה</text><circle cx="864" cy="684" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="864" y="688" class="nm" text-anchor="middle">10</text><path d="M120,724 h34 v22 h-30" fill="none" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="162" y="730" class="cd" text-anchor="start">new Question(o)</text><text x="162" y="748" class="he" text-anchor="start">שלוש פעמים, וכל אחת נבדקת</text><circle cx="104" cy="735" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="104" y="739" class="nm" text-anchor="middle">11</text><line x1="122" y1="794" x2="876" y2="794" stroke="#1F1B24" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ah)"/><text x="500.0" y="787" class="cd" text-anchor="middle">List&lt;Question&gt;</text><circle cx="136" cy="808" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="136" y="812" class="nm" text-anchor="middle">12</text><path d="M880,848 h-34 v22 h30" fill="none" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="838" y="854" class="cd" text-anchor="end">Log.d(TAG, ...)</text><text x="838" y="872" class="he" text-anchor="end">זמן ותוכן ללוג</text><circle cx="896" cy="859" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="896" y="863" class="nm" text-anchor="middle">13</text><path d="M880,910 h-34 v22 h30" fill="none" stroke="#1F1B24" stroke-width="2" marker-end="url(#ah)"/><text x="838" y="916" class="cd" text-anchor="end">startQuiz(list)</text><text x="838" y="934" class="he" text-anchor="end">מציג שאלה ראשונה</text><circle cx="896" cy="921" r="10" fill="#FFC83D" stroke="#1F1B24" stroke-width="2"/><text x="896" y="925" class="nm" text-anchor="middle">14</text></svg></div>
+<div class="note warn"><b>אותה צורה בשני מקומות</b><p>הסכמה (חץ 2) והבנאי של <code>Question</code> (חץ 11) מתארים את אותם שדות. שינוי שם שדה באחד בלי השני: השרת מחזיר JSON תקין, והבנאי נכשל עם <code>No value for</code>.</p></div>
+<span class="section-tag">חלק 2</span>
+<h2 class="section-title" id="build">בונים צעד-צעד</h2>
+<p>כל הצעדים ב-Android Studio, בפרויקט <code>QuizGen</code> מסוף G_P1_A. שתי מחלקות חדשות, שינוי ב-<code>LlmClient</code>, מסך חדש, <code>MainActivity</code> חדשה, ובסוף הכנה מראש של הסט הבא.</p>
+<div class="step"><div class="num">1</div><div>
+<div class="step-head"><h3>המחלקה Question</h3><span class="mode live">מודבק בשידור</span></div>
+<div class="where as"><span class="w-k">איפה עובדים:</span> <b>Android Studio</b>, בפרויקט <code>QuizGen</code></div>
+<p>צרו מחלקת Java חדשה בשם <code>Question</code>, באותה תיקייה של <code>MainActivity</code> (לחיצה ימנית ← <b>New ← Java Class</b>). החליפו את המחלקה הריקה בקוד הבא, מתחת לשורת ה-<code>package</code>:</p><div class="file">Question.java (מתחת לשורת ה-package)</div>
+<div class="codebox"><pre>import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Question {
+    // ארבעה שדות final: אחרי היצירה אי אפשר לשנות את השאלה.
+    public final String text;
+    public final List&lt;String&gt; options;
+    public final int correctIndex;
+    public final String explanation;
+
+    // בונה שאלה מאובייקט JSON אחד. זורק חריגה אם שדה חסר או ערך לא הגיוני
+    public Question(JSONObject o) throws JSONException {
+        // הסכמה אמורה להבטיח 4 תשובות וטווח 0 עד 3. שרת אחר אולי לא יאכוף, אז בודקים גם כאן.
+        JSONArray arr = o.getJSONArray("options");
+        if (arr.length() != 4) {
+            throw new JSONException("צריך 4 תשובות, הגיעו " + arr.length());
+        }
+        int correct = o.getInt("correctIndex");
+        if (correct &lt; 0 || correct &gt; 3) {
+            throw new JSONException("מספר התשובה הנכונה מחוץ לטווח: " + correct);
+        }
+        options = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; arr.length(); i++) {
+            options.add(arr.getString(i));
+        }
+        // המתודות getString ו-getInt זורקות JSONException כשהשדה חסר.
+        text = o.getString("question");
+        correctIndex = correct;
+        // ההסבר לא חובה: אם חסר, מחרוזת ריקה.
+        explanation = o.optString("explanation");
+    }
+
+    // ממירה את כל התוכן שהמודל החזיר לרשימת שאלות
+    public static List&lt;Question&gt; listFromJson(JSONObject content) throws JSONException {
+        JSONArray arr = content.getJSONArray("questions");
+        List&lt;Question&gt; list = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; arr.length(); i++) {
+            list.add(new Question(arr.getJSONObject(i)));
+        }
+        return list;
+    }
+}</pre></div>
+<div class="stu"><b>לתלמידים: כאן תבוא נקודת אימות</b><p>המודל החזיר <code>"correctIndex": 4</code>. מה יקרה בבנאי של <code>Question</code>, ומה יראה המשתמש?</p></div>
+</div></div>
+<div class="step"><div class="num">2</div><div>
+<div class="step-head"><h3>המחלקה QuizSchema</h3><span class="mode live">מודבק בשידור</span></div>
+<div class="where as"><span class="w-k">איפה עובדים:</span> <b>Android Studio</b></div>
+<p>צרו מחלקת Java חדשה בשם <code>QuizSchema</code>, באותה תיקייה, והחליפו את המחלקה הריקה ב:</p><div class="file">QuizSchema.java (מתחת לשורת ה-package)</div>
+<div class="codebox"><pre>import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+// הסכמה בנויה בקוד ולא כמחרוזת: בלי מרכאות מוגנות שנשברות בהעתקה.
+public class QuizSchema {
+    // הצורה שהתשובה של המודל חייבת לקבל: אובייקט עם מערך questions של 3 שאלות
+    public static JSONObject build() throws JSONException {
+        // קודם הסכמה של שאלה אחת. כל put הוא שורה בסכמה.
+        JSONObject question = new JSONObject()
+                .put("type", "object")
+                .put("properties", new JSONObject()
+                        .put("question", type("string"))
+                        .put("options", new JSONObject()
+                                .put("type", "array")
+                                .put("items", type("string"))
+                                .put("minItems", 4)
+                                .put("maxItems", 4))
+                        .put("correctIndex", new JSONObject()
+                                .put("type", "integer")
+                                .put("enum", new JSONArray().put(0).put(1).put(2).put(3)))
+                        .put("explanation", type("string")))
+                .put("required", new JSONArray()
+                        .put("question").put("options").put("correctIndex").put("explanation"));
+
+        // ואז המערך questions, שכל פריט בו הוא question.
+        return new JSONObject()
+                .put("type", "object")
+                .put("properties", new JSONObject()
+                        .put("questions", new JSONObject()
+                                .put("type", "array")
+                                .put("items", question)
+                                .put("minItems", 3)
+                                .put("maxItems", 3)))
+                .put("required", new JSONArray().put("questions"));
+    }
+
+    // קיצור ל-type, שחוזר ארבע פעמים.
+    private static JSONObject type(String t) throws JSONException {
+        return new JSONObject().put("type", t);
+    }
+}</pre></div>
+<div class="stu"><b>לתלמידים: כאן תבוא נקודת אימות</b><p>כתבו את השורה ב-<code>QuizSchema</code> שמוסיפה לכל שאלה שדה <code>difficulty</code>, שמקבל רק <code>easy</code>, <code>medium</code> או <code>hard</code>.</p></div>
+</div></div>
+<div class="step"><div class="num">3</div><div>
+<div class="step-head"><h3>שולחים את הסכמה: שינוי ב-LlmClient</h3><span class="mode live">מודבק בשידור</span></div>
+<div class="where as"><span class="w-k">איפה עובדים:</span> <b>Android Studio</b>, בקובץ <code>LlmClient.java</code></div>
+<p>שני שינויים. ראשית, אתרו את שורת החתימה של <code>chat</code>:</p><div class="file">LlmClient.java</div>
+<div class="codebox find"><pre>public JSONObject chat(JSONArray messages)</pre></div>
+<p>והחליפו אותה בשורה עם פרמטר שני:</p><div class="file">LlmClient.java</div>
+<div class="codebox"><pre>    public JSONObject chat(JSONArray messages, JSONObject schema) throws IOException, JSONException {</pre></div>
+<p>שנית, אתרו את השורה:</p><div class="file">LlmClient.java</div>
+<div class="codebox find"><pre>.put("reasoning_effort", "none");</pre></div>
+<p>והוסיפו מתחתיה:</p><div class="file">LlmClient.java</div>
+<div class="codebox"><pre>        // בלי סכמה: אין response_format, והתשובה היא טקסט חופשי.
+        if (schema != null) {
+            body.put("response_format", new JSONObject()
+                    .put("type", "json_schema")
+                    .put("json_schema", new JSONObject()
+                            // השדה name נדרש בפורמט הסטנדרטי. Ollama מתעלם ממנו.
+                            .put("name", "response")
+                            .put("schema", schema)));
+        }</pre></div>
+<details><summary>מעדיפים להחליף את כל הקובץ?</summary>
+<p>זה כל התוכן של <code>LlmClient.java</code> אחרי השינוי, מתחת לשורת ה-<code>package</code>:</p>
+<div class="file">LlmClient.java (מתחת לשורת ה-package)</div>
+<div class="codebox"><pre>import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.IOException;
+import java.util.concurrent.TimeUnit;
+
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
+
+public class LlmClient {
+    // שלושת הערכים מגיעים מ-local.properties: אותו קוד עובד מול כל שרת בפורמט הסטנדרטי
+    private static final String URL = BuildConfig.LLM_BASE_URL + "/chat/completions";
+    private static final String MODEL = BuildConfig.LLM_MODEL;
+    private static final String KEY = BuildConfig.LLM_API_KEY;
+    private static final MediaType JSON = MediaType.get("application/json");
+
+    // מודל מקומי על CPU איטי בהרבה מהענן, ולכן מחכים עד 3 דקות
+    private final OkHttpClient http = new OkHttpClient.Builder()
+            .readTimeout(180, TimeUnit.SECONDS)
+            .build();
+
+    // שולחת את כל ההודעות ומחזירה את כל התשובה של השרת.
+    // כש-schema לא null, התוכן שחוזר חייב להתאים לסכמה
+    public JSONObject chat(JSONArray messages, JSONObject schema) throws IOException, JSONException {
+        JSONObject body = new JSONObject()
+                .put("model", MODEL)
+                .put("messages", messages)
+                // בלי "חשיבה" באנגלית לפני התשובה: פי שניים פחות טוקנים ופי שניים פחות זמן
+                .put("reasoning_effort", "none");
+
+        // בלי סכמה: אין response_format, והתשובה היא טקסט חופשי.
+        if (schema != null) {
+            body.put("response_format", new JSONObject()
+                    .put("type", "json_schema")
+                    .put("json_schema", new JSONObject()
+                            // השדה name נדרש בפורמט הסטנדרטי. Ollama מתעלם ממנו.
+                            .put("name", "response")
+                            .put("schema", schema)));
+        }
+
+        Request request = new Request.Builder()
+                .url(URL)
+                // מפתח גישה בפורמט הסטנדרטי. Ollama מתעלם ממנו.
+                .header("Authorization", "Bearer " + KEY)
+                .post(RequestBody.create(body.toString(), JSON))
+                .build();
+
+        // הפעולה execute מחכה לתשובה. try סוגר את התשובה בסוף הבלוק.
+        try (Response response = http.newCall(request).execute()) {
+            String text = response.body().string();
+            if (!response.isSuccessful()) {
+                throw new IOException("HTTP " + response.code() + ": " + text);
+            }
+            return new JSONObject(text);
+        }
+    }
+}</pre></div>
+</details>
+<div class="note warn"><b>המילה chat באדום ב-MainActivity?</b><p>צפוי. הקריאה שם שולחת פרמטר אחד. צעד 5 מתקן אותה.</p></div>
+</div></div>
+<div class="step pre"><div class="num">4</div><div>
+<div class="step-head"><h3>המסך: אזור בוחן מעל "מאחורי הקלעים"</h3><span class="mode pre">במפגש: הודבק מראש</span></div>
+<div class="where as"><span class="w-k">איפה עובדים:</span> <b>Android Studio</b>, בקובץ <code>res/layout/activity_main.xml</code></div>
+<p>עברו לתצוגת <b>Code</b>, מחקו את כל התוכן והדביקו במקומו:</p><div class="file">activity_main.xml</div>
+<div class="codebox"><pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"&gt;
+
+    &lt;!-- שדה לנושא של השאלות --&gt;
+    &lt;EditText
+        android:id="@+id/etTopic"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="נושא, למשל: לולאות for ב-Java"
+        android:inputType="text" /&gt;
+
+    &lt;!-- כפתור ששולח את הנושא למודל --&gt;
+    &lt;Button
+        android:id="@+id/btnGenerate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="צור שאלות" /&gt;
+
+    &lt;!-- אזור הבוחן: מוסתר עד שמגיעות שאלות --&gt;
+    &lt;LinearLayout
+        android:id="@+id/quizBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"&gt;
+
+        &lt;!-- השאלה --&gt;
+        &lt;TextView
+            android:id="@+id/tvQuestion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:textStyle="bold" /&gt;
+
+        &lt;Button android:id="@+id/btnOpt0" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textAllCaps="false" /&gt;
+        &lt;Button android:id="@+id/btnOpt1" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textAllCaps="false" /&gt;
+        &lt;Button android:id="@+id/btnOpt2" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textAllCaps="false" /&gt;
+        &lt;Button android:id="@+id/btnOpt3" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textAllCaps="false" /&gt;
+
+        &lt;!-- משוב: נכון או לא נכון --&gt;
+        &lt;TextView
+            android:id="@+id/tvFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp" /&gt;
+
+        &lt;!-- מעבר לשאלה הבאה --&gt;
+        &lt;Button
+            android:id="@+id/btnNext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" /&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;!-- אזור נגלל: מאחורי הקלעים --&gt;
+    &lt;ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"&gt;
+
+        &lt;!-- מאחורי הקלעים: זמן, טוקנים ו-JSON --&gt;
+        &lt;TextView
+            android:id="@+id/tvResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textIsSelectable="true"
+            android:textSize="13sp" /&gt;
+    &lt;/ScrollView&gt;
+&lt;/LinearLayout&gt;</pre></div>
+<div class="note why"><b>מה יש במסך</b><ul><li>למעלה: שדה נושא וכפתור.</li><li>באמצע, <code>quizBox</code>: שאלה, 4 כפתורי תשובה, שורת משוב וכפתור "הבא". הוא מוסתר (<code>gone</code>) עד שמגיעות שאלות.</li><li>למטה, בתוך <code>ScrollView</code>: אזור "מאחורי הקלעים" עם הזמן, הטוקנים וה-JSON. בפרויקט של תלמיד המידע הזה נכתב רק ללוג. כאן הוא על המסך, כי זה פרויקט לימודי.</li></ul></div>
+</div></div>
+<div class="step"><div class="num">5</div><div>
+<div class="step-head"><h3>המחלקה MainActivity: בוחן, ציון ולוג</h3><span class="mode live">מודבק בשידור</span></div>
+<div class="where as"><span class="w-k">איפה עובדים:</span> <b>Android Studio</b>, בקובץ <code>MainActivity.java</code></div>
+<p>החליפו את כל המחלקה, מתחת לשורת ה-<code>package</code>, בקוד הבא:</p><div class="file">MainActivity.java (מתחת לשורת ה-package)</div>
+<div class="codebox"><pre>import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class MainActivity extends AppCompatActivity {
+    private static final String SYSTEM_PROMPT =
+            "אתה עוזר למורה למדעי המחשב בתיכון. "
+            + "כתוב שאלות אמריקאיות בעברית, עם 4 תשובות לכל שאלה. "
+            + "החזר JSON בלבד: מערך questions, ובכל שאלה השדות question, options (4 תשובות), "
+            + "correctIndex (המיקום של התשובה הנכונה, 0 עד 3) ו-explanation (הסבר קצר).";
+
+    private static final String LETTERS = "אבגד";
+    private static final String TAG = "QuizGen";
+
+    // מאנדרואיד 17: גישה לכתובת ברשת המקומית (כמו המחשב שמריץ את Ollama) דורשת אישור של המשתמש
+    private static final String LOCAL_NET = "android.permission.ACCESS_LOCAL_NETWORK";
+
+    private final ExecutorService bg = Executors.newSingleThreadExecutor();
+    private final LlmClient llm = new LlmClient();
+
+    private EditText etTopic;
+    private Button btnGenerate;
+    private TextView tvResult;
+    private View quizBox;
+    private TextView tvQuestion;
+    private TextView tvFeedback;
+    private Button btnNext;
+    private final Button[] btnOpt = new Button[4];
+
+    // מצב הבוחן: השאלות שחזרו, השאלה הנוכחית, וכמה תשובות נכונות
+    private List&lt;Question&gt; questions = new ArrayList&lt;&gt;();
+    private int current;
+    private int score;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etTopic = findViewById(R.id.etTopic);
+        btnGenerate = findViewById(R.id.btnGenerate);
+        tvResult = findViewById(R.id.tvResult);
+        quizBox = findViewById(R.id.quizBox);
+        tvQuestion = findViewById(R.id.tvQuestion);
+        tvFeedback = findViewById(R.id.tvFeedback);
+        btnNext = findViewById(R.id.btnNext);
+        btnOpt[0] = findViewById(R.id.btnOpt0);
+        btnOpt[1] = findViewById(R.id.btnOpt1);
+        btnOpt[2] = findViewById(R.id.btnOpt2);
+        btnOpt[3] = findViewById(R.id.btnOpt3);
+
+        if (checkSelfPermission(LOCAL_NET) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{LOCAL_NET}, 1);
+        }
+
+        btnGenerate.setOnClickListener(v -&gt; {
+            String topic = etTopic.getText().toString().trim();
+            if (!topic.isEmpty()) {
+                generate(topic);
+            }
+        });
+
+        for (int j = 0; j &lt; 4; j++) {
+            int chosen = j;
+            btnOpt[j].setOnClickListener(v -&gt; answer(chosen));
+        }
+        btnNext.setOnClickListener(v -&gt; next());
+    }
+
+    private void generate(String topic) {
+        btnGenerate.setEnabled(false);
+        quizBox.setVisibility(View.GONE);
+        tvResult.setText("המודל עובד...");
+        long start = System.currentTimeMillis();
+
+        bg.execute(() -&gt; {
+            try {
+                JSONArray messages = new JSONArray()
+                        .put(new JSONObject()
+                                .put("role", "system")
+                                .put("content", SYSTEM_PROMPT))
+                        .put(new JSONObject()
+                                .put("role", "user")
+                                .put("content", "כתוב 3 שאלות על הנושא: " + topic));
+
+                JSONObject response = llm.chat(messages, QuizSchema.build());
+                String content = response.getJSONArray("choices")
+                        .getJSONObject(0)
+                        .getJSONObject("message")
+                        .optString("content");
+                JSONObject usage = response.optJSONObject("usage");
+                int tokens = usage == null ? 0 : usage.optInt("completion_tokens");
+                double seconds = (System.currentTimeMillis() - start) / 1000.0;
+
+                // התוכן הוא מחרוזת שמכילה JSON: ממירים אותה לאובייקט, ואז לרשימת שאלות
+                JSONObject quiz = new JSONObject(content);
+                List&lt;Question&gt; list = Question.listFromJson(quiz);
+
+                // בפרויקט אמיתי, הפרטים הטכניים נכתבים ללוג ולא למסך
+                Log.d(TAG, "זמן תגובה " + seconds + " שניות, טוקנים " + tokens);
+                Log.d(TAG, quiz.toString(2));
+
+                SpannableStringBuilder shown = new SpannableStringBuilder("--- מאחורי הקלעים ---\n");
+                int from = shown.length();
+                shown.append("זמן תגובה: " + String.format(Locale.US, "%.1f", seconds) + " שניות");
+                shown.setSpan(new StyleSpan(Typeface.BOLD), from, shown.length(), 0);
+                shown.setSpan(new RelativeSizeSpan(1.3f), from, shown.length(), 0);
+                shown.append("\n" + "טוקנים בתשובה: " + tokens
+                        + "\n" + "מודל: " + response.optString("model")
+                        + "\n\n--- התוכן שהמודל החזיר (JSON) ---\n" + quiz.toString(2));
+
+                runOnUiThread(() -&gt; {
+                    tvResult.setText(shown);
+                    btnGenerate.setEnabled(true);
+                    startQuiz(list);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -&gt; {
+                    tvResult.setText("שגיאה: " + e);
+                    btnGenerate.setEnabled(true);
+                });
+            }
+        });
+    }
+
+    private void startQuiz(List&lt;Question&gt; list) {
+        questions = list;
+        current = 0;
+        score = 0;
+        quizBox.setVisibility(View.VISIBLE);
+        showQuestion();
+    }
+
+    // מציגה את השאלה הנוכחית ואת 4 התשובות על הכפתורים
+    private void showQuestion() {
+        Question q = questions.get(current);
+        tvQuestion.setText("שאלה " + (current + 1) + " מתוך " + questions.size() + ": " + q.text);
+        for (int j = 0; j &lt; 4; j++) {
+            btnOpt[j].setText(LETTERS.charAt(j) + ". " + q.options.get(j));
+            btnOpt[j].setEnabled(true);
+            btnOpt[j].setVisibility(View.VISIBLE);
+        }
+        tvFeedback.setText("");
+        btnNext.setVisibility(View.GONE);
+    }
+
+    // בודקת את הלחיצה מול correctIndex: כאן הפלט של המודל מפעיל לוגיקה באפליקציה
+    private void answer(int chosen) {
+        Question q = questions.get(current);
+        for (Button b : btnOpt) {
+            b.setEnabled(false);
+        }
+        if (chosen == q.correctIndex) {
+            score++;
+            tvFeedback.setText("נכון! " + q.explanation);
+        } else {
+            tvFeedback.setText("לא נכון. התשובה הנכונה: "
+                    + LETTERS.charAt(q.correctIndex) + ". " + q.explanation);
+        }
+        boolean last = current == questions.size() - 1;
+        btnNext.setText(last ? "לציון" : "השאלה הבאה");
+        btnNext.setVisibility(View.VISIBLE);
+    }
+
+    private void next() {
+        current++;
+        if (current &lt; questions.size()) {
+            showQuestion();
+            return;
+        }
+        tvQuestion.setText("הציון שלך: " + score + " מתוך " + questions.size());
+        for (Button b : btnOpt) {
+            b.setVisibility(View.GONE);
+        }
+        tvFeedback.setText("");
+        btnNext.setVisibility(View.GONE);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        bg.shutdown();
+    }
+}</pre></div>
+<div class="note why"><b>מה השתנה מ-G_P1_A</b><ul><li>הנחיית המערכת מתארת את השדות במילים, כולל ש-<code>correctIndex</code> מתחיל מ-0.</li><li>הקריאה <code>llm.chat(messages, QuizSchema.build())</code> שולחת את הסכמה.</li><li>השדה <code>content</code> הוא <b>מחרוזת</b>. הפקודה <code>new JSONObject(content)</code> ממירה אותה לאובייקט, ו-<code>Question.listFromJson</code> ממירה אותו לרשימה.</li><li>שלושה שדות שומרים את מצב הבוחן: <code>questions</code>, <code>current</code> (השאלה הנוכחית) ו-<code>score</code>.</li><li>המתודה <code>showQuestion</code> כותבת את השאלה ואת 4 התשובות על הכפתורים.</li><li>המתודה <code>answer</code> משווה את הכפתור שנלחץ ל-<code>correctIndex</code>. <b>זה השימוש בפלט של המודל מעבר להצגה:</b> ערך שהמודל כתב מחליט מה האפליקציה עושה. עם טקסט חופשי אי אפשר לעשות את זה באמינות.</li><li>המתודה <code>next</code> עוברת לשאלה הבאה, ואחרי האחרונה מציגה ציון.</li><li>הפקודה <code>Log.d(TAG, ...)</code> כותבת את הזמן ואת ה-JSON ל-<b>Logcat</b>. כך עובדים בפרויקט אמיתי. אותו מידע מופיע גם במסך, באזור "מאחורי הקלעים".</li><li>כל שגיאה, גם של פענוח, מגיעה ל-<code>catch</code> ומוצגת עם שם החריגה.</li></ul></div>
+<div class="note open"><b>שאלה פתוחה: מה יחזור מהמודל?</b><p>נבאו בצ'אט של Zoom לפני ההרצה.</p><p>תוצאות אפשריות:</p><ul><li>תשובה תקינה לפי הסכמה, ושלוש תשובות נכונות מסומנות נכון.</li><li>תשובה תקינה לפי הסכמה, ושאלה אחת שהתשובה שמסומנת בה כנכונה שגויה.</li><li>תשובה תקינה לפי הסכמה, עם שגיאות בעברית בתוך המחרוזות, או מסיחים כמעט זהים.</li><li>תשובה מהירה יותר מהטקסט החופשי של G_P1_A, כי המודל כותב פחות.</li></ul></div>
+<div class="note run"><b>הריצו ובדקו</b><p>ודאו ש-<code>http://localhost:11434</code> בדפדפן מציג <code>Ollama is running</code>. הריצו, כתבו נושא ולחצו "צור שאלות". ענו על שלוש השאלות וקבלו ציון. בדקו בעצמכם שהתשובה שהאפליקציה קובעת כנכונה באמת נכונה. ב-Android Studio פתחו <b>View ← Tool Windows ← Logcat</b>, וכתבו בשדה החיפוש <code>tag:QuizGen</code>: מופיעות שתי השורות מ-<code>Log.d</code>.</p></div>
+<div class="real"><div class="real-h">ריצה אמיתית · 18.12.2026 · בוחן לפי סכמה, מודל חם</div><div class="real-b noimg"><div><p>נושא: לולאת for ב-Java, מודל חם. <b>זמן תגובה 42.95 שניות, 501 טוקנים</b> (כ-12 טוקנים לשנייה). בטקסט חופשי, באותו מודל חם, התשובה לקחה 50.8 שניות.</p><ul><li><b>מבנה:</b> בדיוק 3 שאלות, 4 תשובות לכל אחת, ו-<code>correctIndex</code> בטווח. אין משפט פתיחה, ואין סימני <code>**</code> או <code>$...$</code>.</li><li><b>נכונות:</b> שלוש התשובות שסומנו כנכונות אכן נכונות.</li><li><b>עברית:</b> יש שגיאות, למשל "להבצע" במקום "לבצע" ו"באיזו תחביר" במקום "איזה תחביר".</li><li><b>מסיחים:</b> בשאלה אחת שתי תשובות שגויות אומרות כמעט אותו דבר ("הלולאה תרוץ פעם אחת" ו"הקוד בתוך הלולאה יבוצע פעם אחת"). הסכמה לא מונעת את זה.</li></ul></div></div></div>
+<div class="note why"><b>למה מופיע <code>\/</code> ב-JSON</b><p>בפלט מופיע <code>increment\/decrement</code>. הלוכסן ההפוך לא בא מהמודל: <code>toString</code> של <code>JSONObject</code> באנדרואיד מוסיף אותו לפני כל <code>/</code>. המחרוזת עצמה תקינה, ובבוחן היא מוצגת בלעדיו.</p></div>
+<div class="stu"><b>לתלמידים: כאן תבוא נקודת אימות</b><p>הבוחן מסמן את תשובה ג כנכונה, אבל הנכונה היא ב. למה הסכמה והבדיקה בבנאי לא תפסו את זה?</p></div>
+</div></div>
+<div class="step"><div class="num">6</div><div>
+<div class="step-head"><h3>הכנה מראש: הסט הבא מתבקש בזמן שעונים</h3><span class="mode live">מודבק בשידור</span></div>
+<div class="where as"><span class="w-k">איפה עובדים:</span> <b>Android Studio</b>, בקובץ <code>MainActivity.java</code></div>
+<p>תשובה מהמודל לוקחת עשרות שניות. בבוחן יש למשתמש מה לעשות בזמן הזה: לענות על השאלות. לכן ברגע שהסט הראשון מוצג, האפליקציה מבקשת ברקע את הסט הבא. החליפו את כל המחלקה, מתחת לשורת ה-<code>package</code>, בקוד הבא:</p><div class="file">MainActivity.java (מתחת לשורת ה-package)</div>
+<div class="codebox"><pre>import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class MainActivity extends AppCompatActivity {
+    private static final String SYSTEM_PROMPT =
+            "אתה עוזר למורה למדעי המחשב בתיכון. "
+            + "כתוב שאלות אמריקאיות בעברית, עם 4 תשובות לכל שאלה. "
+            + "החזר JSON בלבד: מערך questions, ובכל שאלה השדות question, options (4 תשובות), "
+            + "correctIndex (המיקום של התשובה הנכונה, 0 עד 3) ו-explanation (הסבר קצר).";
+
+    private static final String LETTERS = "אבגד";
+    private static final String TAG = "QuizGen";
+
+    // מאנדרואיד 17: גישה לכתובת ברשת המקומית (כמו המחשב שמריץ את Ollama) דורשת אישור של המשתמש
+    private static final String LOCAL_NET = "android.permission.ACCESS_LOCAL_NETWORK";
+
+    private final ExecutorService bg = Executors.newSingleThreadExecutor();
+    private final LlmClient llm = new LlmClient();
+
+    private EditText etTopic;
+    private Button btnGenerate;
+    private TextView tvResult;
+    private View quizBox;
+    private TextView tvQuestion;
+    private TextView tvFeedback;
+    private Button btnNext;
+    private final Button[] btnOpt = new Button[4];
+
+    // מצב הבוחן: השאלות שחזרו, השאלה הנוכחית, וכמה תשובות נכונות
+    private List&lt;Question&gt; questions = new ArrayList&lt;&gt;();
+    private int current;
+    private int score;
+
+    // הכנה מראש: הנושא, הסט הבא שכבר חזר מהמודל, והאם המשתמש מחכה לו
+    private String topic;
+    private List&lt;Question&gt; nextSet;
+    private boolean waiting;
+    private int round;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etTopic = findViewById(R.id.etTopic);
+        btnGenerate = findViewById(R.id.btnGenerate);
+        tvResult = findViewById(R.id.tvResult);
+        quizBox = findViewById(R.id.quizBox);
+        tvQuestion = findViewById(R.id.tvQuestion);
+        tvFeedback = findViewById(R.id.tvFeedback);
+        btnNext = findViewById(R.id.btnNext);
+        btnOpt[0] = findViewById(R.id.btnOpt0);
+        btnOpt[1] = findViewById(R.id.btnOpt1);
+        btnOpt[2] = findViewById(R.id.btnOpt2);
+        btnOpt[3] = findViewById(R.id.btnOpt3);
+
+        if (checkSelfPermission(LOCAL_NET) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{LOCAL_NET}, 1);
+        }
+
+        btnGenerate.setOnClickListener(v -&gt; {
+            String typed = etTopic.getText().toString().trim();
+            if (!typed.isEmpty()) {
+                generate(typed);
+            }
+        });
+
+        for (int j = 0; j &lt; 4; j++) {
+            int chosen = j;
+            btnOpt[j].setOnClickListener(v -&gt; answer(chosen));
+        }
+        btnNext.setOnClickListener(v -&gt; next());
+    }
+
+    private void generate(String newTopic) {
+        topic = newTopic;
+        round++;
+        nextSet = null;
+        waiting = false;
+        btnGenerate.setEnabled(false);
+        quizBox.setVisibility(View.GONE);
+        tvResult.setText("המודל עובד על הסט הראשון...");
+
+        bg.execute(() -&gt; {
+            try {
+                List&lt;Question&gt; list = fetchQuiz(newTopic, null, "הסט הראשון");
+                runOnUiThread(() -&gt; {
+                    btnGenerate.setEnabled(true);
+                    startQuiz(list);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -&gt; {
+                    tvResult.setText("שגיאה: " + e);
+                    btnGenerate.setEnabled(true);
+                });
+            }
+        });
+    }
+
+    // בזמן שהמשתמש עונה על הסט הנוכחי, הסט הבא כבר מתבקש ברקע
+    private void prefetch(List&lt;Question&gt; previous) {
+        int myRound = round;
+        String myTopic = topic;
+        bg.execute(() -&gt; {
+            try {
+                List&lt;Question&gt; list = fetchQuiz(myTopic, previous, "הסט הבא");
+                runOnUiThread(() -&gt; {
+                    if (myRound != round) {
+                        return; // בינתיים נבחר נושא חדש, והסט הזה כבר לא רלוונטי
+                    }
+                    nextSet = list;
+                    if (waiting) {
+                        startQuiz(list);
+                    }
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -&gt; {
+                    tvResult.append("\n\nשגיאה בהכנת הסט הבא: " + e);
+                    if (waiting) {
+                        tvQuestion.setText("הסט הבא נכשל. לחצו שוב על \"צור שאלות\".");
+                    }
+                });
+            }
+        });
+    }
+
+    // שולחת בקשה אחת למודל ומחזירה רשימת שאלות. רצה רק על bg
+    private List&lt;Question&gt; fetchQuiz(String quizTopic, List&lt;Question&gt; avoid, String label) throws Exception {
+        long start = System.currentTimeMillis();
+        String request = "כתוב 3 שאלות על הנושא: " + quizTopic;
+        if (avoid != null) {
+            // השרת לא זוכר את הסט הקודם, ולכן שולחים אותו שוב
+            request += "\nאל תחזור על השאלות האלה:";
+            for (Question q : avoid) {
+                request += "\n- " + q.text;
+            }
+        }
+        JSONArray messages = new JSONArray()
+                .put(new JSONObject()
+                        .put("role", "system")
+                        .put("content", SYSTEM_PROMPT))
+                .put(new JSONObject()
+                        .put("role", "user")
+                        .put("content", request));
+
+        JSONObject response = llm.chat(messages, QuizSchema.build());
+        String content = response.getJSONArray("choices")
+                .getJSONObject(0)
+                .getJSONObject("message")
+                .optString("content");
+        JSONObject usage = response.optJSONObject("usage");
+        int tokens = usage == null ? 0 : usage.optInt("completion_tokens");
+        double seconds = (System.currentTimeMillis() - start) / 1000.0;
+
+        // התוכן הוא מחרוזת שמכילה JSON: ממירים אותה לאובייקט, ואז לרשימת שאלות
+        JSONObject quiz = new JSONObject(content);
+        List&lt;Question&gt; list = Question.listFromJson(quiz);
+
+        // בפרויקט אמיתי, הפרטים הטכניים נכתבים ללוג ולא למסך
+        Log.d(TAG, label + ": זמן תגובה " + seconds + " שניות, טוקנים " + tokens);
+        Log.d(TAG, quiz.toString(2));
+
+        SpannableStringBuilder shown = new SpannableStringBuilder("--- מאחורי הקלעים: " + label + " ---\n");
+        int from = shown.length();
+        shown.append("זמן תגובה: " + String.format(Locale.US, "%.1f", seconds) + " שניות");
+        shown.setSpan(new StyleSpan(Typeface.BOLD), from, shown.length(), 0);
+        shown.setSpan(new RelativeSizeSpan(1.3f), from, shown.length(), 0);
+        shown.append("\n" + "טוקנים בתשובה: " + tokens
+                + "\n" + "מודל: " + response.optString("model")
+                + "\n\n--- הבקשה שנשלחה ---\n" + request
+                + "\n\n--- התוכן שהמודל החזיר (JSON) ---\n" + quiz.toString(2));
+
+        runOnUiThread(() -&gt; {
+            if (avoid == null) {
+                tvResult.setText(shown);
+            } else {
+                tvResult.append("\n\n");
+                tvResult.append(shown);
+            }
+        });
+        return list;
+    }
+
+    private void startQuiz(List&lt;Question&gt; list) {
+        questions = list;
+        current = 0;
+        score = 0;
+        nextSet = null;
+        waiting = false;
+        quizBox.setVisibility(View.VISIBLE);
+        showQuestion();
+        prefetch(list);
+    }
+
+    // מציגה את השאלה הנוכחית ואת 4 התשובות על הכפתורים
+    private void showQuestion() {
+        Question q = questions.get(current);
+        tvQuestion.setText("שאלה " + (current + 1) + " מתוך " + questions.size() + ": " + q.text);
+        for (int j = 0; j &lt; 4; j++) {
+            btnOpt[j].setText(LETTERS.charAt(j) + ". " + q.options.get(j));
+            btnOpt[j].setEnabled(true);
+            btnOpt[j].setVisibility(View.VISIBLE);
+        }
+        tvFeedback.setText("");
+        btnNext.setVisibility(View.GONE);
+    }
+
+    // בודקת את הלחיצה מול correctIndex: כאן הפלט של המודל מפעיל לוגיקה באפליקציה
+    private void answer(int chosen) {
+        Question q = questions.get(current);
+        for (Button b : btnOpt) {
+            b.setEnabled(false);
+        }
+        if (chosen == q.correctIndex) {
+            score++;
+            tvFeedback.setText("נכון! " + q.explanation);
+        } else {
+            tvFeedback.setText("לא נכון. התשובה הנכונה: "
+                    + LETTERS.charAt(q.correctIndex) + ". " + q.explanation);
+        }
+        boolean last = current == questions.size() - 1;
+        btnNext.setText(last ? "לציון" : "השאלה הבאה");
+        btnNext.setVisibility(View.VISIBLE);
+    }
+
+    private void next() {
+        current++;
+        if (current &lt; questions.size()) {
+            showQuestion();
+        } else if (current == questions.size()) {
+            showScore();
+        } else if (nextSet != null) {
+            startQuiz(nextSet); // הסט הבא כבר מוכן: אין המתנה
+        } else {
+            waiting = true; // הסט הבא עוד בדרך: הוא יופיע כשיגיע
+            tvQuestion.setText("הסט הבא בהכנה, הוא יופיע כשיגיע...");
+            btnNext.setVisibility(View.GONE);
+        }
+    }
+
+    private void showScore() {
+        tvQuestion.setText("הציון שלך: " + score + " מתוך " + questions.size());
+        for (Button b : btnOpt) {
+            b.setVisibility(View.GONE);
+        }
+        tvFeedback.setText("");
+        btnNext.setText("לסט הבא");
+        btnNext.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        bg.shutdown();
+    }
+}</pre></div>
+<div class="note why"><b>מה השתנה מצעד 5</b><ul><li>המתודה <code>fetchQuiz</code> מרכזת את כל הבקשה למודל: בונה את ההודעות, שולחת, ממירה לרשימת <code>Question</code> וכותבת ל"מאחורי הקלעים". היא רצה רק על <code>bg</code>.</li><li>המתודה <code>startQuiz</code> מציגה את השאלה הראשונה, ומיד קוראת ל-<code>prefetch</code>. מכאן הבקשה הבאה רצה ברקע, בזמן שהמשתמש עונה.</li><li>השרת לא זוכר את הסט הקודם. לכן הבקשה של הסט הבא שולחת שוב את השאלות שכבר הוצגו, עם ההוראה "אל תחזור על השאלות האלה". בתחתית המסך רואים את הבקשה הזו.</li><li>במסך הציון הכפתור "לסט הבא". אם הסט כבר בשדה <code>nextSet</code>, הוא מוצג מיד. אם לא, השדה <code>waiting</code> מסמן שהמשתמש מחכה, והסט יופיע כשיגיע.</li><li>השדה <code>round</code> גדל בכל לחיצה על "צור שאלות". סט שהתבקש לנושא הקודם חוזר עם <code>round</code> ישן, והאפליקציה מתעלמת ממנו.</li></ul></div>
+<div class="note warn"><b>נושא חדש באמצע הכנה</b><p>יש thread אחד ברקע (<code>bg</code>). לחיצה על "צור שאלות" בזמן שהסט הבא בהכנה מחכה בתור עד שהבקשה הקודמת מסתיימת. הזמן עד הסט הראשון של הנושא החדש יכול להיות כפול.</p></div>
+<div class="note open"><b>שאלה פתוחה: האם הסט הבא יהיה מוכן כשתסיימו לענות?</b><p>נבאו בצ'אט של Zoom לפני ההרצה.</p><p>תוצאות אפשריות:</p><ul><li>כן: עונים על שלוש שאלות ביותר מחצי דקה, והמודל החם מסיים בערך באותו זמן.</li><li>לא: מי שעונה מהר מגיע למסך "הסט הבא בהכנה", ומחכה רק את מה שנשאר.</li><li>הסט הבא חוזר על שאלה מהסט הקודם, למרות ההוראה. מודל קטן לא תמיד מציית.</li></ul></div>
+<div class="note run"><b>הריצו ובדקו</b><p>צרו שאלות, וענו עליהן לאט. בתחתית המסך מופיע בלוק שני, "מאחורי הקלעים: הסט הבא", עוד לפני שסיימתם. לחצו "לסט הבא" ובדקו: האם הסט הופיע מיד, והאם השאלות שונות מהסט הקודם? ב-Logcat (<code>tag:QuizGen</code>) יש שתי שורות זמן לכל סט.</p></div>
+<div class="stu"><b>לתלמידים: כאן תבוא נקודת אימות</b><p>למה הבקשה של הסט הבא שולחת את השאלות של הסט הקודם? מה יקרה בלי השורות האלה?</p></div>
+</div></div>
+<h3>שגיאות נפוצות ומה הן אומרות</h3>
+<div class="scroll"><table>
+<tr><th>מה מופיע</th><th>הסיבה</th><th>מה עושים</th></tr>
+<tr><td>שגיאה עם <code>JSONException</code> ו-<code>cannot be converted to JSONObject</code></td><td>התוכן שחזר לא JSON. כנראה השרת התעלם מ-<code>response_format</code></td><td>בודקים גרסה ב-PowerShell: <code>ollama -v</code>. מעדכנים Ollama, ומוודאים ש-<code>QuizSchema.build()</code> נשלח בקריאה</td></tr>
+<tr><td>שגיאה עם <code>JSONException</code> ו-<code>No value for</code></td><td>חסר שדה, או ששם שדה בסכמה שונה מהשם ב-<code>Question</code></td><td>משווים את השמות ב-<code>QuizSchema</code> וב-<code>Question</code>, אות באות</td></tr>
+<tr><td>שגיאה עם "צריך 4 תשובות" או "מחוץ לטווח"</td><td>הבדיקה שלנו בבנאי של <code>Question</code> תפסה ערך לא חוקי</td><td>בודקים ב-JSON שבתחתית המסך מה חזר. אם זה חוזר, מדווחים</td></tr>
+<tr><td>הכפתורים לא מגיבים או שהאפליקציה קורסת עם <code>NullPointerException</code></td><td>מזהה ב-layout לא תואם ל-<code>findViewById</code></td><td>מחליפים את כל <code>activity_main.xml</code> בקוד מצעד 4</td></tr>
+<tr><td>אין שורות ב-Logcat</td><td>מסנן אחר בשדה החיפוש, או מכשיר אחר שנבחר בראש החלון</td><td>כותבים <code>tag:QuizGen</code> ובוחרים את המכשיר שעליו רצה האפליקציה</td></tr>
+<tr><td>הכפתור "לסט הבא" לא מציג כלום, ובתחתית המסך שגיאה בהכנת הסט הבא</td><td>הבקשה ברקע נכשלה</td><td>מחפשים את שם השגיאה בטבלה הזו, ואז לוחצים שוב "צור שאלות"</td></tr>
+<tr><td>המילה <code>chat</code> באדום</td><td>מספר הפרמטרים בקריאה לא תואם לחתימה</td><td>מוודאים שצעד 3 ושצעד 5 בוצעו שניהם</td></tr>
+<tr><td>שגיאות חיבור (<code>SocketTimeoutException</code>, <code>CLEARTEXT</code>)</td><td>אותן סיבות כמו ב-G_P1_A</td><td>טבלת השגיאות של G_P1_A</td></tr>
+</table></div>
+<span class="section-tag">חלק 3</span>
+<h2 class="section-title" id="understand">אחרי שהאפליקציה עובדת: הבנה</h2>
+
+<h3>טקסט חופשי מול JSON</h3>
+<div class="scroll"><table>
+<tr><th>מה בודקים</th><th>טקסט חופשי (G_P1_A)</th><th>תשובה לפי סכמה (G_P1_B)</th></tr>
+<tr><td>טקסט מחוץ לשאלות (למשל "בטח, הנה 3 שאלות")</td><td>מופיע, ומשתנה בין הרצות</td><td>לא יכול להופיע: התשובה מתחילה ב-<code>{</code></td></tr><tr><td>סימני עיצוב בתוך הטקסט (<code>**</code> של Markdown, <code>$i=0$</code> של LaTeX)</td><td>מופיעים, ומשתנים בין הרצות</td><td>עלולים להופיע בתוך מחרוזת. הסכמה לא בודקת תוכן של מחרוזת</td></tr>
+<tr><td>איפה התשובה הנכונה</td><td>צריך לחפש בטקסט, והחיפוש נשבר</td><td>שדה <code>correctIndex</code></td></tr>
+<tr><td>מי מעצב את המסך</td><td>המודל</td><td>האפליקציה</td></tr>
+<tr><td>בוחן שבודק לחיצה</td><td>לא מעשי</td><td>השוואה ל-<code>correctIndex</code></td></tr>
+</table></div>
+
+<h3>הסכמה לא בודקת אמת</h3>
+<p>הערך 2 בשדה <code>correctIndex</code> עובר את הסכמה ואת הבדיקה בבנאי גם כשהתשובה הנכונה היא 1. מודל קטן טועה בזה לפעמים, במיוחד בשאלות "מה ידפיס הקוד". באפליקציה למורה, המורה עובר על השאלות לפני שהן מגיעות לתלמידים.</p>
+
+<h3>אותו קוד, שרת אחר</h3>
+<p>השדה <code>response_format</code> הוא חלק מהפורמט הסטנדרטי. שרתים אחרים בפורמט הזה מקבלים את אותה בקשה, אבל לא כולם אוכפים כל מילה בסכמה. זו עוד סיבה לבדיקה בבנאי של <code>Question</code>.</p>
+
+<h3>מה משפר את זמן התגובה</h3>
+<p>מודל מקומי איטי בהרבה ממודל מסחרי. זמן התגובה הוא בערך מספר הטוקנים בתשובה חלקי הקצב. נמדד על מחשב אחד: 20GB זיכרון, המודל רץ על CPU בלי GPU.</p>
+<div class="scroll"><table>
+<tr><th>מה משנים</th><th>לפני</th><th>אחרי</th><th>השיפור</th><th>המחיר</th></tr>
+<tr><td>כיבוי חשיבה (<code>reasoning_effort</code>)</td><td>בין 103 ל-125 שניות</td><td>בין 51 ל-56 שניות</td><td>בערך פי 2</td><td>לא נמצא הבדל באיכות</td></tr>
+<tr><td>סכמה, בעברית</td><td>בין 35 ל-72 שניות</td><td>בין 26 ל-30 שניות</td><td>בערך פי 2, וזמן צפוי יותר</td><td>אין. נדרשת ממילא לעיבוד בקוד</td></tr>
+<tr><td>אנגלית, עם סכמה</td><td>בין 26 ל-30 שניות</td><td>בין 18 ל-26 שניות</td><td>בערך פי 1.3</td><td>השאלות באנגלית</td></tr>
+<tr><td>מודל חם</td><td>קריאה ראשונה</td><td>הקריאות הבאות</td><td>חוסך 11 עד 27 שניות, רק בקריאה הראשונה</td><td>להשאיר את Ollama פועל</td></tr>
+<tr><td>שאלה אחת במקום שלוש</td><td>לא נמדד</td><td>לא נמדד</td><td>הערכה: כשליש מזמן הכתיבה</td><td>בוחן קצר יותר</td></tr>
+<tr><td>מחשב עם GPU</td><td>לא נמדד</td><td>לא נמדד</td><td>צפוי שיפור גדול</td><td>חומרה</td></tr>
+</table></div>
+<div class="note why"><b>איך לקרוא את הטבלה</b><p>כל שורה בודקת שינוי אחד, ולכן לא מחברים את השיפורים. בשורות של הסכמה ושל האנגלית נמדד זמן הכתיבה בלבד, בלי כ-5 שניות של קריאת הבקשה והתקשורת. בטקסט חופשי עברית איטית מאנגלית פי 2 עד 3, בעיקר כי המודל מאריך בעברית. עם סכמה האורך דומה בשתי השפות.</p></div>
+
+
+<div class="done">
+  <div class="done-title">סיימתם את G_P1_B</div>
+  <p>האפליקציה מקבלת מהמודל JSON בצורה קבועה, ממירה אותו לרשימת <code>Question</code>, בודקת כל שאלה ומריצה עליה בוחן. בזמן שהמשתמש עונה, הסט הבא כבר מתבקש ברקע. <code>LlmClient</code> נשאר כללי: הסכמה מגיעה ממי שקורא לו.</p>
+</div>
+<footer>מדריך G_P1_B בסדרת מדריכי המורים של נתיב 1: שילוב מודל שפה באפליקציית אנדרואיד, ב-Java. הקודם: G_P1_A.</footer>
+
+</div>
+
+<script>
+{
+  (function(){
+    var st=document.createElement('style');st.textContent='.codebox pre .cm{direction:rtl;unicode-bidi:isolate;color:#9FD8B0}.codebox pre .cml,.codebox pre .cmk{font-variant-ligatures:none;color:#9FD8B0}';document.head.appendChild(st);
+    var heb=/[\u0590-\u05FF]/,re=/^(\s*)(\/\/|#|<!--)(\s?)(.*)$/;
+    document.querySelectorAll('.codebox pre').forEach(function(pre){
+      if(pre.children.length)return;
+      var lines=pre.textContent.split('\n');
+      if(!lines.some(function(l){var m=l.match(re);return m&&heb.test(m[4]);}))return;
+      pre.textContent='';
+      lines.forEach(function(l,i){
+        var nl=i<lines.length-1?'\n':'',m=l.match(re);
+        if(m&&heb.test(m[4])){
+          var s=document.createElement('span');s.className=m[2]=='<!--'?'cmk':'cml';s.appendChild(document.createTextNode(m[1]+m[2]+m[3]));
+          var tx=m[4],tl='',k=tx.search(/\s*-->\s*$/);if(m[2]=='<!--'&&k>=0){tl=tx.slice(k);tx=tx.slice(0,k);}
+          var c=document.createElement('span');c.className='cm';c.textContent=tx;s.appendChild(c);
+          s.appendChild(document.createTextNode(tl+nl));pre.appendChild(s);
+        }else pre.appendChild(document.createTextNode(l+nl));
+      });
+    });
+  })();
+  document.querySelectorAll('.codebox').forEach(function(box){
+    var pre=box.querySelector('pre');
+    var n=pre.textContent.split('\n').length;
+    var isFind=box.classList.contains('find');var isEx=box.classList.contains('ex');var long=n>14&&!isFind&&!isEx;
+    var bar=document.createElement('div');bar.className='bar';
+    var info=document.createElement('span');info.className='lines';info.textContent=isFind?'לאתר בקוד שלכם':isEx?'דוגמה להסבר, לא מעתיקים':n+' שורות';
+    bar.appendChild(info);
+    var more=null,tog=null;
+    function set(shut){
+      box.classList.toggle('shut',shut);
+      tog.textContent=shut?'פתיחת כל הקוד':'סגירה';
+      tog.setAttribute('aria-expanded',String(!shut));
+    }
+    if(long){
+      tog=document.createElement('button');tog.type='button';
+      tog.addEventListener('click',function(){set(!box.classList.contains('shut'));});
+      bar.appendChild(tog);
+      more=document.createElement('button');more.type='button';more.className='more';
+      more.textContent='יש עוד קוד, לחצו לפתיחה';
+      more.addEventListener('click',function(){set(false);});
+    }
+    var cl=pre.querySelector('.cml')?'העתקה בלי ההערות':'העתקה';var btn=document.createElement('button');btn.type='button';btn.textContent=cl;
+    btn.addEventListener('click',function(){
+      var c=pre.cloneNode(true);c.querySelectorAll('.cml').forEach(function(e){e.remove();});var text=c.textContent;
+      function ok(){btn.textContent='הועתק';setTimeout(function(){btn.textContent=cl;},1500);}
+      function fallback(){
+        try{
+          var ta=document.createElement('textarea');ta.value=text;ta.style.position='absolute';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();
+        }catch(e){btn.textContent='סמנו והעתיקו ידנית';}
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);}else{fallback();}
+    });
+    if(!isFind&&!isEx)bar.appendChild(btn);
+    box.insertBefore(bar,pre);
+    if(long){box.appendChild(more);set(true);}
+  });
+}
+</script>
+</body>
+</html>
