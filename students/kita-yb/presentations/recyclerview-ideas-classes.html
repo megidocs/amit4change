@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecyclerView: רעיונות ומחלקות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html{background:#e9e6df}
+body{margin:0;padding:24px 12px 48px;font-family:"Heebo",Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto 28px;position:relative;overflow:hidden}
+.wrap .box{position:relative}
+.sl{width:1920px;height:1080px;transform-origin:top right;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18);border-radius:6px}
+.sl section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.num{text-align:center;color:#5B6170;font-size:14px;margin-top:6px;direction:ltr}
+h1,h2,h3,p{margin:0}
+:root{--bg:#F5F3EE;--ink:#1E2430;--green:#1F7A55;--tint:#DCEFE4;--code:#A33A0C;--line:#D9D4C8;--muted:#5B6170;--mint:#7FD8B2;--card:#FFFFFF}
+body{font-family:"Heebo", Arial, sans-serif;line-height:1.5}
+section{padding:96px 128px 112px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;gap:56px}
+h2{font-size:68px;line-height:1.15;font-weight:800;color:var(--ink)}
+.lead{font-size:36px;color:var(--muted)}
+.code{font-family:"JetBrains Mono", "Courier New", monospace;font-size:32px;font-weight:500;line-height:1.55;color:var(--ink);text-align:left}
+.code .k{color:var(--code);font-weight:700}
+.codebox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:28px 36px;box-sizing:border-box}
+.mono{font-family:"JetBrains Mono", "Courier New", monospace;font-weight:700;color:var(--code)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.cols3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:36px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:44px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:48px;font-weight:800;line-height:1.2}
+.card p{font-size:34px}
+.card .sub{font-size:30px;color:var(--muted)}
+.card.hl{background:var(--tint);border-color:var(--green)}
+.tag{font-size:30px;font-weight:700;color:var(--green)}
+.cover{background:var(--ink);color:var(--bg);justify-content:center;gap:36px}
+.cover h1{font-size:140px;line-height:1;font-weight:800;color:var(--bg);text-align:right}
+.cover .sub{font-size:48px;font-weight:700;color:var(--mint)}
+.cover .small{font-size:32px;color:#C9CDD6}
+.rows{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:500px minmax(0,1fr) 400px;gap:36px;padding:34px 32px;border-bottom:2px solid var(--line);align-items:center}
+.row.head{background:var(--ink);border-radius:16px 16px 0 0;border-bottom:none;padding:16px 32px}
+.row.head p{font-size:28px;font-weight:700;color:var(--bg)}
+.row .what{font-size:34px}
+.row .when{font-size:30px;color:var(--muted)}
+.row .mono{font-size:32px;text-align:left}
+.theatre .stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px}
+.theatre .lbl{font-size:34px;font-weight:700;margin-bottom:16px}
+.theatre .grid12{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.theatre .grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.theatre .r{background:var(--card);border:2px solid var(--line);border-radius:16px;font-size:56px;font-weight:800;text-align:center;padding:44px 0;color:var(--muted)}
+.theatre .r.on{background:var(--tint);border-color:var(--green);color:var(--green)}
+.theatre .a{background:var(--ink);border-radius:16px;font-size:56px;font-weight:800;text-align:center;padding:44px 0;color:var(--bg)}
+.theatre .note{font-size:30px;color:var(--muted);margin-top:16px}
+.holder{gap:36px}
+.holder .split{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:36px}
+.holder .notes{display:flex;flex-direction:column;gap:20px}
+.holder .card{padding:30px 32px;gap:8px}
+.holder .card h3{font-size:36px}
+.holder .card p{font-size:29px}
+.holder .code{font-size:28px}
+.notify{gap:32px}
+.notify .row{grid-template-columns:560px minmax(0,1fr) 440px;padding:26px 32px}
+.layout .card{align-items:center;gap:18px}
+.layout .ph{width:560px;background:var(--bg);border:3px solid var(--ink);border-radius:28px;padding:22px;box-sizing:border-box}
+.layout .l{display:flex;flex-direction:column;gap:10px}
+.layout .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.layout .c{background:var(--card);border:2px solid var(--line);border-radius:12px;font-size:34px;padding:14px 16px;text-align:center}
+.layout .c.on{background:var(--tint);border-color:var(--green)}
+.layout .code{font-size:34px;font-weight:700;color:var(--code);text-align:center}
+.callback .flow{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1fr) 60px minmax(0,1fr);gap:16px}
+.callback .arr{font-size:56px;font-weight:800;color:var(--green);align-self:center;text-align:center}
+.callback .card h3{font-size:42px}
+.callback .code{font-size:27px;font-weight:700;color:var(--code)}
+.callback .card .sub{font-size:30px}
+.callback .card .code{text-align:right}
+.methods .card p{font-size:34px}
+.why .card{padding:52px 52px;gap:20px}
+.why .card h3{font-size:58px}
+.why .card p{font-size:38px}
+.why .card .sub{font-size:34px}
+.why .tag{font-size:34px}
+.theatre .lead{font-size:38px}
+
+@media print{html{background:#fff}.wrap{page-break-after:always;margin:0 auto}}
+</style></head><body>
+<div class="wrap"><div class="sl"><section id="cover" class="cover" lang="he" dir="rtl">
+<h1 dir="ltr">RecyclerView</h1>
+<p class="sub">רשימה שממחזרת את עצמה</p>
+<p class="small">הרעיונות המרכזיים והמחלקות החשובות · מדריך 12, אוסף היצורים</p>
+</section>
+</div><div class="num">1 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="why" class="why" lang="he" dir="rtl">
+<h2>ב-ListView המיחזור היה רשות.<br>ב-RecyclerView הוא חובה</h2>
+<div class="cols2">
+<div class="card">
+<p class="tag">ListView (מדריך 9)</p>
+<h3>מיחזור אם זוכרים</h3>
+<p>ב-<span class="mono">getView</span> בודקים אם <span class="mono">convertView</span> ריק, ורק אז מנפחים שורה חדשה.</p>
+<p class="sub">מי ששוכח את ה-if, האפליקציה עובדת, רק לאט. ו-findViewById רץ מחדש בכל גלילה.</p>
+</div>
+<div class="card hl">
+<p class="tag">RecyclerView (מדריך 12)</p>
+<h3>מיחזור בנוי פנימה</h3>
+<p>יצירה של כרטיס ומילוי שלו הן שתי מתודות נפרדות. אי אפשר לשכוח למחזר.</p>
+<p class="sub">findViewById רץ פעם אחת לכל כרטיס, בתוך ה-ViewHolder.</p>
+</div>
+</div>
+</section>
+</div><div class="num">2 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="theatre" class="theatre" lang="he" dir="rtl">
+<h2>תיאטרון: 12 תפקידים, 6 שחקנים</h2>
+<div class="stage">
+<div class="roles">
+<p class="lbl">12 יצורים ברשימה (תפקידים)</p>
+<div class="grid12">
+<p class="r on">1</p><p class="r on">2</p><p class="r on">3</p><p class="r on">4</p><p class="r on">5</p><p class="r">6</p>
+<p class="r">7</p><p class="r">8</p><p class="r">9</p><p class="r">10</p><p class="r">11</p><p class="r">12</p>
+</div>
+<p class="note">בירוק: מה שעל המסך עכשיו</p>
+</div>
+<div class="actors">
+<p class="lbl">כרטיסים שנוצרו (שחקנים)</p>
+<div class="grid6">
+<p class="a">A</p><p class="a">B</p><p class="a">C</p><p class="a">D</p><p class="a">E</p><p class="a">F</p>
+</div>
+<p class="note">בגלילה, שחקן שיצא מהבמה מקבל תלבושת של תפקיד חדש</p>
+</div>
+</div>
+<p class="lead">כמה כרטיסים שנכנסים למסך, ועוד אחד או שניים. לא 12, ולא 1,000 ברשימה של 1,000.</p>
+</section>
+</div><div class="num">3 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="parts" class="parts" lang="he" dir="rtl">
+<h2>שלושה חלקים, שלושה תפקידים</h2>
+<div class="cols3">
+<div class="card">
+<p class="tag">הבמאי והמלבישה</p>
+<h3 dir="ltr" style="text-align:right">Adapter</h3>
+<p>מחבר בין הנתונים, ה-ArrayList, לבין הכרטיסים.</p>
+<p class="sub">CreatureAdapter</p>
+</div>
+<div class="card">
+<p class="tag">השחקן</p>
+<h3 dir="ltr" style="text-align:right">ViewHolder</h3>
+<p>מחזיק את הרכיבים של כרטיס אחד, שנמצאו פעם אחת.</p>
+<p class="sub">CreatureViewHolder</p>
+</div>
+<div class="card">
+<p class="tag">מעצב הבמה</p>
+<h3 dir="ltr" style="text-align:right">LayoutManager</h3>
+<p>מחליט איך לסדר: אחד מתחת לשני, ברשת, או לרוחב.</p>
+<p class="sub">LinearLayoutManager, GridLayoutManager</p>
+</div>
+</div>
+<div class="codebox"><p class="code" dir="ltr">adapter = new CreatureAdapter(creatures);<br>rvCreatures.setLayoutManager(new LinearLayoutManager(this));<br>rvCreatures.setAdapter(adapter);</p></div>
+</section>
+</div><div class="num">4 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="anim" class="anim" lang="he" dir="rtl">
+<iframe title="אנימציה: נתונים זורמים מה-ArrayList דרך ה-Adapter לכרטיסי ViewHolder ממוחזרים בתוך RecyclerView, וה-LayoutManager מסדר אותם" style="position:absolute;left:128px;top:96px;width:1664px;height:888px;border:0" width="1664" height="888" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;he&quot;&gt;&lt;body&gt;&lt;style&gt;*{box-sizing:border-box;margin:0}body{width:1664px;height:888px;background:#F5F3EE;font-family:Arial,sans-serif;position:relative;overflow:hidden}.lbl{position:absolute;font-weight:700;font-size:36px;color:#1E2430}.frame{position:absolute;left:150px;top:110px;width:480px;height:710px;border:6px solid #1E2430;border-radius:36px;overflow:hidden;background:#fff}.card{position:absolute;left:28px;top:0;width:412px;height:150px;border-radius:18px;background:#E9E6DF;border:3px solid #C9C3B6;animation:scroll 8.0s linear infinite}.card .vh{position:absolute;left:24px;top:14px;font-size:26px;font-weight:700;color:#5B6170}.card .fill{position:absolute;left:24px;bottom:22px;height:58px;width:360px;border-radius:12px;transform-origin:left center;animation-duration:8.0s,48.0s;animation-timing-function:linear,step-end;animation-iteration-count:infinite,infinite}@keyframes scroll{from{transform:translateY(705px)}to{transform:translateY(-175px)}}@keyframes grow{0%{transform:scaleX(0)}2%{transform:scaleX(0)}14%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes paint0{0.0000%{background:#7FD8B2}16.6667%{background:#F2C14E}33.3333%{background:#F7A072}50.0000%{background:#B79CED}66.6667%{background:#F49AC2}83.3333%{background:#8AB6F9}100%{background:#7FD8B2}}.c0{animation-delay:-8.0s}.c0 .fill{animation-name:grow,paint0;animation-delay:-8.0s,-8.0s}@keyframes paint1{0.0000%{background:#8AB6F9}16.6667%{background:#7FD8B2}33.3333%{background:#F2C14E}50.0000%{background:#F7A072}66.6667%{background:#B79CED}83.3333%{background:#F49AC2}100%{background:#8AB6F9}}.c1{animation-delay:-6.4s}.c1 .fill{animation-name:grow,paint1;animation-delay:-6.4s,-6.4s}@keyframes paint2{0.0000%{background:#F49AC2}16.6667%{background:#8AB6F9}33.3333%{background:#7FD8B2}50.0000%{background:#F2C14E}66.6667%{background:#F7A072}83.3333%{background:#B79CED}100%{background:#F49AC2}}.c2{animation-delay:-4.8s}.c2 .fill{animation-name:grow,paint2;animation-delay:-4.8s,-4.8s}@keyframes paint3{0.0000%{background:#B79CED}16.6667%{background:#F49AC2}33.3333%{background:#8AB6F9}50.0000%{background:#7FD8B2}66.6667%{background:#F2C14E}83.3333%{background:#F7A072}100%{background:#B79CED}}.c3{animation-delay:-3.2s}.c3 .fill{animation-name:grow,paint3;animation-delay:-3.2s,-3.2s}@keyframes paint4{0.0000%{background:#F7A072}16.6667%{background:#B79CED}33.3333%{background:#F49AC2}50.0000%{background:#8AB6F9}66.6667%{background:#7FD8B2}83.3333%{background:#F2C14E}100%{background:#F7A072}}.c4{animation-delay:-1.6s}.c4 .fill{animation-name:grow,paint4;animation-delay:-1.6s,-1.6s}.chip{position:absolute;left:1390px;width:220px;height:92px;border-radius:16px;border:3px solid #1E2430;animation:glow 9.600000000000001s linear infinite}@keyframes glow{0%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(31,122,85,.35)}14%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(31,122,85,.35)}16.7%{transform:scale(1);box-shadow:none}100%{transform:scale(1);box-shadow:none}}.h0{top:130px;background:#F2C14E;animation-delay:8.0s}.h1{top:245px;background:#7FD8B2;animation-delay:0.0s}.h2{top:360px;background:#8AB6F9;animation-delay:1.6s}.h3{top:475px;background:#F49AC2;animation-delay:3.2s}.h4{top:590px;background:#B79CED;animation-delay:4.8s}.h5{top:705px;background:#F7A072;animation-delay:6.4s}.adapter{position:absolute;left:880px;top:330px;width:320px;height:200px;border-radius:24px;background:#1E2430;color:#F5F3EE;font-size:40px;font-weight:700;display:flex;align-items:flex-start;justify-content:center;padding-top:26px;animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{0%,25%{transform:scale(1)}40%,55%{transform:scale(1.08)}70%,100%{transform:scale(1)}}.dot{position:absolute;left:0;top:0;width:64px;height:64px;border-radius:50%;border:4px solid #1E2430;animation:fly 1.6s ease-in-out infinite, dcol 9.600000000000001s step-end infinite}@keyframes fly{0%{transform:translate(1360px,440px) scale(.6);opacity:0}8%{opacity:1;transform:translate(1330px,440px) scale(1)}38%{transform:translate(1008px,430px) scale(1)}55%{transform:translate(1008px,430px) scale(1.15)}88%{transform:translate(360px,760px) scale(.8);opacity:1}100%{transform:translate(360px,800px) scale(.5);opacity:0}}@keyframes dcol{0.0000%{background:#7FD8B2}16.6667%{background:#8AB6F9}33.3333%{background:#F49AC2}50.0000%{background:#B79CED}66.6667%{background:#F7A072}83.3333%{background:#F2C14E}100%{background:#7FD8B2}}.lm{position:absolute;left:150px;top:836px;display:flex;align-items:center;gap:18px}.lm .ic{display:flex;flex-direction:column;gap:6px}.lm .ic i{display:block;width:46px;height:8px;border-radius:4px;background:#1F7A55;animation:bar 1.6s ease-in-out infinite}.lm .ic i:nth-child(2){animation-delay:.2s}.lm .ic i:nth-child(3){animation-delay:.4s}@keyframes bar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.55)}}.lm .lbl{position:static}@media (prefers-reduced-motion: reduce){*{animation-play-state:paused !important}}&lt;/style&gt;&lt;p class=&quot;lbl&quot; style=&quot;left:150px;top:44px&quot;&gt;RecyclerView&lt;/p&gt;&lt;div class=&quot;frame&quot;&gt;&lt;div class=&quot;card c0&quot;&gt;&lt;p class=&quot;vh&quot;&gt;ViewHolder&lt;/p&gt;&lt;div class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card c1&quot;&gt;&lt;p class=&quot;vh&quot;&gt;ViewHolder&lt;/p&gt;&lt;div class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card c2&quot;&gt;&lt;p class=&quot;vh&quot;&gt;ViewHolder&lt;/p&gt;&lt;div class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card c3&quot;&gt;&lt;p class=&quot;vh&quot;&gt;ViewHolder&lt;/p&gt;&lt;div class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;card c4&quot;&gt;&lt;p class=&quot;vh&quot;&gt;ViewHolder&lt;/p&gt;&lt;div class=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;lbl&quot; style=&quot;left:1390px;top:44px&quot;&gt;ArrayList&lt;/p&gt;&lt;div class=&quot;chip h0&quot;&gt;&lt;/div&gt;&lt;div class=&quot;chip h1&quot;&gt;&lt;/div&gt;&lt;div class=&quot;chip h2&quot;&gt;&lt;/div&gt;&lt;div class=&quot;chip h3&quot;&gt;&lt;/div&gt;&lt;div class=&quot;chip h4&quot;&gt;&lt;/div&gt;&lt;div class=&quot;chip h5&quot;&gt;&lt;/div&gt;&lt;div class=&quot;adapter&quot;&gt;Adapter&lt;/div&gt;&lt;div class=&quot;dot&quot;&gt;&lt;/div&gt;&lt;div class=&quot;lm&quot;&gt;&lt;div class=&quot;ic&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;p class=&quot;lbl&quot;&gt;LayoutManager&lt;/p&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</section>
+</div><div class="num">5 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="methods" class="methods" lang="he" dir="rtl">
+<h2>שלוש המתודות של ה-Adapter</h2>
+<div class="rows">
+<div class="row head"><p>מתודה</p><p>מה היא עושה (בתיאטרון)</p><p>כמה פעמים</p></div>
+<div class="row"><p class="mono" dir="ltr">onCreateViewHolder</p><p class="what">שוכרים שחקן: מנפחים כרטיס ריק, ועוטפים אותו ב-ViewHolder</p><p class="when">מעט, רק עד שיש מספיק כרטיסים למסך</p></div>
+<div class="row"><p class="mono" dir="ltr">onBindViewHolder</p><p class="what">מלבישים שחקן: ממלאים כרטיס קיים בנתונים של היצור במקום position</p><p class="when">בכל פעם שכרטיס נכנס למסך</p></div>
+<div class="row"><p class="mono" dir="ltr">getItemCount</p><p class="what">כמה תפקידים יש בהצגה: גודל הרשימה</p><p class="when">כשהרשימה צריכה לדעת עד איפה לגלול</p></div>
+</div>
+<div class="card hl"><p><b>הכלל של onBindViewHolder:</b> הכרטיס שמגיע הוא אולי ממוחזר, ולכן תמיד קובעים את שני המצבים, עם if ו-else.</p></div>
+</section>
+</div><div class="num">6 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="holder" class="holder" lang="he" dir="rtl">
+<h2>ה-ViewHolder: מוצאים פעם אחת,<br>מקשיבים לכפתורים</h2>
+<div class="split">
+<div class="notes">
+<div class="card"><h3>1. initViews</h3><p>כל ה-findViewById של כרטיס אחד, פעם אחת, כשהשחקן נשכר.</p></div>
+<div class="card"><h3>2. המיקום ברגע הלחיצה</h3><p>getBindingAdapterPosition שואל איפה היצור נמצא <b>עכשיו</b>. ‏NO_POSITION: הכרטיס באמצע יציאה.</p></div>
+<div class="card hl"><h3>3. רק הכרטיס הזה</h3><p>notifyItemChanged מלביש מחדש כרטיס אחד, ולא את כל הרשימה.</p></div>
+</div>
+<div class="codebox"><p class="code" dir="ltr"><span class="k">class</span> CreatureViewHolder <span class="k">extends</span> RecyclerView.ViewHolder {<br>&nbsp;&nbsp;CreatureViewHolder(View itemView) {<br>&nbsp;&nbsp;&nbsp;&nbsp;super(itemView);<br>&nbsp;&nbsp;&nbsp;&nbsp;initViews(itemView);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// 1<br>&nbsp;&nbsp;&nbsp;&nbsp;btnCatch.setOnClickListener(...{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int pos = getBindingAdapterPosition(); // 2<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">if</span> (pos == RecyclerView.NO_POSITION) <span class="k">return</span>;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Creature c = creatures.get(pos);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c.setCaught(!c.isCaught());<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;notifyItemChanged(pos);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// 3<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;}<br>}</p></div>
+</div>
+</section>
+</div><div class="num">7 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="notify" class="notify" lang="he" dir="rtl">
+<h2>RecyclerView לא מסתכל על הרשימה שלכם</h2>
+<p class="lead">משנים את ה-ArrayList, ואז מודיעים בדיוק מה השתנה:</p>
+<div class="rows">
+<div class="row head"><p>הודעה</p><p>מה היא אומרת</p><p>מה רואים</p></div>
+<div class="row"><p class="mono" dir="ltr">notifyItemChanged(pos)</p><p class="what">"הפריט במקום הזה השתנה"</p><p class="when">רק הכרטיס הזה מתעדכן</p></div>
+<div class="row"><p class="mono" dir="ltr">notifyItemRemoved(pos)</p><p class="what">"הפריט במקום הזה נמחק"</p><p class="when">השאר מחליקים למקומו</p></div>
+<div class="row"><p class="mono" dir="ltr">notifyItemInserted(pos)</p><p class="what">"נוסף פריט במקום הזה"</p><p class="when">כרטיס חדש נכנס באנימציה</p></div>
+<div class="row"><p class="mono" dir="ltr">notifyDataSetChanged()</p><p class="what">"משהו השתנה, אין לי מושג מה"</p><p class="when">הכול מחדש, בלי אנימציה</p></div>
+</div>
+<p class="lead">הסדר במחיקה: קודם <span class="mono">creatures.remove(pos)</span>, אחר כך <span class="mono">notifyItemRemoved(pos)</span>.</p>
+</section>
+</div><div class="num">8 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="layout" class="layout" lang="he" dir="rtl">
+<h2>רשימה או רשת: מחליפים רק את ה-LayoutManager</h2>
+<div class="cols2">
+<div class="card">
+<div class="ph"><div class="l"><p class="c">🐉 Ember Drake</p><p class="c on">🦄 Glitter Hoof</p><p class="c">👾 Pixel Gremlin</p><p class="c">🐙 Prof. Inkwell</p></div></div>
+<p class="code" dir="ltr">new LinearLayoutManager(this)</p>
+<p class="sub">אחד מתחת לשני</p>
+</div>
+<div class="card">
+<div class="ph"><div class="g"><p class="c">🐉</p><p class="c on">🦄</p><p class="c">👾</p><p class="c">🐙</p><p class="c">🦊</p><p class="c on">🐸</p></div></div>
+<p class="code" dir="ltr">new GridLayoutManager(this, 2)</p>
+<p class="sub">שתי עמודות</p>
+</div>
+</div>
+<p class="lead">ה-Adapter, ה-ViewHolder והכרטיס לא השתנו בשורה אחת. גם היצורים שנתפסו נשארים ירוקים.</p>
+</section>
+</div><div class="num">9 / 10</div></div>
+<div class="wrap"><div class="sl"><section id="callback" class="callback" lang="he" dir="rtl">
+<h2>ה-Adapter מדווח, ה-Activity מחליט</h2>
+<div class="flow">
+<div class="card"><p class="tag">CreatureAdapter</p><h3>"משהו השתנה"</h3><p class="code" dir="ltr">listener<br>.onCollectionChanged();</p><p class="sub">לא מכיר את המונה, ולא את MainActivity</p></div>
+<p class="arr">←</p>
+<div class="card hl"><p class="tag">interface</p><h3>החוזה</h3><p class="code" dir="ltr">OnCollection<br>ChangedListener</p><p class="sub">מתודה אחת בלבד:</p><p class="code" dir="ltr">onCollectionChanged()</p></div>
+<p class="arr">←</p>
+<div class="card"><p class="tag">MainActivity</p><h3>"אז אעדכן את המונה"</h3><p class="code" dir="ltr">updateCounter();</p><p class="sub">מממש את הממשק, ונותן את עצמו ל-Adapter:</p><p class="code" dir="ltr">new CreatureAdapter(<br>creatures, this)</p></div>
+</div>
+<p class="lead">אותו Adapter יעבוד גם במסך בלי מונה, או במסך שמציג משהו אחר. אותו רעיון כמו בהרחבה של מדריך 11, בין Fragment ל-Activity.</p>
+</section>
+</div><div class="num">10 / 10</div></div>
+<script>
+(function(){
+function fit(){document.querySelectorAll('.wrap').forEach(function(w){
+  var st=w.querySelector('.sl'),k=Math.min(w.clientWidth,1100)/1920;
+  st.style.transform='scale('+k+')';w.style.height=(1080*k+28)+'px';});}
+window.addEventListener('resize',fit);fit();})();
+</script></body></html>
