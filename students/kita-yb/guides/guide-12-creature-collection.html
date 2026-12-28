@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך 12: אוסף היצורים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --yellow:#FFC83D; --yellow-soft:#FFF3D6;
+  --ink:#1A1A1A; --navy:#20304D;
+  --teal:#1B8A75; --teal-soft:#DCF3EC;
+  --coral:#E85B3A; --coral-soft:#FCE4DC;
+  --blue:#2F6FDB; --blue-soft:#E2EBFB;
+  --purple:#7B4FE0; --purple-soft:#EDE5FC;
+  --paper:#FFFDF7;
+  --panel:#fff; --soft:#5A6477; --line:#E4DFD0;
+  --ball-soft:var(--coral-soft); --wood:var(--yellow-soft);
+  --head:'Rubik',sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Assistant',sans-serif;font-size:16px;line-height:1.75}
+.wrap{max-width:800px;margin:0 auto;padding:0 20px 90px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+ul,ol{padding-inline-start:22px;margin:0 0 12px}
+li{margin-bottom:6px}
+
+.hero{background:var(--yellow);border-bottom:5px solid var(--ink);padding:52px 20px 40px;margin:0 0 32px}
+.hero-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;align-items:center}
+.badge{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:5px 14px;border-radius:100px;margin-bottom:16px}
+h1{font-family:var(--head);font-weight:900;font-size:34px;line-height:1.18;margin:0 0 12px}
+.hero p{font-size:17px;font-weight:500;max-width:58ch;margin:0}
+.phone{border:3px solid var(--ink);border-radius:22px;background:#fff;padding:12px 10px;font-size:12px;text-align:center;box-shadow:6px 6px 0 var(--ink)}
+.phone .t{font-family:var(--head);font-weight:700;font-size:17px;line-height:1.2}
+.phone .cols{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.phone .col{border-radius:8px;padding:8px 6px}
+.phone .a{background:#FFE0B2}.phone .b{background:#B2DFDB}
+.phone .n{font-family:var(--head);font-weight:900;font-size:38px;line-height:1.1}
+.phone .bt{background:var(--navy);color:#fff;border-radius:14px;padding:3px 0;margin-top:4px;font-size:11px}
+.phone .pill{display:inline-block;background:#C62828;color:#fff;border-radius:14px;padding:3px 16px;font-size:11px}
+.phone .wh{display:inline-block;border:1.5px solid var(--ink);border-radius:14px;padding:2px 12px;margin-top:6px;font-size:11px}
+
+.intro-note{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:16px 20px;margin:-16px 0 32px;font-size:14px;box-shadow:6px 6px 0 var(--ink)}
+.intro-note b{font-weight:700}
+
+.toc-title{font-family:var(--head);font-weight:700;font-size:18px;margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.toc li{margin:0}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:100px;padding:4px 14px;font-family:var(--head);font-weight:500;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:var(--yellow);outline:none}
+
+.section-tag{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--purple);background:var(--purple-soft);padding:3px 10px;border-radius:100px;margin:44px 0 10px}
+h2.section-title{font-family:var(--head);font-weight:900;font-size:26px;line-height:1.25;margin:0 0 14px}
+h3{font-family:var(--head);font-weight:700;font-size:18px;margin:26px 0 8px}
+
+code{font-family:var(--mono);font-size:.86em;direction:ltr;unicode-bidi:isolate;background:var(--yellow-soft);padding:1px 6px;border-radius:5px}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px;background:#fff}
+.scroll{overflow-x:auto;border:3px solid var(--ink);border-radius:14px;margin:12px 0 20px;box-shadow:6px 6px 0 var(--ink);background:#fff}
+.scroll table{margin:0}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--head);font-weight:700;background:var(--yellow-soft);border-bottom:2px solid var(--ink)}
+td.pts,th.pts{text-align:center;white-space:nowrap;font-weight:700}
+
+.step{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px 24px 22px;margin:0 0 28px;box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);font-family:var(--head);font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:20px;margin:6px 0 12px}
+.step h3 ~ h3{margin-top:24px}
+
+pre{direction:ltr;text-align:left;background:var(--navy);color:#EAEDF3;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;overflow-x:auto;margin:0;tab-size:4}
+.codebox{margin:14px 0;border-radius:10px;overflow:hidden;background:var(--navy)}
+.codebox.shut pre{max-height:9.6em;overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.2)}
+.bar .lines{color:#8FA3C8;font-family:var(--mono);font-size:12px;margin-inline-end:auto}
+.bar button,.more{font-family:var(--head);font-size:13px;font-weight:500;background:transparent;color:#EAEDF3;border:1.5px solid #EAEDF3;border-radius:100px;padding:1px 12px;cursor:pointer}
+.bar button:hover,.bar button:focus-visible,.more:hover,.more:focus-visible{background:var(--yellow);border-color:var(--yellow);color:var(--ink);outline:none}
+.more{display:none;width:100%;border:0;border-top:1px solid rgba(255,255,255,.2);border-radius:0;padding:7px}
+.codebox.shut .more{display:block}
+.file{direction:ltr;text-align:left;font-family:var(--mono);font-size:12.5px;color:var(--soft);margin:12px 0 -8px}
+
+.note{margin:14px 0;border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;font-size:14px;color:var(--navy)}
+.note::before{grid-column:1;grid-row:1 / span 30;width:26px;height:26px;border-radius:50%;color:#fff;font-family:var(--head);font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center}
+.note>*{grid-column:2;min-width:0}
+.note>b:first-child{font-family:var(--head);font-weight:700;font-size:13px;display:block;margin-bottom:2px}
+.note p{margin:0 0 8px}.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note.why{background:var(--teal-soft)}.note.why::before{content:"?";background:var(--teal)}.note.why>b:first-child{color:var(--teal)}
+.note.run{background:var(--blue-soft)}.note.run::before{content:"\2713";background:var(--blue)}.note.run>b:first-child{color:var(--blue)}
+.note.crash{background:#FDE2E2;border:2px solid #C62828}.note.crash::before{content:"!";background:#C62828;font-size:18px}.note.crash>b:first-child{color:#C62828;font-size:17px}.note.crash .big{color:#C62828;font-weight:700;font-size:15px}
+.note.warn{background:var(--coral-soft)}.note.warn::before{content:"!";background:var(--coral)}.note.warn>b:first-child{color:var(--coral)}
+
+details{background:var(--yellow-soft);border:2px dashed var(--ink);border-radius:14px;padding:10px 18px;margin:12px 0;font-size:14px}
+summary{cursor:pointer;font-family:var(--head);font-weight:700;font-size:15px}
+details[open] summary{margin-bottom:8px}
+
+.dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+.dia figure{margin:0;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:16px}
+.dia figcaption{font-size:12.5px;color:var(--navy);margin-top:10px;text-align:center}
+.box{border:2px solid var(--ink);border-radius:6px;padding:6px;font-size:13px;text-align:center;font-weight:600}
+.v{display:flex;flex-direction:column;gap:6px}.h{display:flex;gap:6px;direction:ltr}
+.fa{background:var(--coral-soft)}.fb{background:var(--teal-soft)}.fw{background:var(--yellow-soft)}
+
+.goal{display:flex;gap:18px;align-items:center;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.goal .phone{width:150px;flex:none;box-shadow:none;border-radius:16px;padding:8px 7px;font-size:10px}
+.goal .phone .t{font-size:12px}
+.goal .phone .wh{font-size:9px;padding:1px 8px;margin-top:4px}
+.goal .phone .cols{direction:ltr;margin:6px 0 0;gap:0}
+.goal .phone .col{min-height:170px;border-radius:0;padding:6px 5px}
+.goal .phone .n{font-size:28px}
+.goal .phone .bt{font-size:9px;padding:2px 0}
+.goal-cap{font-size:13.5px;color:var(--navy)}
+.goal-cap b{display:block;font-family:var(--head);font-weight:700;color:var(--ink);font-size:14px;margin-bottom:2px}
+@media (max-width:520px){.goal{flex-direction:column;align-items:flex-start}}
+.task{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:22px 24px;margin:0 0 28px;box-shadow:6px 6px 0 var(--ink)}
+.task h3{font-size:20px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pts-badge{background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:4px 14px;border-radius:100px;white-space:nowrap}
+.task.adv{background:var(--purple-soft)}
+.task.adv .pts-badge{background:var(--purple);color:#fff}
+.success{font-weight:700;color:var(--teal);margin-top:8px}
+
+.score{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 22px;box-shadow:6px 6px 0 var(--ink)}
+.score label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.score label:last-child{border-bottom:0}
+.score input{width:20px;height:20px;accent-color:var(--teal)}
+.score .p{margin-inline-start:auto;font-family:var(--head);font-weight:700}
+.total{font-family:var(--head);font-weight:900;font-size:44px;line-height:1;margin-top:22px}
+.total small{font-family:'Assistant',sans-serif;font-size:15px;color:var(--soft);font-weight:400}
+
+.done{margin-top:44px;background:var(--navy);border-radius:16px;padding:32px 28px;text-align:center}
+.done .done-title{font-family:var(--head);color:var(--yellow);font-size:24px;font-weight:900;margin:0 0 8px}
+.done p{color:#EAEDF3;font-size:15px;margin:0}
+.done code{background:rgba(255,255,255,.16);color:var(--yellow)}
+footer{text-align:center;font-size:13px;color:#8B8F87;margin-top:32px}
+
+@media (max-width:620px){
+  h1{font-size:26px}.hero{padding:40px 16px 32px}
+  .hero-inner{grid-template-columns:minmax(0,1fr)}.phone{max-width:210px}
+  .step{padding:20px 18px 18px;box-shadow:4px 4px 0 var(--ink);grid-template-columns:minmax(0,1fr)}
+  .step h3{font-size:17px}.task{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+}
+
+.hero-inner{grid-template-columns:minmax(0,1fr) 300px}
+.duo{display:flex;gap:8px;align-items:center;justify-content:center}
+.duo .phone{width:128px;flex:none;padding:10px 8px;font-size:10px;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-radius:18px}
+.duo .arrow{font-family:var(--head);font-weight:900;font-size:26px}
+.phone .q{font-family:var(--head);font-weight:700;font-size:12px;line-height:1.3}
+.phone .row{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.phone .row .bt{margin-top:0}
+.phone .big{font-family:var(--head);font-weight:900;font-size:24px}
+.phone.good{background:#DCF3EC}
+.phone .wh{align-self:center}
+.goal .phone{min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.goal .phone .bt{padding:3px 10px;align-self:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:13px;direction:ltr}
+.kv .k{font-family:var(--mono);background:var(--yellow-soft);border:2px solid var(--ink);border-radius:6px;padding:3px 8px}
+.kv .val{font-family:var(--mono);background:var(--teal-soft);border:2px solid var(--ink);border-radius:6px;padding:3px 8px;text-align:center}
+.stackd{display:flex;flex-direction:column;gap:4px}
+@media (max-width:620px){.hero-inner{grid-template-columns:minmax(0,1fr)}}
+
+.ai{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;font-size:12.5px;padding:3px 12px 3px 10px;border-radius:100px;border:2px solid var(--ink);vertical-align:middle;white-space:nowrap}
+.ai::before{width:18px;height:18px;border-radius:50%;color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ai.no{background:var(--coral-soft)}.ai.no::before{content:"\2715";background:var(--coral)}
+.ai.ok{background:var(--teal-soft)}.ai.ok::before{content:"\2713";background:var(--teal)}
+.ai.must{background:var(--purple-soft)}.ai.must::before{content:"\2605";background:var(--purple)}
+.step .ai,.task>.ai{margin-bottom:6px}
+.legend{background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:6px 18px;margin:12px 0 20px}
+.legend>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.legend>div:last-child{border-bottom:0}
+.codebox.prompt{background:var(--purple-soft);border:2px solid var(--purple)}
+.codebox.prompt pre{direction:rtl;text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;font-family:'Assistant',sans-serif;font-size:14.5px;line-height:1.7;background:transparent;color:var(--ink)}
+.codebox.prompt .bar{border-bottom:1px solid var(--purple)}
+.codebox.prompt .bar .lines{color:var(--purple);font-family:var(--head);font-weight:700}
+.codebox.prompt .bar button{color:var(--ink);border-color:var(--ink)}
+.rbs{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:10.5px}
+.rb{display:flex;align-items:center;gap:6px;text-align:right}
+.rb::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:#fff;flex:none;box-sizing:border-box}
+.rb.on::before{background:radial-gradient(circle,var(--ink) 0 38%,#fff 42%)}
+.dia .rb{font-weight:500;font-size:13px}
+.goal .phone .rbs{align-self:stretch;padding:0 6px}
+
+.et{border-bottom:2px solid var(--ink);text-align:right;padding:1px 3px;font-size:10.5px;align-self:stretch;margin:0 4px}
+.et.hint{color:#8B8F87}
+.et.big-et{font-size:16px;padding:6px 8px;margin:6px 0;background:#fff}
+.phone.dim{background:#8C929C;display:flex;align-items:center;justify-content:center}
+.dlg{background:#fff;border-radius:8px;padding:9px 9px 7px;text-align:right;font-size:10px;line-height:1.45;border:2px solid var(--ink)}
+.dlg .dt{font-family:var(--head);font-weight:700;font-size:11.5px;margin-bottom:3px}
+.dlg .db{display:flex;gap:12px;justify-content:flex-end;font-family:var(--head);font-weight:700;color:var(--teal);margin-top:7px}
+.dia-phone{width:440px;max-width:100%;margin:0 auto;min-height:170px;box-shadow:none;padding:14px}
+.dia-phone .dlg{font-size:13px;padding:12px}
+.dia-phone .dlg .dt{font-size:15px}
+.dia-phone .db{gap:18px}
+.lbl{display:inline-block;font-family:var(--mono);font-weight:400;font-size:10.5px;color:var(--purple);background:var(--purple-soft);border-radius:4px;padding:0 5px;direction:ltr;vertical-align:middle}
+
+.verify{background:var(--yellow-soft);border:3px solid var(--ink);border-radius:18px;padding:18px 22px 16px;margin:0 0 28px;box-shadow:6px 6px 0 var(--yellow)}
+.verify .v-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.verify .v-title{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:18px}
+.verify .v-title::before{content:"\1F5E3";content:"";width:26px;height:26px;border-radius:50%;background:var(--ink);flex:none;
+  -webkit-mask:none;display:inline-block;background-image:radial-gradient(circle at 50% 38%,var(--yellow) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 92%,var(--yellow) 0 38%,transparent 39%)}
+.verify p{font-size:15px}
+.verify .v-foot{color:var(--navy);font-size:14px;margin-bottom:0}
+.verify ul{font-size:15px;margin-bottom:0}
+.verify.inner{margin:16px 0 0;box-shadow:none;border-width:2px;padding:14px 16px 10px}
+.verify.inner .v-title{font-size:16px}
+.dialpad{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-family:var(--head);font-weight:700;font-size:11px;padding:0 8px}
+.dialpad span{background:var(--yellow-soft);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.callbtn{align-self:center;background:#2B8A3E;color:#fff;border-radius:14px;padding:3px 16px;font-size:10px;font-weight:700}
+.imp{background:#fff;border:1.5px solid var(--line);border-radius:8px;margin:8px 0 10px;font-size:13px;overflow:hidden;text-align:left}
+.imp-h{font-weight:700;text-align:center;padding:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+.imp-r{display:flex;justify-content:space-between;gap:10px;padding:6px 10px;color:var(--ink)}
+.imp-r i{color:var(--soft);font-style:normal}
+.imp-r b{font-family:var(--head);font-weight:700;color:var(--coral)}
+.imp-r.ok{background:var(--teal-soft);outline:2px solid var(--teal);outline-offset:-2px}
+.imp-r.ok b{color:var(--teal)}
+
+.grows{display:flex;flex-direction:column;gap:5px;align-self:stretch;padding:0 4px}
+.gr{display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;align-items:end;text-align:right;font-size:10px}
+.gr.hd{font-family:var(--head);font-weight:700;color:var(--soft);font-size:9.5px}
+.gr .et{margin:0;text-align:center;font-family:var(--mono)}
+.et.bad{border-bottom-color:var(--coral);color:var(--coral)}
+.et.bad.hint{color:#B9A79F}
+.errpop{align-self:center;background:var(--coral);color:#fff;font-family:var(--head);font-weight:700;font-size:9.5px;border-radius:6px;padding:2px 8px;margin-top:-2px}
+.res{font-family:var(--head);font-weight:700;font-size:12px;color:var(--teal)}
+.goal .phone .res{font-size:11px}
+.goal .phone .grows{padding:0 2px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;direction:rtl}
+.flow .box{padding:8px 10px;min-width:0}
+.flow .sub{font-weight:400;font-size:12px}
+.fa-ar{font-size:12px;text-align:center;font-weight:600;line-height:1.5}
+.fa-ar code{font-size:11px}
+.v-id{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--head);font-weight:700;font-size:13px;padding:2px 10px;border-radius:100px;margin-inline-end:8px;vertical-align:middle}
+
+.cloud{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:6px 6px 0 var(--ink);min-width:170px}
+.goal .cloud{box-shadow:none;flex:none}
+.cloud-h{font-family:var(--head);font-weight:700;font-size:13px;color:#C25E00;margin-bottom:2px}
+.cloud-path{font-family:var(--mono);font-size:11px;color:var(--soft);margin-bottom:6px;text-align:left}
+.cloud .kv{font-size:11px;gap:4px 6px}
+.cloud .kv .k,.cloud .kv .val{padding:2px 6px;border-width:1.5px}
+.tl{display:flex;flex-direction:column;gap:8px;max-width:560px;margin:0 auto}
+.tl-row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center}
+.tl-t{font-family:var(--mono);font-size:12px;color:var(--soft);text-align:right}
+.tl-b{border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font-size:14px}
+.tree{font-family:var(--mono);font-size:13px;line-height:1.9;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 14px;max-width:360px;margin:0 auto;text-align:left}
+.tree .t1{padding-left:22px}.tree .t2{padding-left:44px}
+.tree .fd{font-weight:500}
+.tree .hl{background:var(--teal-soft);border-radius:4px;font-weight:500}
+.note .scroll td code{word-break:break-all}
+p code,li code{overflow-wrap:anywhere;display:inline-block;max-width:100%;vertical-align:baseline;line-height:1.5}
+@media (max-width:620px){.duo{flex-wrap:wrap}.cloud{min-width:0}.badge{white-space:normal;max-width:100%}}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--head);font-size:15px;border:2.5px solid var(--ink);border-radius:12px;padding:6px 12px;margin:10px 0 12px;width:fit-content;max-width:100%}
+.where .w-k{font-weight:500;color:var(--soft)}
+.where b{font-weight:700}
+.where.as{background:#DFF3E4}
+.where.fb{background:#FFE6C7}
+.where.both{background:#FFF3D6}
+.where.win{background:#E3ECFA}
+.note.call{background:#FFF3D6;border:2.5px solid var(--ink)}.note.call::before{content:"✋";background:var(--yellow);color:var(--ink)}.note.call>b:first-child{color:var(--ink)}
+.v-hint{font-size:14px;color:var(--navy);font-style:italic;margin:6px 0 2px}
+
+.lv{align-self:stretch;display:flex;flex-direction:column;text-align:right;border-top:1px solid var(--line)}
+.lv .r{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:3px 4px;font-size:9.5px}
+.lv .r b{display:block;font-family:var(--head);font-weight:700;font-size:10px;line-height:1.25}
+.lv .r i{display:block;font-style:normal;color:var(--soft);font-size:8.5px;line-height:1.25}
+.lv .r .d{font-family:var(--mono);font-size:9px;color:var(--soft);flex:none}
+.lv.plain .r{font-size:10px;padding:4px}
+.lv .r.ugly{font-family:var(--mono);font-size:7.5px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.lv .r.sel{background:var(--yellow-soft)}
+.toast{align-self:center;background:#3C3C3C;color:#fff;border-radius:12px;padding:3px 10px;font-size:9.5px}
+.duo .lv .r b{font-size:9px}.duo .lv .r i{font-size:8px}
+
+.duo .phone .et{font-size:9px}
+.goal .phone .et{font-size:10px}
+.lv .r .d{white-space:nowrap;direction:rtl;unicode-bidi:isolate;font-family:var(--head)}
+
+details.howto{font-size:16px;padding:12px 20px;margin:36px 0 0;background:#fff}
+details.howto>summary{font-size:17px}
+details.howto .section-tag{margin-top:18px}
+
+.rowpic{max-width:420px;margin:8px 0 12px}
+.rp-outer{border:2px dashed var(--ink);border-radius:10px;padding:6px 8px;background:#fff}
+.rp-row{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.rp-col{flex:1;border:1.5px dashed var(--purple);border-radius:6px;padding:4px 8px}
+.rp-t{font-family:var(--head);font-weight:700;font-size:16px}
+.rp-a{font-size:13px;color:#757575}
+.rp-p{border:1.5px dashed var(--purple);border-radius:6px;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;white-space:nowrap;font-size:14px}
+.rowpic .lbl{font-size:10px}
+
+.brow{display:flex;gap:3px;align-self:stretch;direction:ltr}
+.brow span{flex:1;border:1.5px solid var(--ink);border-radius:6px;padding:2px 0;font-size:8.5px;background:#fff}
+.brow span.on{background:var(--yellow)}
+.frag{direction:ltr;align-self:stretch;border:2px dashed var(--purple);border-radius:8px;background:#EFEBE9;padding:6px 4px;display:flex;flex-direction:column;gap:2px;font-size:9.5px}
+.frag.small{background:var(--purple-soft);padding:4px}
+.frag .fn{font-family:var(--head);font-weight:700;font-size:14px}
+.frag .fb{align-self:center;background:var(--navy);color:#fff;border-radius:10px;padding:2px 10px;margin-top:3px;font-size:9px}
+.duo .frag .fn{font-size:11px}.duo .frag{font-size:8.5px}
+.nest{max-width:420px;margin:0 auto}
+.n-act{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.n-row{display:flex;gap:4px;direction:ltr}.n-row span{flex:1;text-align:center;border:1.5px solid var(--ink);border-radius:6px;font-size:12px;padding:2px 0}
+.n-cont{border:2px dashed var(--blue);border-radius:10px;padding:6px 8px;background:var(--blue-soft)}
+.n-frag{border:2px dashed var(--purple);border-radius:8px;background:#EFEBE9;padding:10px;text-align:center;font-family:var(--head);font-weight:700;margin-top:4px}
+.nest .lbl{display:block;width:fit-content;margin-bottom:4px;font-size:10.5px}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:4px;direction:ltr}
+.cl{display:flex;flex-direction:column;gap:4px;direction:ltr}
+.cc{border:1.5px solid var(--ink);border-radius:8px;background:#F1F1F1;padding:3px 4px;text-align:center;font-size:9px;line-height:1.25}
+.cc.on{background:#C8F7D4;border-color:#16A34A}
+.cc .e{font-size:20px;line-height:1.15}
+.cc .nm{font-family:var(--head);font-weight:700;font-size:10px}
+.cc .bb{display:flex;gap:3px;justify-content:center;margin-top:2px}
+.cc .bb span{border:1px solid var(--ink);border-radius:5px;padding:0 4px;font-size:8px;background:#fff}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:10px;direction:ltr;margin:4px 0}
+.cc,.cg>*{min-width:0}
+.toprow .btn{border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;background:#fff}
+.duo .phone{width:170px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">מדריך למתחילים · RecyclerView · ViewHolder · LayoutManager</span>
+      <h1>מדריך 12: אוסף היצורים</h1>
+      <p>מסך אחד, ועליו אוסף של יצורים מוזרים: תופסים, משחררים, ומחליפים בין רשימה לרשת בלחיצה אחת. בדרך לומדים את RecyclerView, הרכיב שמציג כמעט כל רשימה באפליקציות של היום.</p>
+    </div>
+    <div class="duo" role="img" aria-label="איור: מסך עם רשימה של כרטיסי יצורים אחד מתחת לשני, חץ, ואותו מסך עם הכרטיסים מסודרים ברשת של שתי עמודות">
+      <div class="phone"><div class="q">My Creatures</div>
+        <div class="toprow"><span>Caught: 2 / 12</span><span class="btn">Grid</span></div>
+        <div class="cl">
+          <div class="cc"><div class="e">🐉</div><div class="nm">Ember Drake</div><div>Legendary · Power 95</div></div>
+          <div class="cc on"><div class="e">🦄</div><div class="nm">Glitter Hoof</div><div>Rare · Power 70</div></div>
+          <div class="cc"><div class="e">👾</div><div class="nm">Pixel Gremlin</div><div>Common · Power 30</div></div>
+        </div>
+      </div>
+      <div class="arrow">←</div>
+      <div class="phone"><div class="q">My Creatures</div>
+        <div class="toprow"><span>Caught: 2 / 12</span><span class="btn">List</span></div>
+        <div class="cg">
+          <div class="cc"><div class="e">🐉</div><div class="nm">Ember Drake</div></div>
+          <div class="cc on"><div class="e">🦄</div><div class="nm">Glitter Hoof</div></div>
+          <div class="cc"><div class="e">👾</div><div class="nm">Pixel Gremlin</div></div>
+          <div class="cc"><div class="e">🐙</div><div class="nm">Prof. Inkwell</div></div>
+          <div class="cc"><div class="e">🦊</div><div class="nm">Sneaky Ember</div></div>
+          <div class="cc on"><div class="e">🐸</div><div class="nm">Sir Hops-a-lot</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="intro-note">
+    <b>מה בונים היום:</b> פרויקט חדש ועצמאי, <code>MyCreatures</code>. בפרויקט: RecyclerView של 12 כרטיסי יצורים. בכל כרטיס שני כפתורים: תפיסה ומחיקה. למעלה מונה של היצורים שנתפסו, וכפתור שמחליף בין רשימה לרשת. בהרחבה: כפתור שמזמן יצור חדש לראש הרשימה.
+  </div>
+
+<nav aria-labelledby="toc-title">
+  <div class="toc-title" id="toc-title">חלקי המסמך</div>
+  <ul class="toc">
+    <li><a href="#warm">1 - חזרה</a></li>
+    <li><a href="#theory">2 - הסבר</a></li>
+    <li><a href="#build">3 - בונים צעד-צעד</a></li>
+    <li><a href="#ext">4 - הרחבה</a></li>
+    <li><a href="#score">5 - הניקוד שלי</a></li>
+  </ul>
+</nav>
+
+<details class="howto"><summary>למי שצריך תזכורת על איך עובדים עם המדריך</summary>
+<span class="section-tag">ניקוד</span>
+<h2 class="section-title" id="points">איך צוברים נקודות</h2>
+<div class="scroll"><table>
+<tr><th>חלק</th><th>מה עושים</th><th class="pts">נקודות</th></tr>
+<tr><td>חזרה</td><td>פרויקט חדש, מונה, מחלקת מודל ורשימה של 12 יצורים</td><td class="pts">5</td></tr>
+<tr><td>הפרויקט</td><td>שורה, ViewHolder, Adapter, LayoutManager, כפתורים בתוך כרטיס, מחיקה, מונה ורשת</td><td class="pts">55</td></tr>
+<tr><td>אימות הבנה</td><td>שש עצירות מול המורה לאורך החזרה והפרויקט (5 לכל אחת)</td><td class="pts">30</td></tr>
+<tr><td>הרחבה</td><td>הרחבה אחת: 6 על ביצוע ו-4 על אימות ההבנה שלה</td><td class="pts">10</td></tr>
+</table></div>
+
+<h3>איך נראית עצירת "אימות הבנה"</h3>
+<div class="verify">
+  <div class="v-head"><span class="v-title">אימות הבנה עם המורה</span><span class="pts-badge">דוגמה</span></div>
+  <p>בכל תיבה יש משימה: להסביר קוד, או להסביר איך הייתם מתאימים את הפתרון לדרישה חדשה. קודם עונים לעצמכם, ורק אז קוראים למורה ומסבירים בעל-פה, בלי להסתכל במדריך.</p>
+  <p class="v-foot">לכל נקודת אימות יש מספר, למשל <b>נקודת אימות 2</b>. המורה רושם אצלו לפי המספר, אז כשאתם קוראים למורה, אמרו את מספר הנקודה.</p>
+</div>
+<div class="note warn"><b>חוק אחד חשוב</b><p>ניקוד על ההרחבה נרשם רק אחרי שעברתם את שש עצירות אימות ההבנה של החזרה והפרויקט.</p></div>
+</details>
+
+<div class="note why"><b>repository חדש</b><p>זה פרויקט חדש, ולכן גם repository חדש, למשל <code>MyCreatures</code>. אם צריך תזכורת: <a href="https://amit4change.com/guides/android-for-dummies/GitHub_Guide.html" target="_blank" rel="noopener">מדריך GitHub</a>. אחרי כל צעד שעובד: Commit עם תיאור קצר באנגלית, ואז Push.</p></div>
+
+<span class="section-tag">חלק 1</span>
+<h2 class="section-title" id="warm">חזרה: האוסף, בלי מסך</h2>
+<p>בחזרה מכינים את כל מה שמסביב לרשימה: כותרת, מונה, מחלקה שמתארת יצור, ורשימה של 12 יצורים. את הרשימה עצמה נציג על המסך רק בחלק 3.</p>
+<ol>
+  <li><b>צרו פרויקט חדש</b> בשם <code>MyCreatures</code>. תבנית <code>Empty Views Activity</code>, שפה <code>Java</code>, ‏Minimum SDK ‏<code>API 26</code>, ‏Build configuration language ‏<code>Groovy DSL</code>.</li>
+  <li><b>הוסיפו את הספרייה של RecyclerView.</b> פתחו את <code>build.gradle</code> של המודול, זה שליד השם שלו כתוב <code>(Module :app)</code>. בתוך הבלוק <code>dependencies { ... }</code>, בסוף, הוסיפו את השורה הבאה, ולחצו <code>Sync Now</code> בפס שמופיע למעלה.
+    <div class="codebox"><pre>    implementation 'androidx.recyclerview:recyclerview:1.4.0'</pre></div>
+    קו צהוב על השורה, עם הצעה לגרסה חדשה יותר או להעביר אותה ל-<code>libs.versions.toml</code>? זו המלצה, לא שגיאה. אפשר להתעלם.</li>
+  <li>החליפו את התוכן של <code>activity_main.xml</code> בשלד ה-<code>LinearLayout</code> הרגיל (vertical, ‏<code>padding="16dp"</code>), עם <code>android:id="@+id/main"</code>. היעזרו ב-<code>activity_main.xml</code> של פרויקט קודם.</li>
+  <li>בתוך השלד: <code>TextView</code> בשם (id) <code>tvTitle</code> עם הטקסט "My Creatures" (<code>28sp</code>, ממורכז).</li>
+  <li>מתחתיו: <code>LinearLayout</code> <b>אופקי</b>, ובו שני רכיבים: <code>TextView</code> בשם <code>tvCaught</code>, שתופס את כל הרוחב שנשאר, ו-<code>Button</code> בשם <code>btnLayout</code> עם הטקסט "Grid".</li>
+  <li>צרו מחלקת מודל <code>Creature</code> (<code>New</code> ← <code>Java Class</code>) עם חמישה שדות <code>private</code>:
+    <div class="scroll" style="margin:8px 0"><table>
+    <tr><th>שדה</th><th>סוג</th><th>מה הוא שומר</th></tr>
+    <tr><td><code>name</code></td><td><code>String</code></td><td>שם היצור</td></tr>
+    <tr><td><code>emoji</code></td><td><code>String</code></td><td>האימוג'י שלו, למשל <code>"🐉"</code></td></tr>
+    <tr><td><code>rarity</code></td><td><code>String</code></td><td>נדירות: Common, ‏Rare או Legendary</td></tr>
+    <tr><td><code>power</code></td><td><code>int</code></td><td>כוח, מ-1 עד 100</td></tr>
+    <tr><td><code>caught</code></td><td><code>boolean</code></td><td>האם תפסנו אותו</td></tr>
+    </table></div>
+    כלומר, בתוך המחלקה כותבים בדיוק חמש שורות:
+    <div class="codebox"><pre>    private String name;
+    private String emoji;
+    private String rarity;
+    private int power;
+    private boolean caught;</pre></div>
+    אחריהן, עם <code>Alt+Insert</code> (ראו ברמז):
+    <ul>
+      <li><b>בנאי שמקבל רק את ארבעת הראשונים</b>, בלי <code>caught</code>. כל יצור מתחיל כלא תפוס, ו-<code>boolean</code> מתחיל ב-<code>false</code> לבד.</li>
+      <li><b>getter לכל חמשת השדות.</b> ל-<code>boolean</code>, ‏Android Studio קורא ל-getter <code>isCaught()</code> ולא <code>getCaught()</code>. זה המנהג ב-Java.</li>
+      <li><b>setter רק ל-<code>caught</code>.</b> שאר הנתונים של יצור לא משתנים.</li>
+    </ul></li>
+  <li>ב-<code>MainActivity</code>: משתנה מחלקה, בתחילת המחלקה:
+    <div class="codebox"><pre>    ArrayList&lt;Creature&gt; creatures = new ArrayList&lt;&gt;();</pre></div>
+    ומתודה <code>createCreatures()</code> שמוסיפה לרשימה את 12 היצורים. את הקוד שלה תמצאו ברמז, להעתקה.</li>
+  <li><b>כל ה-<code>findViewById</code> נכתבים בפעולת עזר אחת</b>, <code>initViews()</code>, שנקראת מ-<code>onCreate</code>. ‏<code>tvCaught</code> ו-<code>btnLayout</code> הם משתני מחלקה.</li>
+  <li>בסוף <code>onCreate</code>, אחרי השורות שכבר שם:
+    <div class="codebox"><pre>        initViews();
+        createCreatures();
+        tvCaught.setText("Creatures: " + creatures.size());</pre></div></li>
+</ol>
+<details><summary>רמז: בנאי, getters ו-setter בלי להקליד (Alt+Insert)</summary>
+<ol>
+  <li>ב-<code>Creature.java</code> כתבו רק את חמשת השדות.</li>
+  <li>עמדו בשורה ריקה מתחת לשדות, ולחצו <code>Alt+Insert</code>. (במק: <code>Cmd+N</code>. או מהתפריט: <code>Code</code> ← <code>Generate</code>.)</li>
+  <li><code>Constructor</code>: סמנו את <code>name</code>, ‏<code>emoji</code>, ‏<code>rarity</code> ו-<code>power</code>, בלי <code>caught</code> (לחיצה עם <code>Ctrl</code> בוחרת כמה שורות). ‏<code>OK</code>.</li>
+  <li>שוב <code>Alt+Insert</code> ← <code>Getter</code>, סמנו את כל חמשת השדות, ו-<code>OK</code>.</li>
+  <li>שוב <code>Alt+Insert</code> ← <code>Setter</code>, סמנו רק את <code>caught</code>, ו-<code>OK</code>. נוצר <code>setCaught(boolean caught)</code>.</li>
+</ol>
+</details>
+<details><summary>רמז: המתודה createCreatures, להעתקה</summary>
+<div class="file">MainActivity.java (מתודה מחוץ ל-onCreate)</div>
+<div class="codebox"><pre>    void createCreatures() {
+        creatures.add(new Creature("Ember Drake", "🐉", "Legendary", 95));
+        creatures.add(new Creature("Glitter Hoof", "🦄", "Rare", 70));
+        creatures.add(new Creature("Pixel Gremlin", "👾", "Common", 30));
+        creatures.add(new Creature("Professor Inkwell", "🐙", "Rare", 65));
+        creatures.add(new Creature("Sneaky Ember", "🦊", "Common", 40));
+        creatures.add(new Creature("Sir Hops-a-lot", "🐸", "Common", 25));
+        creatures.add(new Creature("Boo Bob", "👻", "Rare", 55));
+        creatures.add(new Creature("Tiny Rex", "🦖", "Legendary", 90));
+        creatures.add(new Creature("Turbo", "🐌", "Common", 10));
+        creatures.add(new Creature("Night Owlbert", "🦉", "Rare", 60));
+        creatures.add(new Creature("Puffy McSpike", "🐡", "Common", 35));
+        creatures.add(new Creature("Hugsy the Cactus", "🌵", "Legendary", 80));
+    }</pre></div>
+<p>האימוג'י הוא מחרוזת רגילה, כמו כל טקסט אחר. אם במקום אימוג'י אתם רואים ריבוע, זה עניין של הגופן במחשב. בטלפון הוא יופיע.</p>
+</details>
+<details><summary>רמז: initViews, ואיפה כל חלק נמצא</summary>
+<p>שלושה חלקים, בשלושה מקומות שונים ב-<code>MainActivity.java</code>. הקוד שכבר נמצא שם נשאר:</p>
+<div class="file">MainActivity.java (השלד, לא להחליף את כל הקובץ)</div>
+<div class="codebox open skel"><pre>public class MainActivity extends AppCompatActivity {
+
+    // (1) fields: right after the class line
+    TextView tvCaught;
+    Button btnLayout;
+    ArrayList&lt;Creature&gt; creatures = new ArrayList&lt;&gt;();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // ... the lines Android Studio created stay here ...
+
+        initViews();   // (3) call it, after the existing lines
+        createCreatures();
+        tvCaught.setText("Creatures: " + creatures.size());
+    }
+
+    // (2) the method: after onCreate ends, outside it
+    void initViews() {
+        tvCaught = findViewById(R.id.tvCaught);
+        btnLayout = findViewById(R.id.btnLayout);
+    }
+}</pre></div>
+<p><b>(1)</b> המשתנים נכתבים בתחילת המחלקה, מתחת לשורה <code>public class MainActivity</code>, ולא בתוך מתודה. כך כל המתודות במחלקה רואות אותם.</p>
+<p><b>(2)</b> הפעולה <code>initViews()</code> נכתבת <b>אחרי</b> הסוגר <code>}</code> שסוגר את <code>onCreate</code>, ולפני הסוגר האחרון של המחלקה.</p>
+<p><b>(3)</b> הקריאה <code>initViews();</code> נכתבת <b>בתוך</b> <code>onCreate</code>, אחרי השורות שכבר היו שם. היא חייבת לבוא אחרי <code>setContentView</code>: לפני שהמסך נטען, אין רכיבים למצוא.</p>
+</details>
+<details><summary>רמז: TextView שתופס את כל הרוחב שנשאר</summary>
+<p>ה-<code>LinearLayout</code> האופקי, עם שני הרכיבים שבתוכו. ההבדל בין השניים הוא ב-<code>layout_width</code>:</p>
+<div class="codebox"><pre>    &lt;LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"&gt;
+
+        &lt;TextView
+            android:id="@+id/tvCaught"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="18sp" /&gt;
+
+        &lt;Button
+            android:id="@+id/btnLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Grid" /&gt;
+    &lt;/LinearLayout&gt;</pre></div>
+<p><b>ה-TextView:</b> רוחב <code>0dp</code> ו-<code>weight</code> שווה 1, ולכן הוא מקבל את כל מה שנשאר. <b>הכפתור:</b> רוחב <code>wrap_content</code>, בדיוק כמו הטקסט שלו, ובלי <code>weight</code>.</p>
+</details>
+<div class="note run"><b>הריצו ובדקו: סיימתם את החזרה כש...</b><p><b>הריצו את האפליקציה</b> (Run, המשולש הירוק למעלה). מתחת לכותרת כתוב "Creatures: 12", ולידו כפתור Grid (שעדיין לא עושה כלום). קראו למורה לרישום 5 הנקודות, ובאותה הזדמנות עברו את עצירת אימות ההבנה של החזרה.</p></div>
+
+<div class="verify">
+  <div class="v-head"><span class="v-title"><span class="v-id">נקודת אימות 1</span>אימות הבנה עם המורה: המחלקה Creature</span><span class="pts-badge">5 נק'</span></div>
+  <p><b>הראו למורה, ובצעו מולו.</b> פתחו את <code>Creature.java</code>. המורה בודק שהשדות <code>private</code>, שהבנאי מקבל ארבעה שדות בלבד, שיש getter לכל שדה ו-setter רק ל-<code>caught</code>. ואז, מול המורה ובלי להקליד את הקוד: הוסיפו שדה חדש, <code>private String habitat;</code> (איפה היצור גר). צרו בעזרת <code>Alt+Insert</code> getter ו-setter רק לו. ואחר כך הסבירו: למה <code>caught</code> לא נמצא בבנאי, ומה הערך שלו אחרי <code>new Creature(...)</code>?</p>
+  <p class="v-foot">אחרי הבדיקה אפשר למחוק את <code>habitat</code>, או להשאיר אותו.</p>
+</div>
+
+<span class="section-tag">חלק 2</span>
+<h2 class="section-title" id="theory">הסבר: רשימה שממחזרת את עצמה</h2>
+
+<h3>מה היה חסר ב-ListView</h3>
+<p>במדריך 9 בנינו ListView עם Adapter משלנו. ב-<code>getView</code> בדקנו אם <code>convertView</code> הוא <code>null</code>, ורק אז ניפחנו שורה חדשה. זה המיחזור: במקום לבנות שורה לכל שיר, משתמשים שוב בשורות שיצאו מהמסך.</p>
+<p>הבעיה: ב-ListView המיחזור הוא <b>רשות</b>. מי ששוכח את ה-<code>if</code>, האפליקציה שלו עובדת, רק לאט. ו-<code>findViewById</code> רץ מחדש על כל שורה, בכל גלילה. ‏RecyclerView הופך את המיחזור ל<b>חובה</b>, ובונה אותו לתוך המבנה, כך שאי אפשר לשכוח אותו.</p>
+
+<h3>הדימוי: תיאטרון עם מעט שחקנים</h3>
+<p>דמיינו הצגה עם 12 תפקידים, אבל על הבמה יש מקום רק לחמישה. אין טעם לשכור 12 שחקנים. שוכרים חמישה או שישה, וכששחקן יוצא מצד אחד של הבמה, מלבישים אותו בתלבושת של התפקיד הבא, והוא נכנס מהצד השני.</p>
+<div class="scroll"><table>
+<tr><th>בתיאטרון</th><th>ב-RecyclerView</th><th>מתי זה קורה</th></tr>
+<tr><td>שוכרים שחקן חדש</td><td><code>onCreateViewHolder</code>: מנפחים כרטיס ריק, ועוטפים אותו ב-ViewHolder, שמוצא בו את הרכיבים (<code>findViewById</code>)</td><td>מעט פעמים, רק עד שיש מספיק כרטיסים למסך</td></tr>
+<tr><td>מלבישים שחקן לתפקיד מספר 7</td><td><code>onBindViewHolder</code>: ממלאים כרטיס קיים בנתונים של היצור במקום 7</td><td>בכל פעם שכרטיס נכנס למסך</td></tr>
+<tr><td>כמה תפקידים יש בהצגה</td><td><code>getItemCount</code>: כמה פריטים ברשימה</td><td>כשהרשימה צריכה לדעת עד איפה לגלול</td></tr>
+</table></div>
+<p><b>ה-ViewHolder</b> הוא השחקן עצמו: כרטיס אחד, שכבר יודע איפה נמצאים ה-<code>TextView</code>-ים שלו. את ה-<code>findViewById</code> עושים פעם אחת, כששוכרים אותו, ולא בכל החלפת תלבושת. לכן גם כאן הם בפעולת עזר <code>initViews(View view)</code>, כמו ב-Fragment.</p>
+
+<h3>שלושה חלקים, שלושה תפקידים</h3>
+<div class="scroll"><table>
+<tr><th>חלק</th><th>על מה הוא אחראי</th><th>בתיאטרון</th></tr>
+<tr><td><code>Adapter</code></td><td>מחבר בין הנתונים (ה-<code>ArrayList</code>) לכרטיסים</td><td>הבמאי והמלבישה</td></tr>
+<tr><td><code>ViewHolder</code></td><td>מחזיק את הרכיבים של כרטיס אחד</td><td>השחקן</td></tr>
+<tr><td><code>LayoutManager</code></td><td>מחליט איך לסדר את הכרטיסים: אחד מתחת לשני, ברשת, או לרוחב</td><td>מעצב הבמה</td></tr>
+</table></div>
+<p>החלוקה הזו היא הסיבה שבצעד 8 נחליף רשימה ברשת בלי לשנות אף שורה ב-Adapter: הסידור הוא לא עניין שלו.</p>
+
+<h3>RecyclerView לא מסתכל על הרשימה שלכם</h3>
+<p>כשמשנים את ה-<code>ArrayList</code>, למשל מוחקים ממנו יצור, ה-RecyclerView לא יודע על זה. צריך להודיע לו, ולהגיד בדיוק מה השתנה:</p>
+<div class="scroll"><table>
+<tr><th>הודעה</th><th>מה היא אומרת</th><th>מה רואים</th></tr>
+<tr><td><code>notifyItemChanged(pos)</code></td><td>"הפריט במקום הזה השתנה"</td><td>רק הכרטיס הזה מתעדכן</td></tr>
+<tr><td><code>notifyItemRemoved(pos)</code></td><td>"הפריט במקום הזה נמחק"</td><td>הכרטיס נעלם, והשאר זזים למקומו באנימציה</td></tr>
+<tr><td><code>notifyItemInserted(pos)</code></td><td>"נוסף פריט במקום הזה"</td><td>כרטיס חדש נכנס באנימציה (בהרחבה)</td></tr>
+<tr><td><code>notifyDataSetChanged()</code></td><td>"משהו השתנה, אין לי מושג מה"</td><td>הכול נבנה מחדש, בלי אנימציה</td></tr>
+</table></div>
+<p><code>notifyDataSetChanged</code> עובד תמיד, אבל הוא הדרך העצלה: הטלפון מלביש מחדש את כל הכרטיסים שעל המסך, גם את אלה שלא השתנו. במדריך הזה נגיד בכל פעם בדיוק מה קרה.</p>
+
+<span class="section-tag">חלק 3</span>
+<h2 class="section-title" id="build">בונים צעד-צעד</h2>
+<p>אחרי כל תיבה כחולה של "הריצו ובדקו" מריצים ובודקים. לא ממשיכים הלאה עם שגיאה. וכשזה עובד, Commit ו-Push.</p>
+<div class="note warn"><b>האפליקציה קורסת?</b><p>פתחו את Logcat. בשורת החיפוש מחקו את מה שכתוב, וכתבו <code>FATAL</code>. מתחת ל-<code>FATAL EXCEPTION</code> קראו שתי שורות: את השורה שמסבירה מה קרה, ואת השורה הראשונה שמתחילה ב-<code>at com.example.mycreatures</code>. השורה הזו היא הקוד שלכם, ולחיצה עליה קופצת לשורה שקרסה.</p></div>
+
+<div class="step"><div class="num">1</div><div>
+<h3>כרטיס אחד: item_creature.xml</h3>
+<p>עכשיו ניצור layout שמגדיר <b>איך נראה כרטיס של יצור אחד</b>. ה-RecyclerView ישתמש בו שוב ושוב, לכל יצור ברשימה.</p>
+<div class="goal">
+  <div class="phone" role="img" aria-label="איור: כרטיס אפור בהיר, ובו דרקון גדול, השם Ember Drake, השורות Legendary ו-Power 95, ושני כפתורים, Catch ו-X">
+    <div class="cl"><div class="cc"><div class="e" style="font-size:30px">🐉</div><div class="nm" style="font-size:12px">Ember Drake</div><div>Legendary</div><div>Power: 95</div><div class="bb"><span>Catch</span><span>✕</span></div></div></div>
+  </div>
+  <div class="goal-cap"><b>המטרה</b>כרטיס אחד, ממורכז: אימוג'י גדול, שם, נדירות, כוח, ושני כפתורים זה ליד זה.</div>
+</div>
+<ol>
+  <li>לחיצה ימנית על <code>res</code> ← <code>layout</code>, ואז לבחור <code>New</code> ← <code>XML</code> ← <code>Layout XML File</code>.</li>
+  <li><code>Layout File Name</code>: ‏<code>item_creature</code>. ‏<code>Root Tag</code>: ‏<code>LinearLayout</code>. ‏<code>Finish</code>.</li>
+  <li>פתחו את הקובץ במצב Code, מחקו הכול, והדביקו:</li>
+</ol>
+<div class="file">res/layout/item_creature.xml</div>
+<div class="codebox"><pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:padding="12dp"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#F1F1F1"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvEmoji"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🐉"
+        android:textSize="48sp" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ember Drake"
+        android:textSize="18sp"
+        android:textStyle="bold" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvRarity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Legendary"
+        android:textSize="14sp" /&gt;
+
+    &lt;TextView
+        android:id="@+id/tvPower"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Power: 95"
+        android:textSize="14sp" /&gt;
+
+    &lt;LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal"&gt;
+
+        &lt;Button
+            android:id="@+id/btnCatch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Catch" /&gt;
+
+        &lt;Button
+            android:id="@+id/btnRemove"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="✕" /&gt;
+    &lt;/LinearLayout&gt;
+&lt;/LinearLayout&gt;</pre></div>
+<div class="note why"><b>מה כתבנו פה</b><p>זה layout רגיל, כמו <code>row_song</code> במדריך 9. הטקסטים בו, "Ember Drake" ו-"Power: 95", הם רק לדוגמה, כדי שתראו משהו בתצוגת Design. ה-Adapter ידרוס אותם בנתונים של כל יצור. ל-<code>LinearLayout</code> החיצוני יש id, ‏<code>cardRoot</code>, כי נצבע אותו בירוק כשיצור נתפס.</p></div>
+<div class="note run"><b>בדקו</b><p>עברו לתצוגת Design: רואים כרטיס אפור עם דרקון, שם, שתי שורות ושני כפתורים. אין עדיין מה להריץ.</p></div>
+</div></div>
+
+<div class="step"><div class="num">2</div><div>
+<h3>השחקן: ViewHolder בתוך Adapter</h3>
+<p>צרו מחלקה חדשה, <code>CreatureAdapter</code> (<code>New</code> ← <code>Java Class</code>). מחקו הכול <b>מתחת לשורת ה-<code>package</code></b>, והדביקו:</p>
+<div class="file">CreatureAdapter.java (מתחת לשורת ה-package)</div>
+<div class="codebox"><pre>import android.graphics.Color;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+
+public class CreatureAdapter extends RecyclerView.Adapter&lt;CreatureAdapter.CreatureViewHolder&gt; {
+
+    ArrayList&lt;Creature&gt; creatures;
+
+    public CreatureAdapter(ArrayList&lt;Creature&gt; creatures) {
+        this.creatures = creatures;
+    }
+
+    class CreatureViewHolder extends RecyclerView.ViewHolder {
+        LinearLayout cardRoot;
+        TextView tvEmoji, tvName, tvRarity, tvPower;
+        Button btnCatch, btnRemove;
+
+        CreatureViewHolder(View itemView) {
+            super(itemView);
+            initViews(itemView);
+        }
+
+        void initViews(View view) {
+            cardRoot = view.findViewById(R.id.cardRoot);
+            tvEmoji = view.findViewById(R.id.tvEmoji);
+            tvName = view.findViewById(R.id.tvName);
+            tvRarity = view.findViewById(R.id.tvRarity);
+            tvPower = view.findViewById(R.id.tvPower);
+            btnCatch = view.findViewById(R.id.btnCatch);
+            btnRemove = view.findViewById(R.id.btnRemove);
+        }
+    }
+
+    // step 3: the three methods go here
+}</pre></div>
+<div class="note warn"><b>השורה של public class באדום?</b><p>זה צפוי. מחלקה שיורשת מ-<code>RecyclerView.Adapter</code> חייבת לממש שלוש מתודות, ועוד לא כתבנו אותן. זה הצעד הבא.</p></div>
+<div class="note why"><b>מה כתבנו פה</b>
+<p><code>CreatureViewHolder</code> הוא מחלקה <b>בתוך</b> מחלקה. כך הוא יכול לגשת לרשימה <code>creatures</code> של ה-Adapter, ובצעד 5 נצטרך את זה.</p>
+<p>בבנאי שלו, ה-ViewHolder מקבל כרטיס שכבר נופח (<code>itemView</code>), ומיד מוצא בו את כל הרכיבים, ב-<code>initViews</code>. זה קורה <b>פעם אחת לכל כרטיס</b>, כששוכרים את השחקן. משם והלאה, כל החלפת תלבושת משתמשת ברכיבים שכבר נמצאו.</p>
+<p><code>&lt;CreatureAdapter.CreatureViewHolder&gt;</code> בשורת ה-<code>extends</code> אומר ל-RecyclerView: "השחקנים שלי הם מהסוג הזה".</p></div>
+</div></div>
+
+<div class="step"><div class="num">3</div><div>
+<h3>שלוש המתודות של ה-Adapter</h3>
+<p>עמדו על השורה האדומה של <code>public class</code>, לחצו <code>Alt+Enter</code>, ובחרו <code>Implement methods</code>. בחלון שנפתח שלוש המתודות כבר מסומנות. ‏<code>OK</code>. ‏Android Studio כותב שלושה שלדים ריקים, והאדום נעלם. מחקו את השורה <code>// step 3: ...</code>, ומלאו את השלדים כך:</p>
+<div class="file">CreatureAdapter.java (שלוש המתודות)</div>
+<div class="codebox"><pre>    @NonNull
+    @Override
+    public CreatureViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_creature, parent, false);
+        return new CreatureViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull CreatureViewHolder holder, int position) {
+        Creature creature = creatures.get(position);
+        holder.tvEmoji.setText(creature.getEmoji());
+        holder.tvName.setText(creature.getName());
+        holder.tvRarity.setText(creature.getRarity());
+        holder.tvPower.setText("Power: " + creature.getPower());
+
+        if (creature.isCaught()) {
+            holder.cardRoot.setBackgroundColor(Color.parseColor("#C8F7D4"));
+            holder.btnCatch.setText("Let go");
+        } else {
+            holder.cardRoot.setBackgroundColor(Color.parseColor("#F1F1F1"));
+            holder.btnCatch.setText("Catch");
+        }
+    }
+
+    @Override
+    public int getItemCount() {
+        return creatures.size();
+    }</pre></div>
+<div class="note why"><b>מה כתבנו פה</b>
+<p><b><code>onCreateViewHolder</code></b>, לשכור שחקן: מנפחים כרטיס ריק מ-<code>item_creature.xml</code>, ועוטפים אותו ב-ViewHolder. זה אותו <code>inflate</code> מהפלייליסט. כאן <code>parent</code> הוא ה-RecyclerView עצמו, ו-<code>parent.getContext()</code> נותן את ה-Context.</p>
+<p><b><code>onBindViewHolder</code></b>, להלביש את השחקן: מקבלים כרטיס קיים (<code>holder</code>) ומספר (<code>position</code>), ומעתיקים לכרטיס את הנתונים של היצור במקום הזה.</p>
+<p><b>שימו לב ל-<code>else</code>.</b> כרטיס שמגיע ל-<code>onBindViewHolder</code> הוא אולי כרטיס ממוחזר, שהיה פעם ירוק. לכן לא מסתפקים בלצבוע בירוק כשהיצור נתפס. <b>תמיד קובעים את שני המצבים.</b></p>
+<p><b><code>getItemCount</code></b>: כמה יצורים יש. בלי זה, ה-RecyclerView לא יודע מתי הרשימה נגמרת.</p></div>
+<div class="note warn"><b>Color באדום?</b><p><code>Alt+Enter</code>, ו-<code>android.graphics.Color</code>.</p></div>
+</div></div>
+
+<div class="step"><div class="num">4</div><div>
+<h3>הבמה: RecyclerView במסך</h3>
+<div class="goal">
+  <div class="phone" role="img" aria-label="איור: כותרת My Creatures, שורה עם Creatures 12 וכפתור Grid, ומתחת רשימה של כרטיסי יצורים, אחד מתחת לשני">
+    <div class="t">My Creatures</div>
+    <div class="toprow"><span>Creatures: 12</span><span class="btn">Grid</span></div>
+    <div class="cl">
+      <div class="cc"><div class="e">🐉</div><div class="nm">Ember Drake</div><div class="bb"><span>Catch</span><span>✕</span></div></div>
+      <div class="cc"><div class="e">🦄</div><div class="nm">Glitter Hoof</div><div class="bb"><span>Catch</span><span>✕</span></div></div>
+    </div>
+  </div>
+  <div class="goal-cap"><b>המטרה</b>12 כרטיסים, אחד מתחת לשני, ואפשר לגלול. הכפתורים עדיין לא עושים כלום.</div>
+</div>
+<p><b>חלק א: ה-XML.</b> ב-<code>activity_main.xml</code>, אחרי סיום ה-<code>LinearLayout</code> האופקי (אחרי התגית הסוגרת שלו, <code>&lt;/LinearLayout&gt;</code>), הוסיפו:</p>
+<div class="file">activity_main.xml (אחרי השורה של המונה והכפתור)</div>
+<div class="codebox"><pre>    &lt;androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCreatures"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp" /&gt;</pre></div>
+<p><b>חלק ב: הקוד.</b> ב-<code>MainActivity</code>:</p>
+<ol>
+  <li>שני משתני מחלקה חדשים: <code>RecyclerView rvCreatures;</code> ו-<code>CreatureAdapter adapter;</code>.</li>
+  <li>ב-<code>initViews</code>, שורה חדשה:
+    <div class="codebox"><pre>        rvCreatures = findViewById(R.id.rvCreatures);</pre></div></li>
+  <li>בסוף <code>onCreate</code>, אחרי <code>createCreatures();</code>, הוסיפו שלוש שורות:</li>
+</ol>
+<div class="file">MainActivity.java (בסוף onCreate)</div>
+<div class="codebox"><pre>        adapter = new CreatureAdapter(creatures);
+        rvCreatures.setLayoutManager(new LinearLayoutManager(this));
+        rvCreatures.setAdapter(adapter);</pre></div>
+<div class="note warn"><b>RecyclerView או LinearLayoutManager באדום?</b><p><code>Alt+Enter</code>, ומהחבילה <code>androidx.recyclerview.widget</code>.</p></div>
+<div class="note why"><b>מה כתבנו פה</b><p>שלושת החלקים נפגשים: ה-Adapter מקבל את הרשימה, ה-LayoutManager מקבל את הסידור, "אחד מתחת לשני", וה-RecyclerView מקבל את שניהם. ‏<code>this</code> כאן הוא ה-Activity, כי אנחנו ב-<code>onCreate</code>, ולא בתוך מאזין.</p></div>
+<div class="note run"><b>הריצו ובדקו</b><p>12 כרטיסים, אחד מתחת לשני. גללו עד Hugsy the Cactus בסוף. המונה עדיין כותב "Creatures: 12".</p></div>
+</div></div>
+
+<div class="verify">
+  <div class="v-head"><span class="v-title"><span class="v-id">נקודת אימות 2</span>אימות הבנה עם המורה: מסך ריק</span><span class="pts-badge">5 נק'</span></div>
+  <p><b>הסבירו מה הקוד הזה עושה.</b> תלמיד כתב את שלוש השורות בלי השורה של <code>setLayoutManager</code>. האפליקציה לא קורסת, ואין שגיאה אדומה, אבל מתחת למונה אין אף כרטיס. ה-Adapter תקין, והרשימה מלאה. למה לא מופיע כלום? איזה מהשלושה, Adapter, ‏ViewHolder או LayoutManager, חסר כאן, ומה הוא היה אמור לעשות?</p>
+  <div class="codebox"><pre>        adapter = new CreatureAdapter(creatures);
+        rvCreatures.setAdapter(adapter);</pre></div>
+</div>
+
+<div class="step"><div class="num">5</div><div>
+<h3>כמה שחקנים באמת יש?</h3>
+<p>נבדוק בעיניים את הדימוי של התיאטרון. ב-<code>CreatureAdapter</code>, הוסיפו שורה אחת בתחילת כל אחת משתי המתודות:</p>
+<div class="file">CreatureAdapter.java</div>
+<div class="codebox"><pre>    // first line of onCreateViewHolder:
+        Log.d("RV", "create");
+
+    // first line of onBindViewHolder:
+        Log.d("RV", "bind " + position);</pre></div>
+<div class="note warn"><b>Log באדום?</b><p><code>Alt+Enter</code>, ו-<code>android.util.Log</code>.</p></div>
+<p>הריצו. ב-Logcat, בשורת החיפוש, מחקו את מה שכתוב וכתבו <code>tag:RV</code>. ספרו כמה פעמים מופיע <code>create</code> וכמה פעמים <code>bind</code>. עכשיו גללו לאט עד הסוף, וספרו שוב. ואז חזרה למעלה.</p>
+<div class="note why"><b>מה רואים</b><p>בפתיחה יש בערך אותו מספר של <code>create</code> ושל <code>bind</code>: כמה שנכנס למסך, ועוד אחד או שניים. בגלילה, ה-<code>bind</code> רץ כל הזמן, אבל ה-<code>create</code> כמעט נעצר. RecyclerView שוכר כמה שחקנים, ומשם רק מלביש אותם מחדש. את שורות ה-Log אפשר להשאיר או למחוק.</p></div>
+</div></div>
+
+<div class="verify">
+  <div class="v-head"><span class="v-title"><span class="v-id">נקודת אימות 3</span>אימות הבנה עם המורה: create מול bind</span><span class="pts-badge">5 נק'</span></div>
+  <p><b>הסבירו, והראו ב-Logcat.</b> כמה פעמים רץ אצלכם <code>onCreateViewHolder</code>, ולמה לא 12? ואחרי גלילה עד הסוף וחזרה, למה <code>onBindViewHolder</code> רץ הרבה יותר מ-12 פעמים? ואיפה ב-ListView של מדריך 9 עשינו את אותו חיסכון בעצמנו?</p>
+</div>
+
+<div class="step"><div class="num">6</div><div>
+<h3>כפתור בתוך כרטיס: Catch</h3>
+<p>את המאזין של כפתור בתוך כרטיס כותבים <b>ב-ViewHolder</b>, בבנאי שלו, פעם אחת לכל שחקן. ב-<code>CreatureAdapter</code>, בבנאי של <code>CreatureViewHolder</code>, אחרי <code>initViews(itemView);</code>, הוסיפו:</p>
+<div class="file">CreatureAdapter.java (בבנאי של CreatureViewHolder)</div>
+<div class="codebox"><pre>            btnCatch.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    int pos = getBindingAdapterPosition();
+                    if (pos == RecyclerView.NO_POSITION) {
+                        return;
+                    }
+                    Creature creature = creatures.get(pos);
+                    creature.setCaught(!creature.isCaught());
+                    notifyItemChanged(pos);
+                }
+            });</pre></div>
+<div class="note why"><b>מה כתבנו פה</b>
+<p><b><code>getBindingAdapterPosition()</code></b> שואל: "באיזה מקום ברשימה נמצא עכשיו היצור שהכרטיס הזה מציג?". השחקן מחליף תפקידים כל הזמן, ולכן שואלים ברגע הלחיצה, ולא שומרים מספר מראש.</p>
+<p><b><code>NO_POSITION</code></b> מוחזר כשהכרטיס באמצע יציאה מהמסך, למשל אחרי מחיקה. במצב כזה לא עושים כלום.</p>
+<p><code>!creature.isCaught()</code> הופך את המצב: נתפס הופך ללא נתפס, ולהפך. אחר כך <b><code>notifyItemChanged(pos)</code></b> אומר ל-RecyclerView: "היצור הזה השתנה, תלביש מחדש רק את הכרטיס שלו". ‏<code>onBindViewHolder</code> רץ שוב, רק עליו, והפעם ה-<code>if</code> צובע בירוק.</p>
+<p>ה-ViewHolder יכול לקרוא ל-<code>creatures</code> ול-<code>notifyItemChanged</code>, למרות שהם של ה-Adapter, כי הוא מחלקה בתוך ה-Adapter.</p></div>
+<div class="note run"><b>הריצו ובדקו</b><p>Catch על הדרקון: הכרטיס שלו ירוק, והכפתור כותב "Let go". לחיצה נוספת: חזרה לאפור. תפסו שלושה יצורים, גללו עד הסוף וחזרה: אותם שלושה, ורק הם, עדיין ירוקים.</p></div>
+</div></div>
+
+<div class="verify">
+  <div class="v-head"><span class="v-title"><span class="v-id">נקודת אימות 4</span>אימות הבנה עם המורה: נתונים מול מסך</span><span class="pts-badge">5 נק'</span></div>
+  <p><b>הסבירו מה הקוד הזה עושה.</b> תלמידה מחקה את השורה <code>notifyItemChanged(pos);</code>. היא לוחצת Catch על הדרקון, ושום דבר לא משתנה בכרטיס. אז היא גוללת עד הסוף, חוזרת למעלה, ופתאום הדרקון ירוק. מה כן קרה ברגע הלחיצה, ומה לא? ולמה הגלילה "תיקנה" את זה?</p>
+</div>
+
+<div class="step"><div class="num">7</div><div>
+<h3>מחיקה: כפתור ✕</h3>
+<p>באותו בנאי, מתחת למאזין של <code>btnCatch</code>, הוסיפו מאזין לכפתור המחיקה:</p>
+<div class="file">CreatureAdapter.java (בבנאי של CreatureViewHolder)</div>
+<div class="codebox"><pre>            btnRemove.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    int pos = getBindingAdapterPosition();
+                    if (pos == RecyclerView.NO_POSITION) {
+                        return;
+                    }
+                    creatures.remove(pos);
+                    notifyItemRemoved(pos);
+                }
+            });</pre></div>
+<div class="note why"><b>מה כתבנו פה</b><p>הסדר חשוב: קודם מוחקים מהרשימה, <code>creatures.remove(pos)</code>, ורק אחר כך מודיעים, <code>notifyItemRemoved(pos)</code>. ה-RecyclerView שואל את <code>getItemCount</code> אחרי ההודעה, ומצפה למצוא פריט אחד פחות. ‏<code>notifyItemRemoved</code> לא מלביש מחדש את כל הכרטיסים. הוא רק מזיז את מי שמתחת למחוק, מקום אחד למעלה, באנימציה.</p></div>
+<div class="note run"><b>הריצו ובדקו</b><p>✕ על Pixel Gremlin: הכרטיס נעלם, והכרטיסים שמתחתיו מחליקים למעלה. מחקו עוד שניים מאמצע הרשימה, ובדקו שבכל פעם נמחק בדיוק הכרטיס שלחצתם עליו.</p></div>
+</div></div>
+
+<div class="verify">
+  <div class="v-head"><span class="v-title"><span class="v-id">נקודת אימות 5</span>אימות הבנה עם המורה: המיקום הנכון</span><span class="pts-badge">5 נק'</span></div>
+  <p><b>הסבירו.</b> תלמיד חשב: "ב-<code>onBindViewHolder</code> כבר יש לי <code>position</code>. אשמור אותו במשתנה של ה-ViewHolder, ואשתמש בו בלחיצה, במקום <code>getBindingAdapterPosition()</code>". הוא פותח את האפליקציה, מוחק את Ember Drake, הראשון ברשימה, ואז לוחץ ✕ על Glitter Hoof, שעכשיו ראשון. איזה יצור נמחק? למה? רמז: אחרי <code>notifyItemRemoved</code>, האם הכרטיס של Glitter Hoof עבר שוב ב-<code>onBindViewHolder</code>?</p>
+</div>
+
+<div class="step"><div class="num">8</div><div>
+<h3>המונה: callback מה-Adapter ל-Activity</h3>
+<p>המונה למעלה נמצא ב-<code>MainActivity</code>, אבל הלחיצות קורות ב-Adapter. ה-Adapter צריך דרך להגיד ל-Activity "משהו השתנה", בלי להכיר את המונה. זה אותו רעיון של ממשק (interface) מההרחבה של מדריך 11.</p>
+<p><b>חלק א: ב-Adapter.</b> ב-<code>CreatureAdapter</code>, מתחת לשורה <code>ArrayList&lt;Creature&gt; creatures;</code>, הוסיפו את הממשק ואת המשתנה, והחליפו את הבנאי:</p>
+<div class="file">CreatureAdapter.java (ממשק, משתנה ובנאי חדש)</div>
+<div class="codebox"><pre>    public interface OnCollectionChangedListener {
+        void onCollectionChanged();
+    }
+
+    OnCollectionChangedListener listener;
+
+    public CreatureAdapter(ArrayList&lt;Creature&gt; creatures, OnCollectionChangedListener listener) {
+        this.creatures = creatures;
+        this.listener = listener;
+    }</pre></div>
+<p>ובשני המאזינים, Catch ו-✕, הוסיפו שורה <b>אחרי</b> שורת ה-<code>notify</code>:</p>
+<div class="codebox"><pre>                    listener.onCollectionChanged();</pre></div>
+<p><b>חלק ב: ב-Activity.</b> ב-<code>MainActivity</code>:</p>
+<ol>
+  <li>הוסיפו לשורת המחלקה את החלק <code>implements ...</code>, כך שתיראה כך:
+    <div class="codebox"><pre>public class MainActivity extends AppCompatActivity implements CreatureAdapter.OnCollectionChangedListener {</pre></div>
+    השורה תהיה באדום עד סעיף 3.</li>
+  <li>ב-<code>onCreate</code> יש שני שינויים. <b>השורה הראשונה</b> יוצרת את ה-Adapter. מוסיפים לה <code>this</code>:
+    <div class="codebox ba"><pre>        // before
+        adapter = new CreatureAdapter(creatures);
+        // after
+        adapter = new CreatureAdapter(creatures, this);</pre></div>
+    <b>השורה השנייה</b> מציגה את מספר היצורים. מחליפים אותה בקריאה למתודה, שנכתוב מיד:
+    <div class="codebox ba"><pre>        // before
+        tvCaught.setText("Creatures: " + creatures.size());
+        // after
+        updateCounter();</pre></div></li>
+  <li>הוסיפו מחוץ ל-<code>onCreate</code> את שתי המתודות:</li>
+</ol>
+<div class="file">MainActivity.java (מחוץ ל-onCreate)</div>
+<div class="codebox"><pre>    void updateCounter() {
+        int caught = 0;
+        for (Creature creature : creatures) {
+            if (creature.isCaught()) {
+                caught++;
+            }
+        }
+        tvCaught.setText("Caught: " + caught + " / " + creatures.size());
+    }
+
+    @Override
+    public void onCollectionChanged() {
+        updateCounter();
+    }</pre></div>
+<div class="note why"><b>מה כתבנו פה</b><p>ה-Adapter מכיר רק את הממשק, ולא את <code>MainActivity</code>. הוא יודע להגיד "משהו השתנה", ולא יודע מה עושים עם זה. ה-Activity מממש את הממשק ומחליט: לספור ולעדכן את המונה. ‏<code>this</code> ב-<code>new CreatureAdapter(creatures, this)</code> הוא ה-Activity, שעכשיו הוא גם <code>OnCollectionChangedListener</code>. בפתיחה קוראים ל-<code>updateCounter()</code> פעם אחת, כדי שהמונה יתחיל נכון.</p></div>
+<div class="note run"><b>הריצו ובדקו</b><p>בפתיחה: "Caught: 0 / 12". תפסו שניים: "Caught: 2 / 12". מחקו יצור שלא נתפס: "Caught: 2 / 11". מחקו יצור תפוס: "Caught: 1 / 10".</p></div>
+</div></div>
+
+<div class="verify">
+  <div class="v-head"><span class="v-title"><span class="v-id">נקודת אימות 6</span>אימות הבנה עם המורה: למה ממשק?</span><span class="pts-badge">5 נק'</span></div>
+  <p><b>הסבירו.</b> תלמידה הציעה דרך קצרה: להעביר ל-Adapter את ה-<code>TextView</code> של המונה בבנאי, ולעדכן אותו ישר מהמאזינים. זה יעבוד. מה היא מפסידה? מה יקרה כשתרצה להשתמש באותו <code>CreatureAdapter</code> במסך אחר, שאין בו מונה, או שהמונה בו מראה משהו אחר, למשל סכום הכוח של הנתפסים?</p>
+</div>
+
+<div class="step"><div class="num">9</div><div>
+<h3>רשימה או רשת: LayoutManager אחר</h3>
+<div class="goal">
+  <div class="phone" role="img" aria-label="איור: אותו מסך, עם הכרטיסים מסודרים ברשת של שתי עמודות, והכפתור למעלה כותב List">
+    <div class="t">My Creatures</div>
+    <div class="toprow"><span>Caught: 1 / 12</span><span class="btn">List</span></div>
+    <div class="cg">
+      <div class="cc"><div class="e">🐉</div><div class="nm">Ember Drake</div></div>
+      <div class="cc on"><div class="e">🦄</div><div class="nm">Glitter Hoof</div></div>
+      <div class="cc"><div class="e">👾</div><div class="nm">Pixel Gremlin</div></div>
+      <div class="cc"><div class="e">🐙</div><div class="nm">Prof. Inkwell</div></div>
+    </div>
+  </div>
+  <div class="goal-cap"><b>המטרה</b>לחיצה על Grid מסדרת את הכרטיסים בשתי עמודות, והכפתור כותב List. לחיצה נוספת מחזירה לרשימה.</div>
+</div>
+<p>ב-<code>MainActivity</code>, משתנה מחלקה <code>boolean isGrid = false;</code>. ובסוף <code>onCreate</code>, מאזין לכפתור:</p>
+<div class="file">MainActivity.java (בסוף onCreate)</div>
+<div class="codebox"><pre>        btnLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (isGrid) {
+                    rvCreatures.setLayoutManager(new LinearLayoutManager(MainActivity.this));
+                    btnLayout.setText("Grid");
+                } else {
+                    rvCreatures.setLayoutManager(new GridLayoutManager(MainActivity.this, 2));
+                    btnLayout.setText("List");
+                }
+                isGrid = !isGrid;
+            }
+        });</pre></div>
+<div class="note why"><b>מה כתבנו פה</b><p>מחליפים רק את מעצב הבמה. ‏<code>GridLayoutManager(..., 2)</code> מסדר בשתי עמודות. ה-Adapter, ה-ViewHolder ו-<code>item_creature.xml</code> לא השתנו בכלל, וגם היצורים שתפסתם נשארים ירוקים. כאן <code>MainActivity.this</code> ולא <code>this</code>, כי אנחנו בתוך מאזין, ושם <code>this</code> הוא המאזין.</p></div>
+<div class="note run"><b>בדיקת סיום של הפרויקט</b>
+<p>12 כרטיסים בפתיחה, והמונה כותב "Caught: 0 / 12".</p>
+<p>Catch צובע בירוק ומעדכן את המונה. ‏Let go מחזיר. ‏✕ מוחק בדיוק את הכרטיס שנלחץ, ומעדכן את המונה.</p>
+<p>Grid ו-List מחליפים סידור, והמצב של כל יצור נשמר.</p></div>
+</div></div>
+
+<span class="section-tag">חלק 4</span>
+<h2 class="section-title" id="ext">הרחבה</h2>
+<p>ההרחבה שווה 6 נקודות על הביצוע ועוד 4 על אימות ההבנה שלה מול המורה.</p>
+
+<div class="task">
+<h3><span>הרחבה: זימון יצור חדש</span><span class="pts-badge">6 + 4 נק'</span></h3>
+<div class="goal" style="margin:0 0 14px">
+  <div class="phone" role="img" aria-label="איור: שורה עליונה עם המונה וכפתורי Spawn ו-Grid, ובראש הרשימה כרטיס חדש של פינגווין">
+    <div class="t">My Creatures</div>
+    <div class="toprow"><span>Caught: 0 / 13</span><span><span class="btn">Spawn</span> <span class="btn">Grid</span></span></div>
+    <div class="cl">
+      <div class="cc"><div class="e">🐧</div><div class="nm">Captain Waddles</div><div class="bb"><span>Catch</span><span>✕</span></div></div>
+      <div class="cc"><div class="e">🐉</div><div class="nm">Ember Drake</div><div class="bb"><span>Catch</span><span>✕</span></div></div>
+    </div>
+  </div>
+  <div class="goal-cap"><b>המטרה</b>לחיצה על Spawn מוסיפה יצור אקראי <strong>לראש</strong> הרשימה, באנימציה, והרשימה גוללת אליו. המונה מתעדכן.</div>
+</div>
+<ul>
+  <li>כפתור חדש, <code>btnSpawn</code> ("Spawn"), בשורה העליונה, ליד <code>btnLayout</code>.</li>
+  <li>לפחות חמישה יצורים "פראיים" חדשים, שמהם מגרילים. למשל: <code>"Captain Waddles", "🐧", "Common", 20</code>.</li>
+  <li>בכל לחיצה: יצור <b>חדש</b> נכנס למקום 0 ברשימה, ה-RecyclerView מקבל הודעה מדויקת, גולל לראש הרשימה, והמונה מתעדכן.</li>
+  <li>בלי <code>notifyDataSetChanged</code>.</li>
+</ul>
+<p class="success">הצלחה: Spawn מוסיף כרטיס חדש למעלה, שנכנס באנימציה. זמנו את אותו יצור פעמיים, ותפסו רק אחד מהם: רק הוא ירוק, והמונה עולה ב-1.</p>
+<details><summary>רמז 1: הגרלה</summary>
+<p><code>Random random = new Random();</code> כמשתנה מחלקה (מהחבילה <code>java.util</code>). ‏<code>random.nextInt(5)</code> מחזיר מספר מ-0 עד 4. אפשר להחזיק את היצורים הפראיים במערכים, למשל <code>String[] wildNames</code> ו-<code>String[] wildEmojis</code>, ולבחור מכולם את אותו אינדקס.</p>
+</details>
+<details><summary>רמז 2: ההוספה וההודעה</summary>
+<div class="codebox"><pre>        creatures.add(0, newCreature);   // add at the top
+        adapter.notifyItemInserted(0);
+        rvCreatures.scrollToPosition(0);
+        updateCounter();</pre></div>
+<p><code>add(0, ...)</code> מכניס למקום הראשון, ודוחף את כל השאר מקום אחד למטה. ‏<code>notifyItemInserted(0)</code> אומר ל-RecyclerView בדיוק איפה נכנס הפריט, וכך הוא יודע להנפיש את הכניסה.</p>
+</details>
+<details><summary>רמז 3: למה new בכל לחיצה</summary>
+<p>אל תכינו מראש מערך של חמישה אובייקטי <code>Creature</code>, ותוסיפו לרשימה אחד מהם. צרו <code>new Creature(...)</code> בתוך המאזין, בכל לחיצה מחדש. נקודת האימות של ההרחבה תשאל למה.</p>
+</details>
+<div class="verify inner">
+  <div class="v-head"><span class="v-title"><span class="v-id">נקודת אימות 7</span>אימות הבנה עם המורה</span><span class="pts-badge">4 נק'</span></div>
+  <p><b>הסבירו.</b> תלמיד הכין מראש מערך של חמישה אובייקטי <code>Creature</code>, ובכל Spawn הוסיף לרשימה את אחד <b>מהם</b>, בלי <code>new</code>. הוא זימן את Captain Waddles פעמיים, ותפס רק את העליון. מה הוא רואה בכרטיס השני, ומה המונה כותב? למה? ושאלה שנייה: הסירו את <code>scrollToPosition(0)</code>, גללו לסוף הרשימה ולחצו Spawn. מה רואים, ולמה?</p>
+</div>
+</div>
+
+<span class="section-tag">חלק 5</span>
+<h2 class="section-title" id="score">הניקוד שלי</h2>
+<p>סמנו מה שהמורה אישר. הסימון נשמר בדפדפן שלכם בלבד.</p>
+<div class="score" id="score-list">
+  <label><input type="checkbox" data-p="5" data-k="warm">חזרה<span class="p">5</span></label>
+  <label><input type="checkbox" data-p="5" data-k="v2">נקודת אימות 1: המחלקה Creature<span class="p">5</span></label>
+  <label><input type="checkbox" data-p="55" data-k="base">הפרויקט: אוסף היצורים<span class="p">55</span></label>
+  <label><input type="checkbox" data-p="5" data-k="v3">נקודת אימות 2: מסך ריק<span class="p">5</span></label>
+  <label><input type="checkbox" data-p="5" data-k="v4">נקודת אימות 3: create מול bind<span class="p">5</span></label>
+  <label><input type="checkbox" data-p="5" data-k="v5">נקודת אימות 4: נתונים מול מסך<span class="p">5</span></label>
+  <label><input type="checkbox" data-p="5" data-k="v6">נקודת אימות 5: המיקום הנכון<span class="p">5</span></label>
+  <label><input type="checkbox" data-p="5" data-k="v7">נקודת אימות 6: למה ממשק?<span class="p">5</span></label>
+  <label><input type="checkbox" data-p="6" data-k="e1">הרחבה: זימון יצור חדש<span class="p">6</span></label>
+  <label><input type="checkbox" data-p="4" data-k="e1v">נקודת אימות 7: ההרחבה<span class="p">4</span></label>
+</div>
+<div class="total" aria-live="polite"><span id="total">0</span> <small>נקודות מתוך 100</small></div>
+
+<div class="done">
+  <div class="done-title">סיימתם</div>
+  <p>הראו למורה את האפליקציה רצה: תפיסה, מחיקה, המונה, ומעבר בין רשימה לרשת. ודאו שהשינויים האחרונים עברו Commit ו-Push. את הקישור ל-repository מגישים ב-Classroom.</p>
+  <p style="margin-top:10px">במחשב של הכיתה, בסוף השיעור: שלב הניתוק ממדריך GitHub.</p>
+</div>
+<footer>מדריך 12 בסדרה. פרויקט עצמאי. הקודם לו: מדריך 11, מכונת הקפה.</footer>
+
+</div>
+
+<script>
+(function(){
+  var KEY='guide12-creatures';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  var boxes=document.querySelectorAll('#score-list input');
+  function calc(){
+    var t=0;
+    boxes.forEach(function(b){if(b.checked)t+=Number(b.dataset.p);saved[b.dataset.k]=b.checked;});
+    document.getElementById('total').textContent=t;
+    try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+  }
+  boxes.forEach(function(b){b.checked=!!saved[b.dataset.k];b.addEventListener('change',calc);});
+  calc();
+
+  document.querySelectorAll('.codebox').forEach(function(box){
+    var pre=box.querySelector('pre');
+    var n=pre.textContent.split('\n').length;
+    var isPrompt=box.classList.contains('prompt');var long=n>8&&!isPrompt&&!box.classList.contains('open')&&!box.classList.contains('ba');
+    var bar=document.createElement('div');bar.className='bar';
+    var info=document.createElement('span');info.className='lines';info.textContent=isPrompt?'פרומפט להעתקה':(box.classList.contains('skel')?'שלד להבנה, לא להעתקה':box.classList.contains('ba')?'לפני ואחרי':n+' שורות');
+    bar.appendChild(info);
+    var more=null,tog=null;
+    function set(shut){
+      box.classList.toggle('shut',shut);
+      tog.textContent=shut?'פתיחת כל הקוד':'סגירה';
+      tog.setAttribute('aria-expanded',String(!shut));
+    }
+    if(long){
+      tog=document.createElement('button');tog.type='button';
+      tog.addEventListener('click',function(){set(!box.classList.contains('shut'));});
+      bar.appendChild(tog);
+      more=document.createElement('button');more.type='button';more.className='more';
+      more.textContent='יש עוד קוד, לחצו לפתיחה';
+      more.addEventListener('click',function(){set(false);});
+    }
+    var btn=document.createElement('button');btn.type='button';btn.textContent='העתקה';
+    btn.addEventListener('click',function(){
+      var text=pre.textContent;
+      function ok(){btn.textContent='הועתק';setTimeout(function(){btn.textContent='העתקה';},1500);}
+      function fallback(){
+        try{
+          var ta=document.createElement('textarea');ta.value=text;ta.style.position='absolute';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok();
+        }catch(e){btn.textContent='סמנו והעתיקו ידנית';}
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);}else{fallback();}
+    });
+    if(!box.classList.contains('skel')&&!box.classList.contains('ba'))bar.appendChild(btn);
+    box.insertBefore(bar,pre);
+    if(long){box.appendChild(more);set(true);}
+  });
+})();
+</script>
+</body>
+</html>

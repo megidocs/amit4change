@@ -14,3 +14,4 @@ permalink: /students/kita-yb/syllabus/
 - [שבוע 11: 29-11-26](week-11/)
 - {: .key-task} שבוע 12: 13-12-26 - [מיני-פרויקט](mini-project-december/)
 - [שבוע 13: 20-12-26](week-13/)
+- [שבוע 14: 27-12-26](week-14/)
