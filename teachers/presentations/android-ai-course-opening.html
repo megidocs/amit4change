@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת פתיחת הקורס: יישומי AI באנדרואיד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{background:#ece8dc}
+body{margin:0;padding:24px 12px 48px}
+.wrap{max-width:1100px;margin:0 auto 28px;position:relative;overflow:hidden}
+.sl{width:1920px;height:1080px;transform-origin:top right;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.18);border-radius:6px}
+.sl section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.num{text-align:center;color:#5A6477;font-size:14px;margin-top:6px;direction:ltr;font-family:Arial,sans-serif}
+:root{--yellow:#FFC83D;--yellow-soft:#FFF3D6;--ink:#1A1A1A;--navy:#20304D;--teal:#1B8A75;--coral:#C9452A;--coral-soft:#FCE4DC;--blue:#2F6FDB;--purple:#7B4FE0;--paper:#FFFDF7;--soft:#5A6477;--line:#E4DFD0}
+section{direction:rtl;text-align:right;font-family:'Assistant',Arial,sans-serif;color:var(--ink);background:var(--paper);padding:128px;box-sizing:border-box}
+h1,h2,h3{font-family:'Rubik',Arial,sans-serif;margin:0;color:var(--navy)}
+p{margin:0}
+.code{font-family:'JetBrains Mono','Courier New',monospace;direction:ltr;unicode-bidi:isolate}
+/* cover */
+section.cover{background:var(--yellow);display:flex;flex-direction:column;justify-content:center;gap:32px}
+.cover .eyebrow{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:32px;color:var(--navy)}
+.cover h1{font-size:120px;font-weight:900;line-height:1.05}
+.cover .sub{font-size:44px;color:var(--navy);font-weight:600}
+/* no-tools */
+section.fails{padding:88px 112px 80px;display:flex;flex-direction:column;gap:28px}
+.fails h2{font-size:56px;font-weight:900;line-height:1.1}
+.fails .lead{font-size:30px;line-height:1.35;color:var(--ink);background:var(--yellow-soft);border-right:8px solid var(--yellow);padding:16px 24px;border-radius:12px}
+.fails .lead b{color:var(--navy)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;flex:1}
+.card{background:#FFFFFF;border:2px solid var(--line);border-top:8px solid var(--navy);border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:32px;font-weight:700;line-height:1.2}
+.card .ex{font-size:25px;line-height:1.35;color:var(--ink)}
+.card .fix{font-size:24px;line-height:1.35;color:var(--teal);font-weight:700;margin-top:auto}
+.card .warn{font-size:24px;line-height:1.35;color:var(--coral);font-weight:700}
+.card.danger{border-top-color:var(--coral);background:#FFF8F5}
+.card.soft{border-top-color:var(--soft)}
+.card.soft .fix{color:var(--soft)}
+/* nondeterminism */
+section.nondet{padding:88px 112px 80px;display:flex;flex-direction:column;gap:28px}
+.nondet h2{font-size:56px;font-weight:900;line-height:1.1}
+.nd-row{display:flex;gap:40px;flex:1}
+.nd-text{flex:1;display:flex;flex-direction:column;gap:22px}
+.nd-text .lead{font-size:28px;line-height:1.35;background:var(--yellow-soft);border-right:8px solid var(--yellow);padding:14px 22px;border-radius:12px}
+.nd-text table{border-collapse:collapse;width:100%}
+.nd-text th{font-family:'Rubik',Arial,sans-serif;font-size:26px;color:var(--paper);background:var(--navy);padding:10px 16px;text-align:right}
+.nd-text td{font-size:25px;line-height:1.3;padding:10px 16px;border-bottom:2px solid var(--line);vertical-align:top;text-align:right}
+.nd-text td.ok{color:var(--teal);font-weight:700;white-space:nowrap}
+.nd-text td.bad{color:var(--coral);font-weight:700;white-space:nowrap}
+.nd-text .so{background:#FFFFFF;border:2px solid var(--line);border-top:8px solid var(--teal);border-radius:16px;padding:16px 22px;display:flex;flex-direction:column;gap:6px}
+.nd-text .so h3{font-size:30px;font-weight:700}
+.nd-text .so p{font-size:25px;line-height:1.35}
+.nd-shots{display:flex;gap:24px;width:760px}
+.nd-shot{flex:1;display:flex;flex-direction:column;gap:10px}
+.nd-shot img{width:368px;height:600px;object-fit:contain;background:#EFEBE0;border-radius:16px}
+.nd-shot p{font-size:24px;font-weight:700;text-align:center}
+.nd-shot p.ok{color:var(--teal)}
+.nd-shot p.bad{color:var(--coral)}
+/* multiturn */
+section.multi{padding:88px 112px 80px;display:flex;flex-direction:column;gap:24px}
+.multi .tag{align-self:flex-start;font-family:'Rubik',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--navy);background:var(--yellow);padding:6px 18px;border-radius:999px}
+.multi h2{font-size:56px;font-weight:900;line-height:1.1}
+.mt-row{display:flex;gap:32px}
+.mt-col{flex:1;display:flex;flex-direction:column;gap:14px}
+.mt-col h3{font-size:32px;font-weight:700}
+.mt-col p.txt{font-size:26px;line-height:1.35}
+.bubble{font-size:25px;line-height:1.35;padding:12px 20px;border-radius:18px;max-width:640px}
+.bubble.agent{background:#EEF1F6;color:var(--ink);align-self:flex-start}
+.bubble.user{background:var(--navy);color:var(--paper);align-self:flex-end;font-weight:700}
+.bubble.sees{background:var(--coral-soft);color:var(--coral);font-weight:700;align-self:stretch;max-width:none}
+.codebox{background:var(--navy);border-radius:14px;padding:16px 22px;display:flex;flex-direction:column;gap:4px}
+.codebox p{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;line-height:1.4;color:#E8ECF4;direction:ltr;text-align:left;white-space:pre}
+.codebox p.cm{color:#9FB0C8}
+.mt-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.mt-cards .card{background:#FFFFFF;border:2px solid var(--line);border-top:8px solid var(--purple);border-radius:16px;padding:16px 22px;display:flex;flex-direction:column;gap:6px}
+.mt-cards h3{font-size:28px;font-weight:700}
+.mt-cards p{font-size:24px;line-height:1.35}
+.multi .bridge{font-size:25px;line-height:1.35;color:var(--soft)}
+
+/* opening deck */
+section.stmt{background:var(--navy);display:flex;flex-direction:column;justify-content:center;gap:40px}
+.stmt .eyebrow{font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:32px;color:var(--yellow)}
+.stmt h2{font-size:88px;font-weight:900;line-height:1.1;color:var(--paper)}
+.stmt .body{font-size:36px;line-height:1.4;color:#DCE3EE;width:1400px}
+.stmt .body b{color:var(--yellow)}
+section.std{padding:88px 112px 80px;display:flex;flex-direction:column;gap:28px}
+.std h2{font-size:56px;font-weight:900;line-height:1.1}
+.std .lead{font-size:30px;line-height:1.35;background:var(--yellow-soft);border-right:8px solid var(--yellow);padding:16px 24px;border-radius:12px}
+.std .lead b{color:var(--navy)}
+.cols{display:flex;gap:32px;flex:1}
+.col{flex:1;background:#FFFFFF;border:2px solid var(--line);border-top:8px solid var(--navy);border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+.col h3{font-size:34px;font-weight:700;line-height:1.2}
+.col p.q{font-size:30px;line-height:1.35;font-weight:700;color:var(--ink);background:#F4F2EA;border-radius:12px;padding:14px 20px}
+.col p.why{font-size:26px;line-height:1.4}
+.col.bad{border-top-color:var(--coral);background:#FFF8F5}
+.col.bad h3{color:var(--coral)}
+.col.good{border-top-color:var(--teal)}
+.col.good h3{color:var(--teal)}
+.std .foot{font-size:26px;line-height:1.35;color:var(--soft)}
+.act-row{display:flex;gap:40px;flex:1}
+.act-steps{flex:1;display:flex;flex-direction:column;gap:18px}
+.step{display:flex;gap:18px;align-items:flex-start}
+.step .num{flex:none;width:56px;height:56px;border-radius:50%;background:var(--yellow);font-family:'Rubik',Arial,sans-serif;font-weight:900;font-size:30px;color:var(--navy);display:flex;align-items:center;justify-content:center;padding:0}
+.step p{font-size:28px;line-height:1.4;padding-top:6px}
+.step p b{color:var(--navy)}
+.act-code{width:720px;display:flex;flex-direction:column;gap:16px}
+.act-code .codebox p{font-size:28px}
+.checkbox{background:var(--yellow-soft);border:3px dashed var(--yellow);border-radius:16px;padding:18px 24px;display:flex;flex-direction:column;gap:8px}
+.checkbox h3{font-size:28px;font-weight:700}
+.checkbox p{font-size:26px;line-height:1.4}
+.tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;flex:1}
+.tri .card p{font-size:26px;line-height:1.4}
+.tri .card .when{font-family:'Rubik',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--soft)}
+.card.teal{border-top-color:var(--teal)}
+.card.yellow{border-top-color:var(--yellow)}
+.std .msg{font-size:32px;line-height:1.35;font-weight:700;color:var(--paper);background:var(--navy);border-radius:16px;padding:20px 28px}
+.std .msg b{color:var(--yellow)}
+/* prior knowledge */
+.pk{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:24px;flex:1}
+.pk .card h3{font-size:30px}
+.pk .card ul{margin:0;padding-right:28px;padding-left:0;display:flex;flex-direction:column;gap:8px}
+.pk .card li{font-size:24px;line-height:1.35}
+.pk .card .when{font-family:'Rubik',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--soft)}
+.std .pk-lead{font-size:26px;padding:12px 22px}
+
+/* placeholders */
+.blank-box{flex:1;border:4px dashed var(--line);border-radius:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;background:#FFFFFF}
+.blank-box .ph{font-family:'Rubik',Arial,sans-serif;font-size:44px;font-weight:700;color:var(--soft)}
+.blank-box .hint{font-size:28px;line-height:1.4;color:var(--soft);width:1200px;text-align:center}
+.std .tag{align-self:flex-start;font-family:'Rubik',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--navy);background:var(--yellow);padding:6px 18px;border-radius:999px}
+
+/* try-it v2 + vote */
+.std .cmd{padding:18px 24px}
+.std .cmd p{font-size:26px}
+.act-row2{display:flex;gap:40px;flex:1}
+.act-row2 .act-steps{flex:1}
+.act-row2 .checkbox{width:640px;align-self:flex-start}
+.act-row2 .checkbox p{font-size:28px}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vote .card h3{font-size:34px}
+.vote .card p{font-size:26px;line-height:1.4}
+
+/* schedule / paths / next */
+.sched{border-collapse:collapse;width:100%}
+.sched th{font-family:'Rubik',Arial,sans-serif;font-size:26px;color:var(--paper);background:var(--navy);padding:10px 18px;text-align:right}
+.sched td{font-size:25px;line-height:1.3;padding:8px 18px;border-bottom:2px solid var(--line);text-align:right;vertical-align:top}
+.sched td.d{font-weight:700;white-space:nowrap;color:var(--navy)}
+.sched tr.async td{background:var(--yellow-soft)}
+.sched tr.live td{background:#E8F4F0}
+.paths4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px;flex:1}
+.paths4 .card{gap:12px}
+.paths4 .card .when{font-family:'Rubik',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--soft)}
+.paths4 .card h3{font-size:32px}
+.paths4 .card .lbl{font-family:'Rubik',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--navy);margin-top:6px}
+.paths4 .card .txt{font-size:25px;line-height:1.4}
+.card.purple{border-top-color:var(--purple)}
+.card.blue{border-top-color:var(--blue)}
+.next-steps{display:flex;flex-direction:column;gap:22px;flex:1}
+.next-steps{gap:36px;justify-content:center}
+.next-steps .step p{font-size:34px;line-height:1.4}
+.next-steps .step .num{width:64px;height:64px;font-size:34px}
+.sched td{font-size:28px;padding:10px 18px}
+.sched th{font-size:28px}
+.paths4 .card .txt{font-size:28px}
+
+/* remaining slides */
+.missing{border:3px dashed var(--coral);background:var(--coral-soft);border-radius:14px;padding:12px 22px}
+.missing p{font-size:26px;line-height:1.4;color:var(--coral);font-weight:700}
+.goals-list{display:flex;flex-direction:column;gap:18px}
+.goals-list .step p{font-size:30px;line-height:1.4}
+.opts{border-collapse:collapse;width:100%}
+.opts th{font-family:'Rubik',Arial,sans-serif;font-size:26px;color:var(--paper);background:var(--navy);padding:10px 14px;text-align:right;vertical-align:bottom}
+.opts td{font-size:24px;line-height:1.3;padding:8px 14px;border-bottom:2px solid var(--line);text-align:right;vertical-align:top}
+.opts td.k{font-family:'Rubik',Arial,sans-serif;font-weight:700;color:var(--navy);white-space:nowrap}
+.opts td.no{color:var(--coral);font-weight:700}
+.opts td.yes{color:var(--teal);font-weight:700}
+.two{display:flex;gap:32px;flex:1}
+.two .col p{font-size:28px;line-height:1.4}
+.opts{flex:none}
+.opts.big td{font-size:30px;padding:14px 18px}
+.opts.big th{font-size:30px}
+.std .opts td{font-size:27px}
+.std .opts th{font-size:27px}
+.std .opts.big td,.std .opts.big th{font-size:30px}
+.goals-list{gap:24px}
+.goals-list .step p{font-size:34px}
+.std .missing p{font-size:28px}
+.vote .card .when{font-family:'Rubik',Arial,sans-serif;font-size:26px;font-weight:700;color:var(--soft)}
+.vote .card h3{line-height:1.3}
+
+/* guide example */
+.gd-row{display:flex;gap:40px;flex:1;align-items:flex-start}
+.gd-mock{width:960px;background:#FFFFFF;border:2px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;gap:22px;box-shadow:0 6px 18px rgba(32,48,77,.10)}
+.gd-mock .gnum{flex:none;width:60px;height:60px;border-radius:50%;background:var(--yellow);font-family:'Rubik',Arial,sans-serif;font-weight:900;font-size:32px;color:var(--navy);display:flex;align-items:center;justify-content:center}
+.gd-body{flex:1;display:flex;flex-direction:column;gap:14px}
+.gd-body h3{font-size:36px}
+.gd-body .where{align-self:flex-start;font-size:24px;background:#E6EEFB;color:var(--navy);border-radius:999px;padding:6px 18px}
+.gd-body .txt{font-size:26px;line-height:1.4}
+.gd-body .file{align-self:flex-end;font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;color:var(--soft)}
+.gd-body .codebox p{font-size:28px}
+.gd-body .why{background:#E8F4F0;border-right:6px solid var(--teal);border-radius:10px;padding:12px 18px}
+.gd-body .why p{font-size:24px;line-height:1.4}
+.gd-parts{flex:1;display:flex;flex-direction:column;gap:18px}
+.gd-parts .step p{font-size:28px;line-height:1.4}
+
+.col p.q.cr-code{font-size:40px;text-align:center}
+.col p.q.cr-code code{font-family:"IBM Plex Mono",monospace;letter-spacing:2px;color:var(--navy)}
+.two.cr .col.good{flex:.9}
+.two.cr .col.good p.why code{font-size:19px}
+.two.cr .col.cr-main{flex:1.4;gap:14px}
+.col p.cr-must{font-size:27px;line-height:1.35;background:var(--coral-soft);border-right:6px solid var(--coral);border-radius:10px;padding:10px 18px}
+.cr-steps{display:flex;flex-direction:column;gap:10px}
+.cr-steps .step .num{width:48px;height:48px;font-size:26px}
+.cr-steps .step p{font-size:27px;line-height:1.35;padding-top:5px}
+.two.cr .col p.q.cr-code{font-size:38px;padding:8px 16px}
+.two.cr .col p.why{font-size:26px;line-height:1.4}
+.two.cr .missing{padding:8px 18px}
+.two.cr .missing p{font-size:25px}
+.paths4 .must{margin-top:auto;background:var(--coral-soft);border-right:6px solid var(--coral);border-radius:10px;padding:8px 14px;display:flex;flex-direction:column;gap:4px}
+.paths4 .must .lbl{color:var(--coral);margin-top:0}
+.paths4 .card .must .txt{font-size:23px;line-height:1.35}
+.two.cr .col p.why.cr-owner{margin-top:auto;border-top:2px solid var(--line);padding-top:10px}
+
+@media print{html{background:#fff}.wrap{page-break-after:always}}
+</style></head><body>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="cover" class="cover">
+<p dir="rtl" class="eyebrow">‫השתלמות מורים, 30 שעות · מפגש 1 · 3.1.27‬</p>
+<h1 dir="rtl">‫יישומי AI באנדרואיד‬</h1>
+<p dir="rtl" class="sub">‫ארבעה נתיבים מהמחוון, ב-Java, ממודל שפה ועד סוכן‬</p>
+</section>
+</div><div class="num">1 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="goals" class="std">
+<h2 dir="rtl">‫מטרות ההשתלמות: מה תדעו לעשות בסוף‬</h2>
+<p dir="rtl" class="lead">‫<b>ההכנה לסעיף 5 (AI) במחוון הבגרות</b> בשאלונים 883589 ו-883387, בארבעת הנתיבים שלו.‬</p>
+<div class="goals-list">
+<div class="step"><p class="num">1</p><p dir="rtl">‫לשלב באפליקציית Android ב-Java מודל שפה, ולקבל ממנו תשובה מובנית ב-JSON Schema.‬</p></div>
+<div class="step"><p class="num">2</p><p dir="rtl">‫לשלב מודל מאומן מוכן (ML Kit) ולהשתמש בתוצאות שלו בלוגיקה של האפליקציה.‬</p></div>
+<div class="step"><p class="num">3</p><p dir="rtl">‫לבנות סוכן AI בזמן ריצה, שמבצע שרשרת קריאות כלים ומבקש מהמשתמש אישור לפני כל שינוי.‬</p></div>
+<div class="step"><p class="num">4</p><p dir="rtl">‫לאמן מודל משלכם מנתוני חיישן, ולהריץ אותו על המכשיר.‬</p></div>
+<div class="step"><p class="num">5</p><p dir="rtl">‫להבין את המערכת כולה: latency, מגבלות החומרה, ותנאי השימוש והגיל של כל ספק.‬</p></div>
+<div class="step"><p class="num">6</p><p dir="rtl">‫ללמד ולהעריך פרויקטים כאלה בלי ליפול לאשליית הלמידה: נקודות אימות, והערכה דרך הסבר, חיזוי, שינוי, דיבאג והעברה.‬</p></div>
+</div>
+<aside>מטרות 1 עד 4 הן ארבעת הנתיבים של סעיף 5 במחוון. מטרה 5 היא המשפט על הרמה הטכנולוגית הגבוהה. מטרה 6 היא המפגש בתל אביב (18.2). Agentic Engineering לא מופיע כאן, כי הוא מטרה טנטטיבית בלבד.</aside>
+</section>
+</div><div class="num">2 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="lecturer" class="std">
+<h2 dir="rtl">‫עליי‬</h2>
+<p dir="rtl" class="lead">‫<b>עמית פלטי</b>, מרצה ההשתלמות · amit.palti@gmail.com‬</p>
+<div class="vote">
+<div class="card"><p dir="rtl" class="when">‫מגורים‬</p><h3 dir="rtl">‫עמק יזרעאל, מושב הסוללים‬</h3></div>
+<div class="card"><p dir="rtl" class="when">‫הוראה‬</p><h3 dir="rtl">‫מורה למדעי המחשב בתיכון האזורי מגידו, עין השופט‬</h3></div>
+<div class="card"><p dir="rtl" class="when">‫הנחיה פדגוגית‬</p><h3 dir="rtl">‫מנחה פדגוגי של סגל ההוראה בפקולטה למדעי הנתונים וההחלטות‬</h3></div>
+<div class="card"><p dir="rtl" class="when">‫פיקוח‬</p><h3 dir="rtl">‫חבר בצוות המפמ״ר‬</h3></div>
+</div>
+</section>
+</div><div class="num">3 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="schedule" class="std">
+<h2 dir="rtl">‫לוח הזמנים של ההשתלמות‬</h2>
+<table class="sched">
+<tr><th>‫תאריך‬</th><th>‫אופן‬</th><th>‫נושא‬</th></tr>
+<tr><td class="d">‫3.1‬</td><td>‫מקוון (Google Meet)‬</td><td>‫מפגש פתיחה: תוכנית הקורס, הנחות היסוד, נקודות אימות, מירוץ latency‬</td></tr>
+<tr><td class="d">‫10.1‬</td><td>‫מקוון (Google Meet)‬</td><td>‫נתיב 1: שילוב מודל שפה (LLM) באפליקציה‬</td></tr>
+<tr><td class="d">‫17.1‬</td><td>‫מקוון (Google Meet)‬</td><td>‫נתיב 2: שילוב מודל מאומן מוכן‬</td></tr>
+<tr class="async"><td class="d">‫21.1‬</td><td>‫משימה א-סינכרונית‬</td><td>‫מטלה 1: נתיב 1 או נתיב 2, לבחירתכם‬</td></tr>
+<tr><td class="d">‫24.1‬</td><td>‫מקוון (Google Meet)‬</td><td>‫נתיב 3: סוכן AI בזמן ריצה‬</td></tr>
+<tr class="async"><td class="d">‫28.1‬</td><td>‫משימה א-סינכרונית‬</td><td>‫מטלה 2: סוכן בתחום חדש, על אותו שלד‬</td></tr>
+<tr><td class="d">‫31.1‬</td><td>‫מקוון (Google Meet)‬</td><td>‫נתיב 4, חלק א׳: מנתוני חיישן למודל מאומן, ב-Colab‬</td></tr>
+<tr class="async"><td class="d">‫4.2‬</td><td>‫משימה א-סינכרונית‬</td><td>‫מטלה 3: מודל משלכם לבעיה חדשה מחיישן התאוצה‬</td></tr>
+<tr><td class="d">‫7.2‬</td><td>‫מקוון (Google Meet)‬</td><td>‫נתיב 4, חלק ב׳: המודל באפליקציה, על המכשיר‬</td></tr>
+<tr class="live"><td class="d">‫18.2‬</td><td>‫מפגש פנים אל פנים, תל אביב‬</td><td>‫הערכה, אשליית הלמידה ו״קוד מורה״‬</td></tr>
+</table>
+<p dir="rtl" class="foot">‫מפגשי ה-Meet: ‏18:00–20:30, שלוש שעות אקדמיות והפסקה. כל המפגשים מוקלטים. אפשר להגיש מטלה עד שבועיים אחרי המועד שלה.‬</p>
+<aside>שלושה סוגי מפגשים: שישה מפגשי Google Meet (לבן), שלוש משימות א-סינכרוניות (צהוב), ומפגש מסכם פנים אל פנים בתל אביב (ירוק). לציין שהתוכנית עודכנה ביחס לפרסום המקורי: נתיב 4 מקבל שני מפגשים, ו-Agentic Engineering אינו חלק ממפגשי הנתיבים. מועד הפרויקט המסכם ומשקלות הציון: ייקבעו (לעדכן כאן כשייקבעו).</aside>
+</section>
+</div><div class="num">4 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="paths" class="std">
+<h2 dir="rtl">‫ארבעת הנתיבים ומה נבנה בכל נתיב‬</h2>
+<div class="paths4">
+<div class="card ">
+<p dir="rtl" class="when">‫נתיב 1 · ‏10.1‬</p>
+<h3 dir="rtl">‫שילוב מודל שפה (LLM)‬</h3>
+<p dir="rtl" class="lbl">‫מה נבנה‬</p>
+<p dir="rtl" class="txt">‫מחולל שאלות ובוחן (QuizGen): המשתמש כותב נושא, והאפליקציה מייצרת שאלות אמריקאיות ובודקת את התשובות.‬</p>
+<p dir="rtl" class="lbl">‫באמצעות‬</p>
+<p dir="rtl" class="txt">‫שרת ⁦Ollama⁩ על המחשב שלכם, ותשובה לפי ⁦JSON Schema⁩.‬</p>
+<div class="must"><p dir="rtl" class="lbl">‫לשון המחוון‬</p><p dir="rtl" class="txt">‫״לכתוב קוד המבצע פיענוח (⁦Parsing⁩) לנתונים כדי לשלבם בלוגיקה של האפליקציה… ולא להסתפק בהצגת טקסט חופשי למשתמש״‬</p></div>
+</div>
+<div class="card blue">
+<p dir="rtl" class="when">‫נתיב 2 · ‏17.1‬</p>
+<h3 dir="rtl">‫שילוב מודל מאומן מוכן‬</h3>
+<p dir="rtl" class="lbl">‫מה נבנה‬</p>
+<p dir="rtl" class="txt">‫אפליקציה שמסננת מתוך הגלריה תמונות של חומרי לימוד: לוח, דף ומצגת.‬</p>
+<p dir="rtl" class="lbl">‫באמצעות‬</p>
+<p dir="rtl" class="txt">‫ספריית ⁦ML Kit⁩, על המכשיר.‬</p>
+<div class="must"><p dir="rtl" class="lbl">‫לשון המחוון‬</p><p dir="rtl" class="txt">‫״לא רק להפעיל את המודל, אלא לקלוט את תוצאות הניתוח המבניות ולשלב אותן… בלוגיקה של האפליקציה״‬</p></div>
+</div>
+<div class="card purple">
+<p dir="rtl" class="when">‫נתיב 3 · ‏24.1‬</p>
+<h3 dir="rtl">‫סוכן AI בזמן ריצה‬</h3>
+<p dir="rtl" class="lbl">‫מה נבנה‬</p>
+<p dir="rtl" class="txt">‫סוכן לתכנון לימודים (StudyPlanner) שמבצע שרשרת קריאות כלים על מבחנים ומשימות, והמשתמש מאשר כל שינוי.‬</p>
+<p dir="rtl" class="lbl">‫באמצעות‬</p>
+<p dir="rtl" class="txt">‫שירות ⁦Groq⁩, קריאה לכלים (⁦tool calling⁩), ומסד הנתונים ⁦Room⁩.‬</p>
+<div class="must"><p dir="rtl" class="lbl">‫לשון המחוון‬</p><p dir="rtl" class="txt">‫״הסוכן יקבל קלט בשפה טבעית מהמשתמש, ויזמן פונקציות או לוגיקה פנימית במערכת״‬</p></div>
+</div>
+<div class="card teal">
+<p dir="rtl" class="when">‫נתיב 4 · ‏31.1, ‏7.2‬</p>
+<h3 dir="rtl">‫אימון מודל משלכם‬</h3>
+<p dir="rtl" class="lbl">‫מה נבנה‬</p>
+<p dir="rtl" class="txt">‫מסווג תנועה (MotionLab): הליכה, ריצה או ישיבה, לפי חיישן התאוצה.‬</p>
+<p dir="rtl" class="lbl">‫באמצעות‬</p>
+<p dir="rtl" class="txt">‫הקלטות שלכם, אימון ב-⁦Colab⁩, והרצה עם ⁦LiteRT⁩.‬</p>
+<div class="must"><p dir="rtl" class="lbl">‫לשון המחוון‬</p><p dir="rtl" class="txt">‫״שימוש בפלטפורמות ללא כתיבת קוד אלגוריתמי כגון ⁦Teachable Machine⁩… אינם קבילים״‬</p></div>
+</div>
+</div>
+<p dir="rtl" class="msg">‫<b>במשימת הסיום:</b> בוט הערכה עם סוכן, שמשלב את נתיב 1 ונתיב 3.‬</p>
+<aside>ארבעת הנתיבים הם ארבעת המסלולים של סעיף 5 (AI) במחוון. לכל נתיב יש מדריכי צעד-צעד באתר, עם קישור מה-Classroom. נתיב 1 הוא היחיד שרץ כולו על המחשב של המורה (Ollama). בנתיב 3 כל מורה פותח חשבון ומפתח אישיים ב-Groq. נתיבים 2 ו-4 רצים על המכשיר, בלי שרת. תזכורת לגבי תלמידים: חלק מספקי ה-LLM אוסרים שימוש מתחת לגיל 18. על זה נדבר בשקף החלופות. התיבה "לשון המחוון" בכל כרטיס היא ציטוט מסעיף 5: זה מה שפוסל פרויקט של תלמיד. דוגמה: אפליקציית צ'אט שמציגה תשובה חופשית של מודל שפה לא עומדת בנתיב 1. שרשרת קריאות תלויות בנתיב 3 היא דרישת השתלמות ולא חובת מחוון, ולכן היא לא בשורה הזו. מקור: מחוון טלפונים חכמים תשפ"ז, סעיף 5 (AI). נתיב 1: אינטגרציית מודל שפה (LLM API). הטמעת שירותי מודל שפה (בענן או מקומי) באמצעות התממשקות ל-API. המודל ישמש כמנוע לניתוח מידע, עיבוד שפה טבעית או יצירת תוכן המשרת את מטרת האפליקציה. נדרש להגדיר סכמת פלט (Schema / Structured Output כגון JSON) מול המודל, ולכתוב קוד המבצע פיענוח (Parsing) לנתונים כדי לשלבם בלוגיקה של האפליקציה (למשל: יצירת אובייקטים למערך או שמירה במסד נתונים), ולא להסתפק בהצגת טקסט חופשי למשתמש. נתיב 2: שילוב מודלים מוכנים מראש (Pre-Trained Models) באמצעות שירותי ענן ייעודיים או ספריות מקומיות, כדוגמת Google ML Kit, MediaPipe, OpenCV, TensorFlow Lite. הנתיב מתמקד במשימות ניתוח וזיהוי מידע (כגון: זיהוי פנים/אובייקטים, חילוץ טקסט מתמונה - OCR, ניתוח קול, סיווג מידע) ללא שלב של אימון נתונים (Training) מצד התלמיד וללא יצירת תוכן גנרטיבי (GenAI). התלמיד נדרש לא רק להפעיל את המודל, אלא לקלוט את תוצאות הניתוח המבניות ולשלב אותן באופן פסיבי/אקטיבי בלוגיקה של האפליקציה (כגון: סינון נתונים, ניהול הרשאות, עדכון מסד הנתונים או הפעלת טריגר במערכת). נתיב 3: סוכן בינה מלאכותית (AI Agent). שילוב סוכן חכם הפועל בזמן ריצת האפליקציה (Runtime) ומבוסס מודל שפה (LLM API). הסוכן יקבל קלט בשפה טבעית מהמשתמש, ויזמן פונקציות או לוגיקה פנימית במערכת (כגון: ביצוע חישוב מורכב, ניהול אירועים ביומן או קבלת החלטות דינמית). לדוגמה: סוכן המלצות הפועל במערכת ומבצע חישוב מסלול/מהלך במשחק עפ"י נתוני זמן אמת. נתיב 4: אימון מודל מותאם אישית והטמעתו - ביצוע תהליך שלם של למידת מכונה (Pipeline) לפתרון בעיה ייחודית של האפליקציה (כגון סיווג טקסט ותוכן פוגעני, זיהוי קול, או חיזוי מתנועות חיישנים), החל משלב הנתונים ועד להרצת החיזוי (Inference) על גבי המכשיר או בשרת ייעודי. התהליך חייב לכלול: איסוף או שימוש בנתונים - Dataset (למשל קובץ CSV מוכן מהרשת או כזה שהתלמיד ייצר בעצמו), כתיבת קוד לעיבוד הנתונים ואימון המודל בסביבת פיתוח חיצונית בעזרת ספריות ML. ייצוא המודל והטמעתו בקוד האפליקציה לצורך ביצוע חיזוי. הערה: שימוש בפלטפורמות ללא כתיבת קוד אלגוריתמי כגון Teachable Machine, או ייבוא מודל שאומן מראש ללא ביצוע תהליך עיבוד נתונים - אינם קבילים. השילוב של נתיב 1 ונתיב 3 במשימת הסיום הוא דרישת השתלמות, לא חובת מחוון. כל הדוגמאות והתבניות ב-Java. קישור למחוון: https://meyda.education.gov.il/files/Pop/0files/CSIT/high-school/Smartphone-m-27.pdf</aside>
+</section>
+</div><div class="num">5 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="classroom" class="std">
+<h2 dir="rtl">‫איפה נמצא מה: האתר וה-Classroom‬</h2>
+<div class="two cr">
+<div class="col cr-main">
+<h3 dir="rtl">‫ה-Classroom של הקורס‬</h3>
+<p dir="rtl" class="cr-must">‫<b>רק דרך חשבון Google של משרד החינוך</b> (Google Workspace for Education), לא דרך Gmail פרטי.‬</p>
+<div class="cr-steps">
+<div class="step"><p class="num">1</p><p dir="rtl">‫<b>נכנסים</b> לסביבת Google בענן דרך עמוד המחוזות, ובוחרים מחוז או רשת.‬</p></div>
+<div class="step"><p class="num">2</p><p dir="rtl">‫<b>מזדהים</b> בהזדהות האחידה של משרד החינוך.‬</p></div>
+<div class="step"><p class="num">3</p><p dir="rtl">‫<b>מצטרפים</b> עם קוד הכיתה. הכתובת הארגונית מופיעה בלחיצה על עיגול הפרופיל.‬</p></div>
+</div>
+<p dir="rtl" class="q cr-code">‫קוד כיתה: ⁦<code>zvw2hxkt</code>⁩‬</p>
+<p dir="rtl" class="why">‫בכיתה: סביבת הלמידה ← סינון לפי נושאים ← בוחרים נתיב. בכל נושא יש קישור לכל מדריך של הנתיב באתר.‬</p>
+<p dir="rtl" class="why">‫<b>הקלטות:</b> ההקלטה של כל מפגש עולה ל-Classroom בשבוע שאחרי המפגש.‬</p>
+<p dir="rtl" class="why cr-owner">‫<b>אחראית הכיתה:</b> עמית ברקוביץ-שר‬</p>
+</div>
+<div class="col good">
+<h3 dir="rtl">‫האתר שלי‬</h3>
+<p dir="rtl" class="why">‫דף הקורס: ⁦<code>amit4change.com/teachers/events/2027-01-android-ai</code>⁩‬</p>
+<p dir="rtl" class="why">‫לכל אחד מארבעת הנתיבים יש דף משלו, ובו מדריכי הצעד-צעד.‬</p>
+<p dir="rtl" class="why">‫כל המדריכים בנויים להדבקה, בלי הקלדה.‬</p>
+</div>
+</div>
+<aside>להראות על המסך את דף הקורס באתר ואת אחד מדפי הנתיבים, ואחר כך את ה-Classroom: לשונית "סביבת הלמידה", סינון לפי הנושא "נתיב 1", ושני המדריכים G_P1_A ו-G_P1_B. להדגיש: נכנסים רק עם חשבון Google של משרד החינוך. מי שנכנס עם Gmail פרטי לא יוכל להצטרף, או יצטרף עם החשבון הלא נכון. הכתובת הארגונית מבוססת על ההזדהות האחידה, ואין צורך לזכור אותה מראש: רואים אותה בעיגול הפרופיל אחרי הכניסה. קוד הכיתה zvw2hxkt, וקישור ההזמנה להדבקה בצ'אט של Meet: https://classroom.google.com/c/MTYyOTAyMDcyNDY4?cjc=zvw2hxkt . מקורות: pop.education.gov.il/sherutey-tiksuv-bachinuch/education-cloud-environment/ ; pop.education.gov.il/sherutey-tiksuv-bachinuch/anan-google/ ; support.google.com/edu/classroom/answer/10942472?hl=iw ; meyda.education.gov.il/files/edu-hub/sherut/M_Metziat_Ktovet.pdf ; meyda.education.gov.il/files/Pop/0files/social-sciences/Corporate-email-guide.pdf . המדריכים באתר, וה-Classroom מרכז את הקישורים, ההקלטות וההגשות.</aside>
+</section>
+</div><div class="num">6 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="whatsapp" class="std">
+<h2 dir="rtl">‫קבוצת הווטסאפ של הקורס‬</h2>
+<div class="cols">
+<div class="col good">
+<h3 dir="rtl">‫מה שולחים בקבוצה‬</h3>
+<p dir="rtl" class="why">‫שאלות קצרות, תיאומים ועדכונים, ושיתוף של מה שעבד לכם.‬</p>
+</div>
+<div class="col bad">
+<h3 dir="rtl">‫מה שולחים בטופס התקלות‬</h3>
+<p dir="rtl" class="why">‫כל תקלה עם הודעת שגיאה. בטופס אפשר לצרף את הטקסט המלא וצילום מסך, ולא ללכת לאיבוד בין הודעות.‬</p>
+<p dir="rtl" class="why">‫<b>מה זה:</b> Google Form אחד לכל הקורס. כותבים בו באיזה מדריך ובאיזה צעד נתקעתם, מדביקים את הודעת השגיאה ומצרפים צילום מסך.‬</p>
+<p dir="rtl" class="why">‫<b>איפה:</b> <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZh33veQoBnoNxuV0bcTYWYp-pWPMPS8cxFvxn2vlSaeZ4gg/viewform" target="_blank" style="color:inherit;text-decoration:underline">טופס התקלות</a>, וגם בקישור ב-Classroom ובמדריכי ההכנה.‬</p>
+</div>
+</div>
+<div class="missing"><p dir="rtl">‫חסר מידע מעמית ברקוביץ-שר (אחראית על הקבוצה): קישור לקבוצה (או QR), כללי הקבוצה, ומי עונה ומתי.‬</p></div>
+<aside>טופס התקלות: https://docs.google.com/forms/d/e/1FAIpQLSeZh33veQoBnoNxuV0bcTYWYp-pWPMPS8cxFvxn2vlSaeZ4gg/viewform . הוא מקושר גם ב-G_P1_0 וב-G_P4_0, ובשקף 17.</aside>
+</section>
+</div><div class="num">7 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="assignments" class="std">
+<h2 dir="rtl">‫מטלות, הגשות והערכה‬</h2>
+<table class="opts big">
+<tr><th>‫מטלה‬</th><th>‫מועד‬</th><th>‫נתיב‬</th><th>‫מה עושים‬</th><th>‫מה מגישים‬</th></tr>
+<tr><td class="k">‫מטלה 1‬</td><td>‫21.1‬</td><td>‫נתיב 1 או 2‬</td><td>‫אפליקציה עם מודל שפה או עם משימת סיווג‬</td><td class="no">‫יעודכן במהלך הקורס‬</td></tr>
+<tr><td class="k">‫מטלה 2‬</td><td>‫28.1‬</td><td>‫נתיב 3‬</td><td>‫סוכן בתחום חדש, על אותו שלד מהמפגש‬</td><td>‫תמליל שהאפליקציה מייצרת, וצילום מסך או סרטון‬</td></tr>
+<tr><td class="k">‫מטלה 3‬</td><td>‫4.2‬</td><td>‫נתיב 4‬</td><td>‫העברת ה-Pipeline לבעיה חדשה מחיישן התאוצה‬</td><td>‫מחברת ‎.ipynb עם פלטים, וסרטון קצר‬</td></tr>
+<tr><td class="k">‫משימת סיום‬</td><td class="no">‫יעודכן במהלך הקורס‬</td><td>‫נתיבים 1 ו-3‬</td><td>‫בוט הערכה עם סוכן: חמש משימות על קוד מ-GitHub (הסבר, חיזוי, שינוי, דיבאג, העברה), ובדיקה בזוגות במפגש וידאו‬</td><td>‫מאגר GitHub, הקלטת המפגש, דוח ותמליל, טופס על בן הזוג ורפלקציה‬</td></tr>
+</table>
+<p dir="rtl" class="foot">‫אפשר להגיש כל מטלה עד שבועיים אחרי המועד שלה. ההשתלמות עם ציון וזכאות לגמול.‬</p>
+<aside>מה שהוסר מהפרסום: צירוף LOGS של דיאלוגים עם GenAI לכל הגשה (החלטה מ-12.12). מטלות 2 ו-3 כבר בטיוטה. מטלה 2: התמליל (RunLog) הוא ההוכחה, כי אי אפשר להריץ repo בלי המפתח.</aside>
+</section>
+</div><div class="num">8 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="prior-knowledge" class="std">
+<h2 dir="rtl">‫הנחות היסוד לגבי ידע קודם‬</h2>
+<p dir="rtl" class="lead pk-lead">‫<b>ההשתלמות ברמה טכנולוגית גבוהה מאוד.</b> תהיה התייחסות להבנת קוד, והבנה של המערכת כולה: שרת מודל ורשת, Latency וזמני תגובה, חיישנים וקצב דגימה, אימון והמרה של מודל, והרצה על המכשיר.‬</p>
+<div class="pk">
+<div class="card">
+<p dir="rtl" class="when">‫כתוב בפרסום‬</p>
+<h3 dir="rtl">‫דרישות הקדם הרשמיות‬</h3>
+<ul>
+<li dir="rtl">‫הכרת Android Studio‬</li>
+<li dir="rtl">‫שימוש בסיסי בפרומפטים‬</li>
+<li dir="rtl">‫הכרת JSON‬</li>
+</ul>
+</div>
+<div class="card yellow">
+<p dir="rtl" class="when">‫החומרים מניחים בנוסף‬</p>
+<h3 dir="rtl">‫מה שלא כתוב, ובכל זאת נדרש‬</h3>
+<ul>
+<li dir="rtl">‫שפת Java ברמת הוראה לבגרות: מחלקות, interface, try/catch, switch, lambda‬</li>
+<li dir="rtl">‫עבודה ברקע באנדרואיד: Executor ו-runOnUiThread‬</li>
+<li dir="rtl">‫רכיב RecyclerView, ו-SQL בסיסי ב-@Query‬</li>
+<li dir="rtl">‫קריאת Python (נתיב 4, מחברת Colab עם pandas). מדריך עזר ל-pandas יינתן בהכנה ל-31.1‬</li>
+<li dir="rtl">‫חומרה: Windows, ‏16 GB RAM, ‏10 GB פנויים, וטלפון אנדרואיד עם USB ומצב מפתח (נתיב 4)‬</li>
+<li dir="rtl">‫חשבון אישי ב-Groq ומפתח API (נתיב 3)‬</li>
+</ul>
+</div>
+<div class="card teal">
+<p dir="rtl" class="when">‫נלמד מאפס בהשתלמות‬</p>
+<h3 dir="rtl">‫לא צריך לדעת מראש‬</h3>
+<ul>
+<li dir="rtl">‫שרת מודל מקומי: Ollama‬</li>
+<li dir="rtl">‫מבנה בקשה ותשובה למודל‬</li>
+<li dir="rtl">‫תבנית JSON Schema‬</li>
+<li dir="rtl">‫קריאה לכלים (tool calling) ולולאת סוכן‬</li>
+<li dir="rtl">‫ספריית Room: Entity ו-DAO‬</li>
+</ul>
+</div>
+</div>
+<p dir="rtl" class="msg">‫<b>סקר:</b> סמנו ב<a href="https://docs.google.com/forms/d/11AVxNyMv7u9HSmCV7vWtbZEy4Bxhs_KntaakqalUpBQ/viewform" target="_blank" style="color:inherit;text-decoration:underline">טופס הסקר</a> (הקישור גם בצ'אט) אילו סעיפים חסרים לכם. חסר סעיף? פנו אליי לפני 10.1 ותקבלו חומר השלמה.‬</p>
+<aside>העמודה האמצעית היא העיקר: אלה דברים שהפרסום לא ציין והחומרים מניחים. לעבור עליה סעיף-סעיף, ואז לפתוח סקר (בחירה מרובה). הסקר הוא Google Form בתיקיית הקורס ב-Drive (https://docs.google.com/forms/d/11AVxNyMv7u9HSmCV7vWtbZEy4Bxhs_KntaakqalUpBQ/viewform), עם שדה שם, והקישור מודבק בצ'אט. בטופס: ששת הסעיפים של העמודה האמצעית, ועוד "לא חסר לי כלום". להכין את הסקר מראש. התוצאות הן הרשימה של מי שצריך חומר השלמה לפני 10.1. Ollama כבר הותקן בבית לפני הקורס (G_P1_0); במפגש הזה רק בודקים שהוא עובד.</aside>
+</section>
+</div><div class="num">9 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="guide" class="std">
+<h2 dir="rtl">‫מהו מדריך צעד-צעד‬</h2>
+<p dir="rtl" class="lead">‫<b>מדריך צעד-צעד</b> הוא רצף של צעדים ממוספרים. כל צעד הוא פעולה אחת שמדביקים, מריצים ורואים את התוצאה. כך בנויים כל המדריכים בהשתלמות.‬</p>
+<div class="gd-row">
+<div class="gd-mock">
+<p class="gnum">3</p>
+<div class="gd-body">
+<h3 dir="rtl">‫הורדת המודל‬</h3>
+<p dir="rtl" class="where">‫<b>איפה עובדים:</b> PowerShell (ב-Mac: Terminal)‬</p>
+<p dir="rtl" class="txt">‫הדביקו והריצו. ההורדה היא כמה GB, ולכן יכולה לקחת עד כמה עשרות דקות:‬</p>
+<p class="file">PowerShell / Terminal</p>
+<div class="codebox"><p>ollama pull gemma4:e2b</p></div>
+<div class="why"><p dir="rtl">‫<b>מה הורדנו:</b> זה Gemma 4 בגרסה הקטנה, מודל פתוח של Google ברישיון Apache 2.0. הוא רץ כולו על המחשב שלכם: בלי חשבון, בלי מפתח, בלי תשלום ובלי מגבלת גיל.‬</p></div>
+</div>
+</div>
+<div class="gd-parts">
+<div class="step"><p class="num">1</p><p dir="rtl">‫<b>מספר וכותרת:</b> צעד אחד, פעולה אחת.‬</p></div>
+<div class="step"><p class="num">2</p><p dir="rtl">‫<b>איפה עובדים:</b> באיזה כלי עושים את הצעד.‬</p></div>
+<div class="step"><p class="num">3</p><p dir="rtl">‫<b>קוד להדבקה:</b> מעתיקים ומדביקים, לא מקלידים.‬</p></div>
+<div class="step"><p class="num">4</p><p dir="rtl">‫<b>למה:</b> ההסבר שמאחורי הצעד.‬</p></div>
+<p dir="rtl" class="foot">‫הדוגמה: צעד 3 מתוך G_P1_0, המדריך שהרצתם בבית לפני הקורס.‬</p>
+</div>
+</div>
+<aside>להראות שהמורים כבר עבדו עם מדריך כזה: G_P1_0. רכיבים נוספים שיופיעו במדריכים: תיבת אזהרה (כתום), תיבת "ריצה אמיתית" עם תאריך (תוצאה שקרתה בפועל), תיבת "לאתר בקוד שלכם" (קוד שמחפשים ולא מדביקים), והקובץ המלא בסוף צעד, למי שמעדיף להחליף את כל הקובץ. גשר לשקף הבא: מדריך כזה עובד מצוין, ובדיוק בגלל זה הוא מסוכן לתלמידים.</aside>
+</section>
+</div><div class="num">10 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="illusion" class="stmt">
+<p dir="rtl" class="eyebrow">‫מדריכי צעד-צעד ואשליית הלמידה‬</p>
+<h2 dir="rtl">‫אפליקציה שעובדת אינה הוכחה שהתלמיד הבין‬</h2>
+<p dir="rtl" class="body">‫תלמיד שמדביק קוד ממדריך ומקבל אפליקציה שרצה יכול להרגיש שהבין, בלי שהבין. <b>זו אשליית הלמידה.</b> המדריכים שתקבלו בהשתלמות הם בלי נקודות אימות, כי עם עשרות משתתפים במפגש מקוון זה לא מעשי. לכן הם לא מיועדים לתלמידים כמו שהם.‬</p>
+<aside>מסר מרכזי של הפתיחה, ויחזור בכל נתיב. המדריכים למורים (G_P3_A וכו') נבנו להדבקה ולצפייה, בלי מנגנון בדיקה. הסיכון האמיתי: מורה שמעביר מדריך לתלמידים כמו שהוא, לפני המפגש האחרון. השקפים הבאים: מה זו נקודת אימות טובה, התנסות קצרה, ומה עושים עד 18.2.</aside>
+</section>
+</div><div class="num">11 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="good-check" class="std">
+<h2 dir="rtl">‫מה זו נקודת אימות טובה‬</h2>
+<p dir="rtl" class="lead">‫<b>נקודת אימות</b> היא שאלה באמצע המדריך שהתלמיד עונה עליה לפני שהוא ממשיך. היא שווה משהו רק אם אי אפשר לענות עליה בלי להבין את הקוד.‬</p>
+<div class="cols">
+<div class="col bad">
+<h3 dir="rtl">‫נקודת אימות טריוויאלית‬</h3>
+<p dir="rtl" class="q">‫״הרצתם? המודל ענה? סמנו V״‬</p>
+<p dir="rtl" class="why">‫בודקת רק שהתלמיד הגיע לשם. כל מי שהדביק נכון עובר אותה, גם בלי להבין שורה אחת.‬</p>
+</div>
+<div class="col good">
+<h3 dir="rtl">‫נקודת אימות אמיתית‬</h3>
+<p dir="rtl" class="q">‫״לפני הריצה השנייה: האם התשובה תגיע מהר יותר? איזה מספר ישתנה, ולמה?״‬</p>
+<p dir="rtl" class="why">‫דורשת חיזוי או הסבר. ההרצה אחריה מאשרת או מפריכה את החיזוי, והפער ביניהם הוא בדיוק מה שהתלמיד צריך ללמוד.‬</p>
+</div>
+</div>
+<p dir="rtl" class="foot">‫כלל אצבע: אם אפשר לענות על השאלה בלי לקרוא את הקוד, היא לא בודקת הבנה.‬</p>
+<aside>דוגמה מנתיב 3, לרמוז קדימה: "כמה צעדים יהיו בלולאת הסוכן בבקשה הזו, ולמה?" במקום "האם הופיעה תשובה?". חיזוי לפני ההרצה עדיף על הסבר אחריה, כי אחרי ההרצה התשובה כבר על המסך.</aside>
+</section>
+</div><div class="num">12 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="try-it" class="std">
+<h2 dir="rtl">‫התנסות: מירוץ latency ונקודת אימות על Ollama‬</h2>
+<div class="codebox cmd">
+<p class="cm"># PowerShell</p>
+<p>ollama stop gemma4:e2b</p>
+<p>ollama run gemma4:e2b --verbose "What is an Android Activity? One sentence."</p>
+</div>
+<div class="act-row2">
+<div class="act-steps">
+<div class="step"><p class="num">1</p><p dir="rtl">‫<b>עוצרים את המודל</b> (פקודה ראשונה), כדי שהריצה תתחיל כשהמודל לא בזיכרון.‬</p></div>
+<div class="step"><p class="num">2</p><p dir="rtl">‫<b>מריצים</b> את הפקודה השנייה ומדביקים בצ׳אט שני מספרים: ⁦load duration⁩ ו-⁦eval rate⁩. זה מירוץ ה-latency של הכיתה.‬</p></div>
+<div class="step"><p class="num">3</p><p dir="rtl">‫<b>כותבים בצ׳אט של ה-Meet</b> תחזית לשאלה בתיבה הצהובה.‬</p></div>
+<div class="step"><p class="num">4</p><p dir="rtl">‫<b>מריצים שוב</b> את אותה פקודה ומשווים לחיזוי. מי שטעה כותב במשפט אחד איפה טעה.‬</p></div>
+</div>
+<div class="checkbox">
+<h3 dir="rtl">‫נקודת אימות‬</h3>
+<p dir="rtl">‫בריצה השנייה של אותה פקודה: האם התשובה תגיע מהר יותר? איזה משני המספרים ישתנה, ולמה?‬</p>
+</div>
+</div>
+<aside>התשובה: הריצה השנייה מהירה יותר בסך הכול, כי load duration יורד מכמה שניות כמעט לאפס. המודל כבר נמצא בזיכרון (Ollama משאיר אותו טעון כ-5 דקות אחרי השימוש, כברירת מחדל). eval rate נשאר בערך אותו דבר, כי מהירות היצירה תלויה בחומרה ולא בשאלה אם זו הפעם הראשונה. טעויות צפויות: "eval rate יעלה", או "התשובה נשמרה ותחזור זהה ומיד". אין מטמון של תשובות, והטקסט עשוי אפילו להשתנות בין הריצות (אי-דטרמיניזם, נחזור לזה בנתיב 3). המירוץ: להשוות את ה-eval rate בצ׳אט. אותו מודל, פערים גדולים בין מחשבים. ספי ההערכה ב-G_P1_0: מעל 10 טוקנים לשנייה נוח, מתחת ל-4 איטי. אם ollama stop מחזיר הודעה שהמודל לא רץ, זה תקין. מי שההתקנה שלו לא עבדה צופה בצ׳אט ועובר לשקף פתרון התקלות.</aside>
+</section>
+</div><div class="num">13 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="until-final" class="std">
+<h2 dir="rtl">‫מה עושים עם המדריכים עד המפגש האחרון‬</h2>
+<div class="tri">
+<div class="card">
+<p dir="rtl" class="when">‫במהלך ההשתלמות‬</p>
+<h3 dir="rtl">‫מה תקבלו‬</h3>
+<p dir="rtl">‫מדריך צעד-צעד לכל נתיב, בלי נקודות אימות. בכל צעד מרכזי תיבה ״לתלמידים: כאן תבוא נקודת אימות״, עם ניסוח של שאלה ובלי מנגנון בדיקה.‬</p>
+</div>
+<div class="card yellow">
+<p dir="rtl" class="when">‫לפני 18.2, אם נותנים לתלמידים‬</p>
+<h3 dir="rtl">‫מה לעשות‬</h3>
+<p dir="rtl">‫לפחות שאלת חיזוי אחת בכל צעד מרכזי, שהתלמיד עונה עליה לפני ההרצה. אפשר להתחיל מהשאלות שבתיבות ״לתלמידים״.‬</p>
+</div>
+<div class="card teal">
+<p dir="rtl" class="when">‫מפגש אחרון, 18.2.27, תל אביב‬</p>
+<h3 dir="rtl">‫המענה המלא‬</h3>
+<p dir="rtl">‫איך בונים נקודות אימות שבודקות הבנה, דרך ״קוד מורה״.‬</p>
+</div>
+</div>
+<p dir="rtl" class="msg">‫המסר: <b>מי שנותן מדריך לתלמידים לפני המפגש האחרון, שייתן אותו עם נקודות אימות אמיתיות.</b>‬</p>
+<aside>להדגיש שזו חולשה ידועה של לוח הזמנים: נקודות האימות נלמדות במפגש האחרון, אבל מורים עשויים לתת מדריכים לתלמידים כבר בינואר. שאלת חיזוי אחת לכל צעד מרכזי היא המינימום. את "קוד מורה" לא לפרט כאן, רק לציין שזה המענה ב-18.2.</aside>
+</section>
+</div><div class="num">14 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="llm-options" class="std">
+<h2 dir="rtl">‫חלופות לשימוש ב-LLM‬</h2>
+<table class="opts">
+<tr><th></th><th>‫שירות Gemini API‬</th><th>‫שירות OpenAI API‬</th><th>‫שירות Groq‬</th><th>‫שרת Ollama על המחשב של התלמיד‬</th><th>‫שרת Ollama על מחשב בכיתה‬</th></tr>
+<tr><td class="k">‫איכות‬</td><td>‫גבוהה‬</td><td>‫גבוהה‬</td><td>‫טובה: מודלים פתוחים גדולים‬</td><td>‫בינונית: מודל קטן (gemma4:e2b)‬</td><td>‫תלויה בחומרה: עם GPU אפשר מודל גדול יותר‬</td></tr>
+<tr><td class="k">‫עברית‬</td><td>‫טובה‬</td><td>‫טובה‬</td><td>‫טובה, לפי נתיב 3‬</td><td>‫עובדת, עם שגיאות לשון, ואיטית פי 1.3 עד 2 מאנגלית‬</td><td>‫תלויה במודל‬</td></tr>
+<tr><td class="k">‫תלמיד קטין מפתח בעצמו‬</td><td class="no">‫אסור (18 ומעלה)‬</td><td class="yes">‫מותר באישור הורה‬</td><td class="no">‫אסור (בעל החשבון 18 ומעלה)‬</td><td class="yes">‫מותר: אין חשבון ואין מפתח‬</td><td class="yes">‫מותר: אין חשבון ואין מפתח‬</td></tr>
+<tr><td class="k">‫מורכבות לתלמיד‬</td><td>‫חשבון ומפתח‬</td><td>‫חשבון, מפתח ותשלום‬</td><td>‫חשבון ומפתח‬</td><td>‫התקנה של מעל שעה, ו-16 GB זיכרון‬</td><td>‫כתובת של שרת בכיתה. אין עבודה מהבית‬</td></tr>
+<tr><td class="k">‫הכנה של המורה‬</td><td>‫ניהול מפתחות‬</td><td>‫אמצעי תשלום, ואישורי הורים‬</td><td>‫מגבלה של 8,000 טוקנים בדקה לחשבון‬</td><td>‫התקנה ובדיקת חומרה בכל מחשב‬</td><td>‫שרת, רשת בית הספר, ואבטחה: אין אימות‬</td></tr>
+</table>
+<p dir="rtl" class="foot">‫תנאי הגיל נבדקו ב-23.12.2026, ועשויים להשתנות. זו קריאה של לשון התנאים, לא ייעוץ משפטי.‬</p>
+<aside>הקריטריון לגיל: האם תלמיד קטין רשאי לפתח בעצמו, כלומר להחזיק מפתח ולפנות ל-API. מקורות: Gemini API Additional Terms (עודכן 28.4.2026): 18 ומעלה, ואסור באפליקציה שסביר שקטינים ישתמשו בה. OpenAI Services Agreement (בתוקף מ-1.1.2026) סעיף 3.3: קטינים רק בהסכמת הורה או אפוטרופוס. Groq Services Agreement (עודכן 22.6.2026) סעיף 2: 18 ומעלה. Gemma 4: רישיון Apache 2.0. נתוני Ollama: המדידות של עמית מדצמבר (gemma4:e2b על CPU, עברית בקצב של כ-13 טוקנים לשנייה לעומת כ-19 באנגלית). Groq: 8,000 TPM בשכבה החינמית, ריצת סוכן מלאה אחת בערך בדקה לחשבון. בהצגה: לא לתת לאופציה של Ollama בכיתה להיראות כאילו אין לה חסרונות.</aside>
+</section>
+</div><div class="num">15 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="ollama-check" class="std">
+<h2 dir="rtl">‫פתרון תקלות Ollama‬</h2>
+<table class="opts big">
+<tr><th>‫מה קרה‬</th><th>‫מה עושים‬</th></tr>
+<tr><td class="k">‫ההתקנה איטית מאוד (מעל שעה)‬</td><td>‫השרת של Ollama הוא צוואר הבקבוק, לא המחשב שלכם. מתחילים מוקדם ומשאירים ברקע. הורדת המודל עצמו מהירה יותר.‬</td></tr>
+<tr><td class="k">‫מהירות מתחת ל-4 טוקנים לשנייה, או פחות מ-16 GB זיכרון‬</td><td>‫ממלאים את טופס התקלות. החלופה למורים היא Groq, שנפתח בו חשבון בנתיב 3.‬</td></tr>
+<tr><td class="k">‫האמולטור כבד מדי במחשב עם 8 GB‬</td><td>‫עובדים עם טלפון אמיתי, עם USB debugging.‬</td></tr>
+<tr><td class="k">‫הפקודה ollama stop מודיעה שהמודל לא רץ‬</td><td>‫תקין. אפשר להמשיך לפקודה הבאה.‬</td></tr>
+</table>
+<div class="missing"><p dir="rtl">‫חסר מידע מעמית: תקלות נוספות מהדיווחים בטופס, אחרי שהמורים יריצו את G_P1_0 (בערך מ-27.12).‬</p></div>
+<aside>בשקף הזה עובדים רק עם מי שנתקע. מי שהמירוץ עבד לו יכול להתחיל לקרוא את המדריך הראשון של נתיב 1. המקור לשורות: ההתקנה של עמית ב-15.12 (שעה ו-20 דקות בהתקנה, 6 עד 7 דקות בהורדת המודל) ו-G_P1_0, צעד 5 (מחשב איטי או חסר זיכרון).</aside>
+</section>
+</div><div class="num">16 / 17</div></div>
+<div class="wrap"><div class="sl"><section lang="he" dir="rtl" id="next-steps" class="std">
+<h2 dir="rtl">‫לקראת המפגש הבא: נתיב 1, ‏10.1‬</h2>
+<div class="next-steps">
+<div class="step"><p class="num">1</p><p dir="rtl">‫<b>Ollama עובד:</b> מותקן, המודל gemma4:e2b הורד, והמהירות נמדדה לפי G_P1_0.‬</p></div>
+<div class="step"><p class="num">2</p><p dir="rtl">‫<b>סביבת Android Studio:</b> אמולטור עם API 34 ומעלה, או טלפון אמיתי עם USB debugging אם במחשב יש 8 GB.‬</p></div>
+<div class="step"><p class="num">3</p><p dir="rtl">‫<b>הנחות היסוד:</b> חסר לכם סעיף מהשקף? פנו אליי לפני 10.1 ותקבלו חומר השלמה.‬</p></div>
+<div class="step"><p class="num">4</p><p dir="rtl">‫<b>נתקעתם?</b> <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZh33veQoBnoNxuV0bcTYWYp-pWPMPS8cxFvxn2vlSaeZ4gg/viewform" target="_blank" style="color:inherit;text-decoration:underline">טופס התקלות</a> של הקורס, וגם בקישור ב-Classroom. עדיף על הודעה בווטסאפ, כי שם אפשר לצרף את הודעת השגיאה המלאה וצילום מסך.‬</p></div>
+</div>
+<p dir="rtl" class="msg">‫<b>ב-10.1:</b> נבנה את QuizGen, מחולל שאלות ובוחן, מול Ollama שעל המחשב שלכם.‬</p>
+<aside>טופס התקלות: https://docs.google.com/forms/d/e/1FAIpQLSeZh33veQoBnoNxuV0bcTYWYp-pWPMPS8cxFvxn2vlSaeZ4gg/viewform . להזכיר שמי שעוד לא העביר את מירוץ ה-latency בהצלחה צריך לסיים את G_P1_0 לפני 10.1, אחרת לא יוכל לעבוד במפגש נתיב 1.</aside>
+</section>
+</div><div class="num">17 / 17</div></div>
+<script>
+(function(){function fit(){document.querySelectorAll('.wrap').forEach(function(w){
+var st=w.querySelector('.sl'),k=Math.min(w.clientWidth,1100)/1920;st.style.transform='scale('+k+')';w.style.height=(1080*k+28)+'px';});}
+window.addEventListener('resize',fit);fit();})();
+</script></body></html>
